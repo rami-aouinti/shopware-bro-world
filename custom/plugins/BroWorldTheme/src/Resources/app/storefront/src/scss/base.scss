@@ -1,0 +1,33 @@
+// Scoped enhancements: preserve Shopware checkout, navigation and native JS.
+:root {
+    --bw-accent: #{$bw-accent-color};
+    --bw-radius: #{$bw-card-radius}px;
+}
+.header-main { border-bottom: 1px solid #e5e7eb; background: #fff; }
+.bw-wordmark { color: #183e46; font-size: clamp(1.25rem, 3vw, 1.8rem); font-weight: 800; letter-spacing: -.05em; text-decoration: none; }
+.bw-wordmark small { display: block; font-size: .65rem; letter-spacing: .15em; text-transform: uppercase; }
+.header-search-input { border-radius: 12px 0 0 12px; }
+.header-search-btn { border-radius: 0 12px 12px 0; }
+.main-navigation-link { font-weight: 600; }
+.main-navigation-link.active { color: var(--bw-accent); }
+.product-box {
+    border: 1px solid #e2e8f0;
+    border-radius: var(--bw-radius);
+    overflow: hidden;
+    transition: box-shadow .18s ease, transform .18s ease;
+    background: #fff;
+    .card-body { padding: clamp(.75rem, 2vw, 1.25rem); }
+    .product-image-wrapper { background: #f8fafc; border-radius: 10px; }
+    .product-image { object-fit: contain; }
+    .product-name { font-weight: 650; color: #183e46; }
+    .product-price { font-weight: 750; }
+    .bw-product-brand { font-size: .75rem; font-weight: 600; color: #475569; }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .product-box:hover { box-shadow: 0 10px 24px rgba(15, 23, 42, .09); transform: translateY(-2px); }
+}
+.product-detail-name { font-weight: 750; letter-spacing: -.025em; }
+.product-detail-price { font-weight: 750; }
+.footer-main { border-top: 1px solid #e2e8f0; }
+:where(a, button, input, select):focus-visible { outline: 2px solid #176b60; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .product-box { transition: none; } }

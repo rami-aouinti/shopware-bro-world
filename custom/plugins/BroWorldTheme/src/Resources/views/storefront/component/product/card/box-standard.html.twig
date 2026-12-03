@@ -1,0 +1,8 @@
+{% sw_extends '@Storefront/storefront/component/product/card/box-standard.html.twig' %}
+
+{% block component_product_box_name %}
+    {% if product.manufacturer and product.manufacturer.translated.name %}
+        <div class="bw-product-brand">{{ product.manufacturer.translated.name }}</div>
+    {% endif %}
+    {{ parent() }}
+{% endblock %}

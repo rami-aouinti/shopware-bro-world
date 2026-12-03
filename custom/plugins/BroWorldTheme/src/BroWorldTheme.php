@@ -5,7 +5,8 @@ declare(strict_types=1);
 namespace BroWorldTheme;
 
 use Shopware\Core\Framework\Plugin;
+use Shopware\Storefront\Framework\ThemeInterface;
 
-class BroWorldTheme extends Plugin
+class BroWorldTheme extends Plugin implements ThemeInterface
 {
 }

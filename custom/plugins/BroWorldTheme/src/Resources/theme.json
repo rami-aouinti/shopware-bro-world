@@ -1,0 +1,50 @@
+{
+  "name": "BroWorldTheme",
+  "author": "BroWorld",
+  "views": [
+    "@Storefront",
+    "@Plugins",
+    "@BroWorldTheme"
+  ],
+  "style": [
+    "app/storefront/src/scss/overrides.scss",
+    "@Storefront",
+    "app/storefront/src/scss/base.scss"
+  ],
+  "script": [
+    "@Storefront"
+  ],
+  "asset": [
+    "@Storefront"
+  ],
+  "configInheritance": [
+    "@Storefront"
+  ],
+  "config": {
+    "fields": {
+      "sw-color-brand-primary": {
+        "value": "#183e46"
+      },
+      "bw-card-radius": {
+        "label": {
+          "en-GB": "Card corner radius",
+          "de-DE": "Kartenradius"
+        },
+        "type": "number",
+        "value": 16,
+        "editable": true,
+        "scss": true
+      },
+      "bw-accent-color": {
+        "label": {
+          "en-GB": "Accent color",
+          "de-DE": "Akzentfarbe"
+        },
+        "type": "color",
+        "value": "#176b60",
+        "editable": true,
+        "scss": true
+      }
+    }
+  }
+}
