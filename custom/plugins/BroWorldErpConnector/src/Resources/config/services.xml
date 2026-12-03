@@ -4,8 +4,8 @@
         <defaults autowire="true" autoconfigure="false" public="false"/>
         <service id="BroWorldErpConnector\Stock\HttpStockSource">
             <argument type="service" id="http_client"/>
-            <argument>%env(BW_ERP_BASE_URL)%</argument>
-            <argument>%env(BW_ERP_TOKEN)%</argument>
+            <argument>%env(default::BW_ERP_BASE_URL)%</argument>
+            <argument>%env(default::BW_ERP_TOKEN)%</argument>
         </service>
         <service id="BroWorldErpConnector\Stock\StockSource" alias="BroWorldErpConnector\Stock\HttpStockSource"/>
         <service id="BroWorldErpConnector\Stock\StockSynchronizer">
@@ -13,7 +13,7 @@
             <argument type="service" id="product.repository"/>
         </service>
         <service id="BroWorldErpConnector\Command\SyncStockCommand">
-            <tag name="console.command"/>
+            <tag name="console.command" command="bw:erp:stock:sync" description="Import one versioned ERP stock snapshot (local mock)."/>
         </service>
     </services>
 </container>

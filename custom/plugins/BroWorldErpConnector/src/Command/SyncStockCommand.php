@@ -24,7 +24,7 @@ final class SyncStockCommand extends Command
         $this->setDescription('Import one versioned ERP stock snapshot (local mock).')
             ->addArgument('sku', InputArgument::REQUIRED)
             ->addOption('quantity', null, InputOption::VALUE_REQUIRED, 'Mock quantity', '42')
-            ->addOption('version', null, InputOption::VALUE_REQUIRED, 'Mock revision', '1')
+            ->addOption('revision', null, InputOption::VALUE_REQUIRED, 'Mock revision', '1')
             ->addOption('dry-run', null, InputOption::VALUE_NONE, 'Fetch and validate without writing');
     }
 
@@ -32,7 +32,7 @@ final class SyncStockCommand extends Command
     {
         try {
             $q = filter_var($input->getOption('quantity'), FILTER_VALIDATE_INT);
-            $v = filter_var($input->getOption('version'), FILTER_VALIDATE_INT);
+            $v = filter_var($input->getOption('revision'), FILTER_VALIDATE_INT);
             if ($q === false || $v === false) { throw new \InvalidArgumentException(); }
             $requested = new StockSnapshot((string) $input->getArgument('sku'), $q, $v);
             $snapshot = $this->source->fetch($requested->sku, $q, $v);
@@ -43,6 +43,13 @@ final class SyncStockCommand extends Command
             $result = $this->sync->apply($snapshot, Context::createDefaultContext());
             $output->writeln(sprintf('%s: %s stock=%d version=%d', $result, $snapshot->sku, $snapshot->quantity, $snapshot->version));
             return in_array($result, ['applied','duplicate','stale'], true) ? self::SUCCESS : self::FAILURE;
+        } catch (\LogicException $e) {
+            if ($e->getMessage() === 'ERP configuration missing: set BW_ERP_BASE_URL and BW_ERP_TOKEN.') {
+                $output->writeln('<error>ERP configuration missing: set BW_ERP_BASE_URL and BW_ERP_TOKEN.</error>');
+                return self::FAILURE;
+            }
+            $output->writeln('<error>ERP stock sync failed ('.get_class($e).'). Check configuration and service logs.</error>');
+            return self::FAILURE;
         } catch (\Throwable $e) {
             $output->writeln('<error>ERP stock sync failed ('.get_class($e).'). Check configuration and service logs.</error>');
             return self::FAILURE;

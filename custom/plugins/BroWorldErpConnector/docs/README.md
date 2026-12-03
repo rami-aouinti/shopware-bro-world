@@ -1,6 +1,6 @@
 # BroWorldErpConnector
 
-Statut : v0.2.0, import de stock unitaire avec ERP mock HTTP, journal et contrôle de version implémentés. Export commandes, prix, workers et administration restent à développer.
+Statut : v0.2.1, import de stock unitaire avec ERP mock HTTP, journal et contrôle de version implémentés. Export commandes, prix, workers et administration restent à développer.
 
 ## Objectif métier
 Échanger les données de commerce avec un ERP.
@@ -42,10 +42,13 @@ docker compose exec -T -e BW_ERP_BASE_URL=http://erp-mock:8080 -e BW_ERP_TOKEN=l
 Si non installé, remplacer update par plugin:install --activate. Si inactif, activer. Choisir un SKU de test existant, non utilisé par des commandes réelles.
 ```bash
 SKU=SW10001 # remplacer par un SKU de test exact
-docker compose exec -T -e BW_ERP_BASE_URL=http://erp-mock:8080 -e BW_ERP_TOKEN=local-demo-only shopware bin/console bw:erp:stock:sync "$SKU" --quantity=42 --version=1 --dry-run
-docker compose exec -T -e BW_ERP_BASE_URL=http://erp-mock:8080 -e BW_ERP_TOKEN=local-demo-only shopware bin/console bw:erp:stock:sync "$SKU" --quantity=42 --version=1
+docker compose exec -T -e BW_ERP_BASE_URL=http://erp-mock:8080 -e BW_ERP_TOKEN=local-demo-only shopware bin/console bw:erp:stock:sync "$SKU" --quantity=42 --revision=1 --dry-run
+docker compose exec -T -e BW_ERP_BASE_URL=http://erp-mock:8080 -e BW_ERP_TOKEN=local-demo-only shopware bin/console bw:erp:stock:sync "$SKU" --quantity=42 --revision=1
 ```
 Relancer même commande => duplicate ; version 2 avec quantité 50 => applied ; version 1 => stale ; version 2 avec quantité 51 => conflict. Vérifier stock dans Admin et journal SQL. Ne pas relancer une ancienne version pour restaurer le stock : utiliser une révision supérieure. Le test autonome : docker compose exec -T shopware php custom/plugins/BroWorldErpConnector/tests/stock-snapshot.php. Migration non destructive, données techniques conservées à la désinstallation pour le moment. Aucun build administration requis. Aucun test runtime effectué par l'auteur.
 
 ## Entretien
 Ich trenne den HTTP-Adapter von der fachlichen Synchronisation. Über den DAL aktualisiere ich nur den Lagerbestand. Mit einer Versionsnummer und einem transaktionalen Journal erkenne ich doppelte, veraltete und widersprüchliche Nachrichten. Für eine produktive Integration würde ich zusätzlich Bestandsreservierungen, Retry-Strategien, Monitoring und einen Abgleich mit dem ERP berücksichtigen.
+
+## Correctif 0.2.1
+Symfony Console réserve --version : utiliser --revision pour la révision du snapshot (le JSON ERP conserve la propriété version). Le tag console.command indique explicitement le nom pour l'enregistrement différé. Les variables ERP sont optionnelles au démarrage du conteneur DI ; le client refuse explicitement un appel non configuré. Aucun token par défaut n'est introduit dans le code PHP. Sur un conteneur Dockware existant, utiliser les variables explicites via docker compose exec -e comme ci-dessus, sans recréation. Le SKU doit correspondre exactement à un produit existant (par exemple SWDEMO10005.1 si présent).
