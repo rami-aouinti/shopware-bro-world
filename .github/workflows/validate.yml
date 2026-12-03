@@ -1,0 +1,9 @@
+name: Validate development setup
+on: [push, pull_request]
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: for file in scripts/*.sh; do bash -n "$file"; done
+      - run: docker compose config --quiet

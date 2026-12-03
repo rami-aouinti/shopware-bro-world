@@ -1,0 +1,26 @@
+name: shopware-bro-world
+services:
+  shopware:
+    build:
+      context: .
+      args:
+        SHOPWARE_VERSION: ${SHOPWARE_VERSION:-6.7.2.2}
+    ports:
+      - "127.0.0.1:${SHOPWARE_PORT:-8080}:80"
+    volumes:
+      - ./custom/plugins:/var/www/html/custom/plugins
+      - shopware-db:/var/lib/mysql
+    environment:
+      XDEBUG_ENABLED: "0"
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost/admin >/dev/null"]
+      interval: 15s
+      timeout: 10s
+      retries: 40
+      start_period: 90s
+  mailpit:
+    image: axllent/mailpit:v1.27
+    ports:
+      - "127.0.0.1:8025:8025"
+volumes:
+  shopware-db:

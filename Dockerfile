@@ -1,0 +1,2 @@
+ARG SHOPWARE_VERSION=6.7.2.2
+FROM dockware/shopware:${SHOPWARE_VERSION}
