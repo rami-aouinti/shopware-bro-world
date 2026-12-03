@@ -7,7 +7,6 @@ use Shopware\Core\Framework\DataAbstractionLayer\EntityRepository;
 use Shopware\Core\Framework\Context;
 use Shopware\Core\Framework\DataAbstractionLayer\Search\Criteria;
 use BroWorldErpConnector\Core\Content\OrderExport\OrderExportEntity;
-use BroWorldErpConnector\Export\RetryPolicy;
 final readonly class OrderExportQueue {
     public function __construct(private Connection $db, private EntityRepository $repository) {}
     public function enqueue(string $orderId): void {
@@ -26,28 +25,48 @@ final readonly class OrderExportQueue {
             ORDER BY o.created_at,o.id LIMIT 200",[\Shopware\Core\Defaults::LIVE_VERSION]);
     }
     public function due(): array {
-        $this->db->executeStatement("UPDATE bw_erp_order_export SET status='failed',last_error='attempt_limit',lease_token=NULL,updated_at=UTC_TIMESTAMP(3)
-            WHERE status='processing' AND available_at<=UTC_TIMESTAMP(3) AND attempts>=?",[RetryPolicy::MAX_ATTEMPTS]);
         return $this->db->fetchFirstColumn("SELECT LOWER(HEX(id)) FROM bw_erp_order_export
-            WHERE status IN ('pending','processing') AND available_at<=UTC_TIMESTAMP(3) AND attempts<?
-            ORDER BY available_at,id LIMIT 100",[RetryPolicy::MAX_ATTEMPTS]);
+            WHERE status='pending' AND available_at<=UTC_TIMESTAMP(3)
+            ORDER BY available_at,id LIMIT 100");
     }
+
+    /** The Doctrine sender and this transaction must use the same default DBAL connection. */
+    public function publish(string $id, callable $send): bool {
+        return $this->db->transactional(function () use ($id,$send): bool {
+            $n=$this->db->executeStatement("UPDATE bw_erp_order_export SET status='queued',updated_at=UTC_TIMESTAMP(3)
+                WHERE id=UNHEX(?) AND status='pending' AND available_at<=UTC_TIMESTAMP(3)",[$id]);
+            if (!$n) { return false; }
+            $send();
+            return true;
+        });
+    }
+
     public function claim(string $id,string $token): ?OrderExportEntity {
         $n=$this->db->executeStatement("UPDATE bw_erp_order_export SET status='processing',attempts=attempts+1,lease_token=?,available_at=DATE_ADD(UTC_TIMESTAMP(3),INTERVAL 120 SECOND),updated_at=UTC_TIMESTAMP(3)
-            WHERE id=UNHEX(?) AND status IN ('pending','processing') AND available_at<=UTC_TIMESTAMP(3) AND attempts<?",[$token,$id,RetryPolicy::MAX_ATTEMPTS]);
-        if (!$n) { return null; }
+            WHERE id=UNHEX(?) AND (status IN ('queued','retrying','failed') OR (status='processing' AND available_at<=UTC_TIMESTAMP(3)))",[$token,$id]);
+        if (!$n) {
+            $status=$this->db->fetchOne("SELECT status FROM bw_erp_order_export WHERE id=UNHEX(?)",[$id]);
+            if ($status==='processing') { throw new \RuntimeException('ERP export lease busy'); }
+            return null;
+        }
         $row=$this->repository->search(new Criteria([$id]),Context::createDefaultContext())->first();
         return $row instanceof OrderExportEntity ? $row : throw new \RuntimeException('Export record missing');
     }
     public function freeze(string $id,string $token,array $payload): bool {
         return $this->db->executeStatement("UPDATE bw_erp_order_export SET payload=?,updated_at=UTC_TIMESTAMP(3) WHERE id=UNHEX(?) AND lease_token=? AND status='processing' AND available_at>UTC_TIMESTAMP(3)",[json_encode($payload,JSON_THROW_ON_ERROR),$id,$token])===1;
     }
-    public function finish(string $id,string $token,string $status,?string $error,int $delay=0): void {
-        $this->db->executeStatement("UPDATE bw_erp_order_export SET status=?,last_error=?,lease_token=NULL,available_at=TIMESTAMPADD(SECOND,?,UTC_TIMESTAMP(3)),updated_at=UTC_TIMESTAMP(3)
-            WHERE id=UNHEX(?) AND lease_token=? AND status='processing'",[$status,$error,$delay,$id,$token]);
+    public function finish(string $id,string $token,string $status,?string $error): void {
+        $n=$this->db->executeStatement("UPDATE bw_erp_order_export SET status=?,last_error=?,lease_token=NULL,available_at=UTC_TIMESTAMP(3),updated_at=UTC_TIMESTAMP(3)
+            WHERE id=UNHEX(?) AND lease_token=? AND status='processing'",[$status,$error,$id,$token]);
+        if (!$n) { throw new \RuntimeException('ERP export lease lost'); }
     }
-    public function retry(string $id): bool {
-        return $this->db->executeStatement("UPDATE bw_erp_order_export SET status='pending',attempts=0,last_error=NULL,available_at=UTC_TIMESTAMP(3),updated_at=UTC_TIMESTAMP(3)
-            WHERE id=UNHEX(?) AND status='failed'",[$id])===1;
+    public function markFailed(string $id): void {
+        $this->db->executeStatement("UPDATE bw_erp_order_export SET status='failed',updated_at=UTC_TIMESTAMP(3)
+            WHERE id=UNHEX(?) AND status IN ('queued','retrying')",[$id]);
+    }
+    // Only for legacy failed rows without a failure transport message. Do not mix with native retry.
+    public function retryLegacy(string $id): bool {
+        return $this->db->executeStatement("UPDATE bw_erp_order_export SET status='pending',available_at=UTC_TIMESTAMP(3),updated_at=UTC_TIMESTAMP(3)
+            WHERE id=UNHEX(?) AND status='legacy_failed'",[$id])===1;
     }
 }

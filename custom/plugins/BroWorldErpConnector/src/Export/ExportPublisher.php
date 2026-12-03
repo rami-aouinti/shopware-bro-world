@@ -9,7 +9,10 @@ final readonly class ExportPublisher {
     public function publish(): int {
         $this->queue->reconcile();
         $ids=$this->queue->due();
-        foreach ($ids as $id) { $this->bus->dispatch(new ExportOrderMessage($id)); }
-        return count($ids);
+        $count=0;
+        foreach ($ids as $id) {
+            if ($this->queue->publish($id,fn()=> $this->bus->dispatch(new ExportOrderMessage($id)))) { ++$count; }
+        }
+        return $count;
     }
 }

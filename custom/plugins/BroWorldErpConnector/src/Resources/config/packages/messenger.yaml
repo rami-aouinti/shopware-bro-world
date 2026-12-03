@@ -1,0 +1,21 @@
+framework:
+    messenger:
+        transports:
+            erp_async:
+                dsn: 'doctrine://default'
+                options:
+                    queue_name: bw_erp_async
+                    redeliver_timeout: 3600
+                failure_transport: erp_failed
+                retry_strategy:
+                    max_retries: 4
+                    delay: 30000
+                    multiplier: 2
+                    max_delay: 900000
+                    jitter: 0.1
+            erp_failed:
+                dsn: 'doctrine://default'
+                options:
+                    queue_name: bw_erp_failed
+        routing:
+            'BroWorldErpConnector\Message\ExportOrderMessage': erp_async

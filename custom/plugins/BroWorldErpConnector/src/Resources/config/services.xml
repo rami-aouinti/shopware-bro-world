@@ -36,14 +36,15 @@
         <service id="BroWorldErpConnector\Core\Content\OrderExport\OrderExportDefinition"><tag name="shopware.entity.definition" entity="bw_erp_order_export"/></service>
         <service id="BroWorldErpConnector\Repository\OrderExportQueue"><argument type="service" id="Doctrine\DBAL\Connection"/><argument type="service" id="bw_erp_order_export.repository"/></service>
         <service id="BroWorldErpConnector\Export\OrderPayloadFactory"><argument type="service" id="order.repository"/></service>
-        <service id="BroWorldErpConnector\Export\RetryPolicy"></service>
+        <service id="BroWorldErpConnector\Export\FailureClassifier"></service>
         <service id="BroWorldErpConnector\Export\HttpOrderGateway"><argument type="service" id="http_client"/><argument>%env(default::BW_ERP_BASE_URL)%</argument><argument>%env(default::BW_ERP_TOKEN)%</argument></service>
-        <service id="BroWorldErpConnector\Message\ExportOrderHandler"><tag name="messenger.message_handler" handles="BroWorldErpConnector\Message\ExportOrderMessage"/></service>
+        <service id="BroWorldErpConnector\Message\ExportOrderHandler"><tag name="messenger.message_handler" handles="BroWorldErpConnector\Message\ExportOrderMessage" from_transport="erp_async"/></service>
         <service id="BroWorldErpConnector\Subscriber\OrderPlacedSubscriber"><tag name="kernel.event_subscriber"/></service>
         <service id="BroWorldErpConnector\Export\ExportPublisher"></service>
         <service id="BroWorldErpConnector\ScheduledTask\OrderExportTask"><tag name="shopware.scheduled.task"/></service>
         <service id="BroWorldErpConnector\ScheduledTask\OrderExportTaskHandler"><argument type="service" id="scheduled_task.repository"/><argument type="service" id="logger"/><tag name="messenger.message_handler" handles="BroWorldErpConnector\ScheduledTask\OrderExportTask"/></service>
         <service id="BroWorldErpConnector\Command\ExportQueueCommand"><tag name="console.command" command="bw:erp:orders"/></service>
         <service id="BroWorldErpConnector\Export\OrderGateway" alias="BroWorldErpConnector\Export\HttpOrderGateway"/>
+        <service id="BroWorldErpConnector\Subscriber\ErpMessengerSubscriber"><tag name="kernel.event_subscriber"/></service>
     </services>
 </container>

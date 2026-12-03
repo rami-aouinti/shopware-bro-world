@@ -1,12 +1,12 @@
 <?php declare(strict_types=1);
 namespace BroWorldErpConnector\Message;
-
 use BroWorldErpConnector\Repository\OrderExportQueue;
-use BroWorldErpConnector\Export\{OrderPayloadFactory,OrderGateway,RetryPolicy,ExportFailure};
+use BroWorldErpConnector\Export\{OrderPayloadFactory,OrderGateway,ExportFailure,FailureClassifier};
 use Shopware\Core\Framework\Uuid\Uuid;
-use Psr\Log\LoggerInterface;
+use Symfony\Component\Messenger\Exception\UnrecoverableMessageHandlingException;
+
 final readonly class ExportOrderHandler {
-    public function __construct(private OrderExportQueue $queue,private OrderPayloadFactory $factory,private OrderGateway $gateway,private RetryPolicy $policy,private LoggerInterface $logger) {}
+    public function __construct(private OrderExportQueue $queue,private OrderPayloadFactory $factory,private OrderGateway $gateway,private FailureClassifier $classifier) {}
     public function __invoke(ExportOrderMessage $message): void {
         $id=$message->exportId; $token=Uuid::randomHex();
         $row=$this->queue->claim($id,$token);
@@ -15,20 +15,21 @@ final readonly class ExportOrderHandler {
             $payload=$row->getPayload();
             if ($payload===null) {
                 $payload=$this->factory->build($row->getOrderId());
-                if (!$this->queue->freeze($id,$token,$payload)) { return; }
+                if (!$this->queue->freeze($id,$token,$payload)) { throw new \RuntimeException('ERP export lease lost'); }
             }
             $this->gateway->send('shopware-order-'.$row->getOrderId(),$payload);
         } catch (ExportFailure $e) {
-            $retry=$row->getAttempts()<RetryPolicy::MAX_ATTEMPTS && $this->policy->retryable($e->httpStatus);
-            $this->queue->finish($id,$token,$retry?'pending':'failed','http_'.$e->httpStatus,$retry?$this->policy->delay($row->getAttempts()):0);
-            return;
+            $this->queue->finish($id,$token,'retrying','http_'.$e->httpStatus);
+            if (!$this->classifier->retryable($e->httpStatus)) {
+                throw new UnrecoverableMessageHandlingException('Permanent ERP HTTP error '.$e->httpStatus,0,$e);
+            }
+            throw $e;
         } catch (\DomainException $e) {
-            $this->queue->finish($id,$token,'failed','invalid_order'); return;
+            $this->queue->finish($id,$token,'retrying','invalid_order');
+            throw new UnrecoverableMessageHandlingException('Invalid order',0,$e);
         } catch (\Throwable $e) {
-            $this->logger->error('ERP export unexpected failure',['exportId'=>$id,'exceptionClass'=>get_class($e)]);
-            $retry=$row->getAttempts()<RetryPolicy::MAX_ATTEMPTS;
-            $this->queue->finish($id,$token,$retry?'pending':'failed','unexpected',$retry?$this->policy->delay($row->getAttempts()):0);
-            return;
+            $this->queue->finish($id,$token,'retrying','unexpected');
+            throw new \RuntimeException('ERP export failed: '.get_class($e));
         }
         $this->queue->finish($id,$token,'exported',null);
     }
