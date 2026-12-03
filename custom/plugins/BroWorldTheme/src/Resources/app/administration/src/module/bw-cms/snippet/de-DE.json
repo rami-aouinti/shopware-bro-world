@@ -6,5 +6,13 @@
     "button": "Button-Text",
     "link": "Interner Link",
     "preview": "Kampagnenbanner"
+  },
+  "bwShowcase": {
+    "label": "BroWorld Produktauswahl",
+    "title": "Titel",
+    "products": "Produkte",
+    "selected": "Ausgewählte Produkte",
+    "limit": "Maximal 12 Produkte auswählen.",
+    "error": "Produkte konnten nicht geladen werden."
   }
 }

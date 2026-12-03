@@ -1,0 +1,8 @@
+<div>
+    <sw-text-field :label="$t('bwShowcase.title')" :value="element.config.title.value" @update:value="onTitleChange" />
+    <p>{{ $t('bwShowcase.limit') }}</p>
+    <p v-if="failed" role="alert">{{ $t('bwShowcase.error') }}</p>
+    <sw-entity-multi-select v-if="productCollection && !loading && !failed"
+        :entity-collection="productCollection" :criteria="criteria"
+        :label="$t('bwShowcase.products')" @update:entity-collection="onProductsChange" />
+</div>

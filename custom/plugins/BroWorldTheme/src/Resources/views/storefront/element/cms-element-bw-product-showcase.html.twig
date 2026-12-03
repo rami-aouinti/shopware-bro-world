@@ -1,0 +1,14 @@
+{% block element_bw_product_showcase %}
+    {% if element.data.products.elements is not empty %}
+        <section class="bw-showcase">
+            {% if element.config.title.value %}
+                <h2 class="bw-showcase__title">{{ element.config.title.value }}</h2>
+            {% endif %}
+            <div class="bw-showcase__grid">
+                {% for product in element.data.products.elements %}
+                    {% sw_include '@Storefront/storefront/component/product/card/box.html.twig' with {product: product, layout: 'standard', displayMode: 'standard'} %}
+                {% endfor %}
+            </div>
+        </section>
+    {% endif %}
+{% endblock %}

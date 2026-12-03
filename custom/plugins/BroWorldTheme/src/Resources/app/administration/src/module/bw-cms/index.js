@@ -6,3 +6,4 @@ import frFR from './snippet/fr-FR.json';
 Shopware.Locale.extend('en-GB', enGB);
 Shopware.Locale.extend('de-DE', deDE);
 Shopware.Locale.extend('fr-FR', frFR);
+import './showcase';
