@@ -1,0 +1,10 @@
+# Decisions senior — operations 0.2.0
+
+1. Computed visibility vs persisted state: dates remain authoritative per request; the lifecycle projection allows asynchronous audit/notifications without worker dependency. A delayed worker does not make an expired campaign visible. A snapshot is not a full historical event stream.
+2. Transactional outbox: lock campaign row and atomically save observed state and event in one DB transaction. A broker outage leaves pending rows; next tick retries. Publish-before-mark allows duplicate deliveries, not lost events. No global worker lock required for correctness, but duplicate publish costs capacity.
+3. Inbox: message ID and statistics update share one transaction. Duplicate event has no second aggregate effect. Rollback on errors allows retries; poison messages require native failure transport operations. Retention must not permit old events to be applied twice.
+4. CQRS: daily aggregate is a read model, not event sourcing. It is eventually consistent. No order attribution until trusted checkout integration. Lifecycle logging is not a notification service.
+5. Security: context-bound signed token, narrow type allowlist, expiry and deterministic event IDs. Server-side consent denies by default, not an insecure browser checkbox. Token minting can still be abused; add rate limiting and consent integration before enabling tracking.
+6. Administration: structured repeatable form reduces operator errors without prematurely migrating existing JSON storage. Backend write validation remains necessary because API clients bypass the UI.
+7. Scaling: bounded outbox dispatch, cursor traversal of campaigns, indexed pending rows. Measure full sweep cost; introduce sharded/limited reconciliation for very large installations. No promise of exact transition event delivery time.
+8. Tests: pure domain checks independent from Shopware; runtime verification requires Dockware. Reproduce duplicate dispatch, DB rollback, queue failure, campaign deletion, consent denial and cache separation. Test backup/restore and retention before production.

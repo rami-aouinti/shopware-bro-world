@@ -30,7 +30,7 @@ final class CampaignSelector
             if ($campaign->getProductIds() !== [] && !$items) { continue; }
             $variant = $this->assignment->choose($campaign->getVariants(),$campaign->getId(),$context->getCustomer()?->getId(),$this->secret);
             if ($variant === null) { continue; }
-            return ['variant'=>$variant,'products'=>array_values($items)];
+            return ['campaignId'=>$campaign->getId(),'variant'=>$variant,'products'=>array_values($items)];
         }
         return null;
     }

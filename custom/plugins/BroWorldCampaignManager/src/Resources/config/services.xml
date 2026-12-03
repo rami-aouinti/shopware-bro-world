@@ -13,8 +13,20 @@
    <argument key="$secret">%kernel.secret%</argument>
   </service>
   <service id="BroWorldCampaignManager\Storefront\Controller\CampaignController" public="true">
+   <argument key="$clock" type="service" id="clock"/>
    <call method="setContainer"><argument type="service" id="service_container"/></call>
   </service>
   <service id="BroWorldCampaignManager\Storefront\Cms\CampaignPlacementResolver"><tag name="shopware.cms.data_resolver"/></service>
+  <service id="BroWorldCampaignManager\Domain\Tracking\TrackingToken"><argument key="$secret">%kernel.secret%</argument></service>
+  <service id="BroWorldCampaignManager\Application\TrackingIngest"><argument key="$clock" type="service" id="clock"/></service>
+  <service id="BroWorldCampaignManager\Infrastructure\Messaging\Outbox"/>
+  <service id="BroWorldCampaignManager\Application\LifecycleReconciler"><argument key="$clock" type="service" id="clock"/></service>
+  <service id="BroWorldCampaignManager\Infrastructure\Messaging\CampaignMessageHandler"><tag name="messenger.message_handler" handles="BroWorldCampaignManager\Infrastructure\Messaging\CampaignMessage"/></service>
+  <service id="BroWorldCampaignManager\Infrastructure\ScheduledTask\CampaignMaintenanceTask"><tag name="shopware.scheduled.task"/></service>
+  <service id="BroWorldCampaignManager\Infrastructure\ScheduledTask\CampaignMaintenanceHandler">
+   <argument type="service" id="scheduled_task.repository"/><argument type="service" id="logger"/>
+   <tag name="messenger.message_handler" handles="BroWorldCampaignManager\Infrastructure\ScheduledTask\CampaignMaintenanceTask"/>
+  </service>
+  <service id="BroWorldCampaignManager\Command\CampaignStatisticsCommand"><tag name="console.command"/></service>
  </services>
 </container>

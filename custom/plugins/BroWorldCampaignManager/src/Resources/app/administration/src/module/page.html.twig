@@ -22,8 +22,22 @@
      <sw-entity-single-select entity="customer_group" label="Customer group (optional)" v-model:value="entry.customerGroupId"/>
      <sw-entity-single-select entity="rule" label="Context rule (optional)" v-model:value="entry.ruleId"/>
      <sw-entity-single-select entity="promotion" label="Promotion (optional)" v-model:value="entry.promotionId"/>
-     <sw-textarea-field label="Variant JSON" v-model:value="variantsText"/>
-     <sw-textarea-field label="Product IDs JSON (max 12)" v-model:value="productsText"/>
+     <h3>Variants</h3>
+     <div v-for="(variant,index) in variants" :key="index">
+       <sw-text-field label="Variant key" v-model:value="variant.key"/>
+       <sw-text-field label="Headline" v-model:value="variant.headline"/>
+       <sw-textarea-field label="Description" v-model:value="variant.description"/>
+       <sw-text-field label="Internal link" v-model:value="variant.link"/>
+       <sw-number-field label="Weight" v-model:value="variant.weight"/>
+       <sw-button @click="variants.splice(index,1)">Remove variant</sw-button>
+     </div>
+     <sw-button :disabled="variants.length>=10" @click="addVariant">Add variant</sw-button>
+     <h3>Products</h3>
+     <div v-for="(product,index) in products" :key="index">
+       <sw-entity-single-select entity="product" label="Product" :value="product" @update:value="products[index]=$event"/>
+       <sw-button @click="products.splice(index,1)">Remove product</sw-button>
+     </div>
+     <sw-button :disabled="products.length>=12" @click="addProduct">Add product</sw-button>
      <sw-button variant="primary" :disabled="busy" @click="save">Save</sw-button><sw-button @click="entry=null">Cancel</sw-button>
    </sw-card>
   </sw-card-view>

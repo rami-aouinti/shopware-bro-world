@@ -29,3 +29,25 @@ DAL permissions and admin ACL mapping; server-side eligibility; restricted paylo
 
 ## ADRs / next phases
 See [architecture decisions](architecture.md). Missing relative to the complete target: normalized variants/media/product associations, multiple promotions/channels, full localized editor, backend write validation, stock freshness/ERP events, Redis atomic caps, consent-aware signed tracking events, Messenger retries and analytics projections, dashboard, scheduling lifecycle events, cache tags/TTL, observability and integration/E2E.
+
+## 0.2.0 — Lifecycle, reliable messaging and structured editor
+This release supersedes the earlier JSON editor: repeatable variant fields and native product selects. Storage is still JSON. Added lifecycle projection and transactional outbox, minutely Shopware scheduled task, message handler and transactional inbox + daily analytics aggregation. Lifecycle state is observational, never used to decide storefront visibility. The reconciler observes current campaign configuration, not historical transitions missed during downtime or promotion eligibility. Outbox dispatch and mark-published are deliberately at-least-once; concurrent publishers may duplicate messages, inbox uniqueness protects projections. Logs are diagnostic, not exactly-once external delivery. Keep inbox entries as long as replay is possible; retention/cleanup remains a deployment decision. Use native Shopware async transport and configured retry/failure transport; verify actual routing locally.
+
+Tracking tokens expire in 15 minutes, bind channel and context via HMAC, and generate one event ID per token and event type. A token is not proof of human view. Tracking endpoint defaults to HTTP 403 until a trusted server-side CMP integration sets the consent request attribute; there is deliberately no browser collection enabled in this release. Do not set consent from an arbitrary client header. No customer ID stored in statistics. Statistics CLI is for operators; UI dashboard and order attribution are pending.
+
+### Update and run
+```bash
+bash scripts/console.sh plugin:refresh
+bash scripts/console.sh plugin:update BroWorldCampaignManager
+bash scripts/console.sh scheduled-task:register
+bash scripts/console.sh scheduled-task:list
+# Separate terminals, verify transport names first:
+bash scripts/console.sh scheduled-task:run
+bash scripts/console.sh messenger:consume async low_priority --time-limit=3600
+bash scripts/console.sh bw:campaign:statistics
+docker compose exec -T shopware php custom/plugins/BroWorldCampaignManager/tests/operations.php
+```
+Rebuild Administration/Storefront as above. Test transition boundaries, replay duplicate message, outbox interrupted after dispatch, worker downtime, consent-denied endpoint, and restricted editor ACL. Build/migrations/worker integration not executed here.
+
+### Remaining
+Redis frequency capping, public fragment TTL/tags, normalized media/variant/product associations, backend DAL write validator, ERP freshness and events, consent adapter and actual storefront tracking, rate limiting, dashboard, conversion attribution, translations, retention, observability and integration/E2E remain open. No production readiness claimed.
