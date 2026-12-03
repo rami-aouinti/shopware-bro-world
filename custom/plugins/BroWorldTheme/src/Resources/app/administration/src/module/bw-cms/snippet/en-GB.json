@@ -5,7 +5,9 @@
     "description": "Description",
     "button": "Button label",
     "link": "Internal link",
-    "preview": "Campaign banner"
+    "preview": "Campaign banner",
+    "promotion": "Associated promotion (optional)",
+    "promotionHelp": "The banner follows the promotion dates, active status and sales channel. No promotion means always visible."
   },
   "bwShowcase": {
     "label": "BroWorld product showcase",

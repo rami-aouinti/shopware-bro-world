@@ -28,6 +28,7 @@ Shopware.Service('cmsService').registerCmsElement({
     configComponent: 'sw-cms-el-config-bw-campaign',
     previewComponent: 'sw-cms-el-preview-bw-campaign',
     defaultConfig: {
+        promotionId: { source: 'static', value: null },
         headline: { source: 'static', value: '' },
         description: { source: 'static', value: '' },
         button: { source: 'static', value: '' },

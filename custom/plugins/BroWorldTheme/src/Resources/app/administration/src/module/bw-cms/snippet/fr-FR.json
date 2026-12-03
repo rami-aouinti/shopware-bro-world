@@ -5,7 +5,9 @@
     "description": "Description",
     "button": "Texte du bouton",
     "link": "Lien interne",
-    "preview": "Bannière de campagne"
+    "preview": "Bannière de campagne",
+    "promotion": "Promotion associée (facultatif)",
+    "promotionHelp": "Le banner suit les dates, le statut actif et le canal de la promotion. Sans promotion, il reste visible."
   },
   "bwShowcase": {
     "label": "Sélection de produits BroWorld",

@@ -3,7 +3,8 @@
     {% set description = element.config.description.value|default('') %}
     {% set button = element.config.button.value|default('') %}
     {% set link = element.config.link.value|default('')|trim %}
-    {% if headline or description %}
+    {% if element.data.promotionLinked|default(false) %}<!-- bw-promotion-banner -->{% endif %}
+    {% if (not element.config.promotionId.value|default('') or (element.data and element.data.visible)) and (headline or description) %}
         <section class="bw-campaign">
             {% if headline %}<h2 class="bw-campaign__headline">{{ headline }}</h2>{% endif %}
             {% if description %}<p class="bw-campaign__description">{{ description }}</p>{% endif %}

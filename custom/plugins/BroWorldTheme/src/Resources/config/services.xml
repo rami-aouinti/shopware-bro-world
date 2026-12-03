@@ -5,5 +5,9 @@
         <service id="BroWorldTheme\Cms\ProductShowcaseResolver">
             <tag name="shopware.cms.data_resolver"/>
         </service>
+        <service id="BroWorldTheme\Cms\CampaignBannerResolver">
+            <tag name="shopware.cms.data_resolver"/>
+        </service>
+        <service id="BroWorldTheme\Subscriber\CampaignCacheSubscriber"/>
     </services>
 </container>

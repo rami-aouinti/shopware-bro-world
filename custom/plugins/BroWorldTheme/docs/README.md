@@ -90,3 +90,25 @@ Les critères avec associations et filtres ne sont pas forcément fusionnés ent
 Même build que 0.3.0. Dans Shopping Experiences > Commerce, ajouter BroWorld product showcase, sélectionner des produits, enregistrer et assigner le layout. Vérifier rechargement du formulaire, prix/devise, visibilité d'un produit désactivé ou limité à un autre canal, sélection vide, ordre et responsive. Le test autonome peut être exécuté via docker compose exec -T shopware php custom/plugins/BroWorldTheme/tests/product-selection.php. L'intégration et le build ne sont pas encore validés.
 ### Entretien
 Mit collect() definiere ich die benötigten DAL-Criteria. Shopware lädt die Daten im Verkaufskanal-Kontext. Mit enrich() übertrage ich die Ergebnisse in den CMS-Slot. Dadurch verwende ich native Preisberechnung und Sichtbarkeitsregeln, statt eigene SQL-Abfragen oder Preise zu implementieren.
+
+## 0.5.0 — Scheduled promotion banner
+
+Le bloc bw-campaign accepte une promotion native facultative (Marketing > Promotions). Aucun nouveau schéma ni duplication des dates. Créer une promotion active, définir Valid from / Valid until, assigner le canal, puis sélectionner la promotion dans les paramètres du banner dans Shopping Experiences. Enregistrer et publier le layout. Sans promotion, les anciens banners restent statiques. Une référence invalide ou supprimée masque le banner.
+
+CampaignBannerResolver collecte PromotionDefinition et salesChannels via DAL, puis enrich appelle CampaignVisibility. La période est [début, fin), avec dates absolues et comparaison côté serveur. Les codes privés et l'entité promotion ne sont jamais exposés dans le Struct. Les règles de panier, quotas et remises restent gérés par le moteur natif ; la visibilité ne garantit pas une réduction. Le rôle Administration doit pouvoir lire les promotions. Le bloc CMS externe peut conserver ses marges même lorsque le contenu est masqué.
+
+### Cache et exploitation
+La première implémentation privilégie la fraîcheur : CampaignCacheSubscriber applique private/no-store aux réponses contenant un banner lié (même masqué), via attribut de requête et marqueur HTML. Pas de Scheduled Task ni de worker nécessaire ; recalcul à chaque nouvelle requête non cachée. Purger les caches Shopware et CDN après déploiement, et après changement de layout si une ancienne page reste en cache. Vérifier les headers en production avec cache HTTP activé et CDN respectant no-store. Une page déjà ouverte ne change pas sans rechargement. Coût : perte du cache HTTP de la page concernée ; optimiser ultérieurement par TTL borné et invalidation ciblée, après mesures. Aucun timing garanti si une couche de cache ignore les directives.
+
+### Installation et validation
+Même build que 0.3.0, puis exécuter :
+
+```bash
+docker compose exec -T shopware php custom/plugins/BroWorldTheme/tests/campaign-visibility.php
+bash scripts/console.sh cache:clear
+```
+
+Tester sans promotion, promotion inactive, avant début, au début, à expiration, dates nulles, promotion supprimée, canal différent, sauvegarde du sélecteur EN/DE/FR, puis deux requêtes successives avec cache HTTP activé autour de la transition. Contrôler Cache-Control: private, no-store et l'absence de code promotionnel dans les données CMS. Vérifier les pages sans banner lié restent cacheables. Tests d'intégration et compilation à effectuer dans Dockware.
+
+### Entretien DE
+Ich nutze die bestehende PromotionEntity statt einer eigenen Kampagnentabelle. Der CMS Resolver lädt die Aktion mit ihren Verkaufskanälen, prüft die zeitliche Gültigkeit und liefert nur die Sichtbarkeit. Für zeitabhängige Inhalte verhindere ich zunächst das HTTP-Caching der betroffenen Seite. Die Rabattberechnung bleibt vollständig bei Shopware.
