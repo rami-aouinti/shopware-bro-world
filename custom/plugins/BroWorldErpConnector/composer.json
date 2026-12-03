@@ -1,0 +1,22 @@
+{
+  "name": "bro-world/erp-connector",
+  "description": "BroWorld ErpConnector development scaffold",
+  "version": "0.1.0",
+  "type": "shopware-platform-plugin",
+  "license": "proprietary",
+  "require": {
+    "shopware/core": "~6.7.0"
+  },
+  "autoload": {
+    "psr-4": {
+      "BroWorldErpConnector\\": "src/"
+    }
+  },
+  "extra": {
+    "shopware-plugin-class": "BroWorldErpConnector\\BroWorldErpConnector",
+    "label": {
+      "en-GB": "BroWorld ErpConnector",
+      "de-DE": "BroWorld ErpConnector"
+    }
+  }
+}

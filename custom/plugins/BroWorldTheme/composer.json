@@ -1,0 +1,22 @@
+{
+  "name": "bro-world/theme",
+  "description": "BroWorld Theme development scaffold",
+  "version": "0.1.0",
+  "type": "shopware-platform-plugin",
+  "license": "proprietary",
+  "require": {
+    "shopware/core": "~6.7.0"
+  },
+  "autoload": {
+    "psr-4": {
+      "BroWorldTheme\\": "src/"
+    }
+  },
+  "extra": {
+    "shopware-plugin-class": "BroWorldTheme\\BroWorldTheme",
+    "label": {
+      "en-GB": "BroWorld Theme",
+      "de-DE": "BroWorld Theme"
+    }
+  }
+}

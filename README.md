@@ -1,6 +1,6 @@
 # BroWorld Shopware Commerce
 
-Portfolio de développement Shopware 6 : boutique, administration et dix extensions métier. Les plugins sont actuellement **spécifiés, pas implémentés**.
+Portfolio de développement Shopware 6 : boutique, administration et dix extensions métier. Les dix plugins disposent de squelettes PHP/Composer détectables par Shopware ; les fonctionnalités métier restent à implémenter. Ils ne sont pas activés automatiquement.
 
 ## Démarrage WSL2
 
@@ -26,6 +26,15 @@ bash scripts/smoke.sh
 Dockware Shopware 6.7.2.2 est une version de développement explicitement documentée par Dockware, pas une affirmation de dernière version. L'image intègre PHP, serveur web et MySQL ; le Dockerfile la dérive. La base utilise un volume nommé et les plugins sont montés depuis Git. Les médias et autres modifications internes au conteneur ne sont pas garantis persistants après recréation. Ne pas utiliser cette configuration en production. Les services Redis, RabbitMQ, ERP et PIM sont prévus dans les lots d'intégration, pas encore activés.
 
 Le script construit et démarre les conteneurs, attend leur disponibilité puis actualise la liste des plugins. Ne jamais utiliser down -v sans accepter la perte de données. En cas d'échec, consulter docker compose logs shopware. Le port publié est limité à localhost.
+
+## Actualiser les plugins après un git pull
+
+```bash
+bash scripts/console.sh plugin:refresh
+bash scripts/console.sh plugin:list
+```
+
+Aucun rebuild ni effacement de la base nécessaire. Les squelettes ne contiennent encore aucune fonctionnalité métier.
 
 ## Documentation
 

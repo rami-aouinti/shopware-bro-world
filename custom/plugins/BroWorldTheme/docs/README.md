@@ -1,6 +1,6 @@
 # BroWorldTheme
 
-Statut : à implémenter. Ce document est le cahier des charges, pas une extension installable.
+Statut : squelette PHP/Composer créé ; fonctionnalités métier à implémenter. Ce document reste le cahier des charges.
 
 ## Objectif métier
 Personnaliser le storefront à partir d'une maquette client.
@@ -19,7 +19,7 @@ Comparer mobile/desktop, contrôler LCP et navigation clavier, compiler le thèm
 
 ## Plan de réalisation
 1. Vérifier les fonctionnalités natives et les points d'extension de la version cible.
-2. Créer le manifeste Composer, la classe Plugin et la configuration DI ; définir les contrats et migrations nécessaires.
+2. Compléter le squelette existant ; définir les contrats et migrations nécessaires.
 3. Implémenter le scénario nominal puis les erreurs, ACL et observabilité.
 4. Ajouter tests unitaires, intégration et scénario de démonstration ; documenter installation, configuration et désinstallation.
 

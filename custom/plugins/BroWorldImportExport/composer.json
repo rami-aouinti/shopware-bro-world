@@ -1,0 +1,22 @@
+{
+  "name": "bro-world/import-export",
+  "description": "BroWorld ImportExport development scaffold",
+  "version": "0.1.0",
+  "type": "shopware-platform-plugin",
+  "license": "proprietary",
+  "require": {
+    "shopware/core": "~6.7.0"
+  },
+  "autoload": {
+    "psr-4": {
+      "BroWorldImportExport\\": "src/"
+    }
+  },
+  "extra": {
+    "shopware-plugin-class": "BroWorldImportExport\\BroWorldImportExport",
+    "label": {
+      "en-GB": "BroWorld ImportExport",
+      "de-DE": "BroWorld ImportExport"
+    }
+  }
+}

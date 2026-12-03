@@ -1,0 +1,22 @@
+{
+  "name": "bro-world/analytics",
+  "description": "BroWorld Analytics development scaffold",
+  "version": "0.1.0",
+  "type": "shopware-platform-plugin",
+  "license": "proprietary",
+  "require": {
+    "shopware/core": "~6.7.0"
+  },
+  "autoload": {
+    "psr-4": {
+      "BroWorldAnalytics\\": "src/"
+    }
+  },
+  "extra": {
+    "shopware-plugin-class": "BroWorldAnalytics\\BroWorldAnalytics",
+    "label": {
+      "en-GB": "BroWorld Analytics",
+      "de-DE": "BroWorld Analytics"
+    }
+  }
+}

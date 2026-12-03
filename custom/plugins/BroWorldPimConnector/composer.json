@@ -1,0 +1,22 @@
+{
+  "name": "bro-world/pim-connector",
+  "description": "BroWorld PimConnector development scaffold",
+  "version": "0.1.0",
+  "type": "shopware-platform-plugin",
+  "license": "proprietary",
+  "require": {
+    "shopware/core": "~6.7.0"
+  },
+  "autoload": {
+    "psr-4": {
+      "BroWorldPimConnector\\": "src/"
+    }
+  },
+  "extra": {
+    "shopware-plugin-class": "BroWorldPimConnector\\BroWorldPimConnector",
+    "label": {
+      "en-GB": "BroWorld PimConnector",
+      "de-DE": "BroWorld PimConnector"
+    }
+  }
+}

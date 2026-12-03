@@ -1,0 +1,22 @@
+{
+  "name": "bro-world/product-recommendation",
+  "description": "BroWorld ProductRecommendation development scaffold",
+  "version": "0.1.0",
+  "type": "shopware-platform-plugin",
+  "license": "proprietary",
+  "require": {
+    "shopware/core": "~6.7.0"
+  },
+  "autoload": {
+    "psr-4": {
+      "BroWorldProductRecommendation\\": "src/"
+    }
+  },
+  "extra": {
+    "shopware-plugin-class": "BroWorldProductRecommendation\\BroWorldProductRecommendation",
+    "label": {
+      "en-GB": "BroWorld ProductRecommendation",
+      "de-DE": "BroWorld ProductRecommendation"
+    }
+  }
+}

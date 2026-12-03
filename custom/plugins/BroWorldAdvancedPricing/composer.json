@@ -1,0 +1,22 @@
+{
+  "name": "bro-world/advanced-pricing",
+  "description": "BroWorld AdvancedPricing development scaffold",
+  "version": "0.1.0",
+  "type": "shopware-platform-plugin",
+  "license": "proprietary",
+  "require": {
+    "shopware/core": "~6.7.0"
+  },
+  "autoload": {
+    "psr-4": {
+      "BroWorldAdvancedPricing\\": "src/"
+    }
+  },
+  "extra": {
+    "shopware-plugin-class": "BroWorldAdvancedPricing\\BroWorldAdvancedPricing",
+    "label": {
+      "en-GB": "BroWorld AdvancedPricing",
+      "de-DE": "BroWorld AdvancedPricing"
+    }
+  }
+}

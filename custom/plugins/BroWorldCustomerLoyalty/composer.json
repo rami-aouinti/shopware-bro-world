@@ -1,0 +1,22 @@
+{
+  "name": "bro-world/customer-loyalty",
+  "description": "BroWorld CustomerLoyalty development scaffold",
+  "version": "0.1.0",
+  "type": "shopware-platform-plugin",
+  "license": "proprietary",
+  "require": {
+    "shopware/core": "~6.7.0"
+  },
+  "autoload": {
+    "psr-4": {
+      "BroWorldCustomerLoyalty\\": "src/"
+    }
+  },
+  "extra": {
+    "shopware-plugin-class": "BroWorldCustomerLoyalty\\BroWorldCustomerLoyalty",
+    "label": {
+      "en-GB": "BroWorld CustomerLoyalty",
+      "de-DE": "BroWorld CustomerLoyalty"
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "name": "bro-world/order-automation",
+  "description": "BroWorld OrderAutomation development scaffold",
+  "version": "0.1.0",
+  "type": "shopware-platform-plugin",
+  "license": "proprietary",
+  "require": {
+    "shopware/core": "~6.7.0"
+  },
+  "autoload": {
+    "psr-4": {
+      "BroWorldOrderAutomation\\": "src/"
+    }
+  },
+  "extra": {
+    "shopware-plugin-class": "BroWorldOrderAutomation\\BroWorldOrderAutomation",
+    "label": {
+      "en-GB": "BroWorld OrderAutomation",
+      "de-DE": "BroWorld OrderAutomation"
+    }
+  }
+}
