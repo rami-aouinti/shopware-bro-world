@@ -1,0 +1,31 @@
+<sw-page>
+ <template #smart-bar-header><h2>BroWorld campaigns</h2></template>
+ <template #smart-bar-actions><sw-button v-if="acl.can('bw_campaign.creator')" variant="primary" @click="create">New campaign</sw-button></template>
+ <template #content>
+  <sw-card-view>
+   <sw-card title="Campaigns">
+    <p v-if="error" role="alert">{{ error }}</p>
+    <div v-for="item in items" :key="item.id" style="display:flex;gap:12px;padding:8px;align-items:center">
+      <strong>{{ item.name }}</strong><span>{{ item.placement }} / {{ item.priority }}</span><span>{{ item.active ? 'Active' : 'Disabled' }}</span>
+      <sw-button v-if="acl.can('bw_campaign.editor')" @click="edit(item)">Edit</sw-button><sw-button v-if="acl.can('bw_campaign.deleter')" @click="remove(item)">Delete</sw-button>
+    </div>
+   </sw-card>
+   <sw-card v-if="entry" title="Configuration">
+     <sw-text-field label="Name" v-model:value="entry.name"/>
+     <sw-text-field label="Placement" v-model:value="entry.placement"/>
+     <sw-switch-field label="Active" v-model:value="entry.active"/>
+     <sw-number-field label="Priority" v-model:value="entry.priority"/>
+     <sw-number-field label="Minimum stock" v-model:value="entry.minimumStock"/>
+     <sw-datepicker date-type="datetime" label="Starts at" v-model:value="entry.startsAt"/>
+     <sw-datepicker date-type="datetime" label="Ends at" v-model:value="entry.endsAt"/>
+     <sw-entity-single-select entity="sales_channel" label="Sales channel" v-model:value="entry.salesChannelId"/>
+     <sw-entity-single-select entity="customer_group" label="Customer group (optional)" v-model:value="entry.customerGroupId"/>
+     <sw-entity-single-select entity="rule" label="Context rule (optional)" v-model:value="entry.ruleId"/>
+     <sw-entity-single-select entity="promotion" label="Promotion (optional)" v-model:value="entry.promotionId"/>
+     <sw-textarea-field label="Variant JSON" v-model:value="variantsText"/>
+     <sw-textarea-field label="Product IDs JSON (max 12)" v-model:value="productsText"/>
+     <sw-button variant="primary" :disabled="busy" @click="save">Save</sw-button><sw-button @click="entry=null">Cancel</sw-button>
+   </sw-card>
+  </sw-card-view>
+ </template>
+</sw-page>

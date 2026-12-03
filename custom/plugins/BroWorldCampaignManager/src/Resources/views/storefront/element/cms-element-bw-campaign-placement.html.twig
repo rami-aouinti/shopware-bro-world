@@ -1,0 +1,3 @@
+{% block element_bw_campaign_placement %}
+    <section hidden class="bw-campaign" data-bw-campaign-placement="{{ path('frontend.bw.campaign', {placement: element.data.placement|default('homepage')}) }}"></section>
+{% endblock %}

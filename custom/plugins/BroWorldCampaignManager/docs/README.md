@@ -1,0 +1,31 @@
+# BroWorldCampaignManager — 0.1.0
+First vertical slice; not production-certified. Independent of BroWorldTheme. Target Shopware 6.7.2.2.
+
+## Install
+```bash
+bash scripts/console.sh plugin:refresh
+bash scripts/console.sh plugin:install --activate BroWorldCampaignManager
+docker compose exec -T shopware bash -lc 'cd /var/www/html && bin/build-administration.sh && bin/build-storefront.sh'
+bash scripts/console.sh theme:compile
+bash scripts/console.sh cache:clear
+docker compose exec -T shopware php custom/plugins/BroWorldCampaignManager/tests/domain.php
+```
+If already installed use plugin:update. Check build scripts in the image. Never delete the database. Test with administrator first; then restricted ACL roles. Unassign CMS placements before uninstalling; migration preserves data.
+
+## Phase 1 — domain / DAL
+Campaign is separate from discount; native promotion, sales channel, rule and customer-group foreign keys. Removing a referenced targeting entity deletes the campaign (deliberate fail-closed choice; consider soft archival before production). Variant and product ID arrays are bounded JSON for a first slice, not normalized DAL associations. Products can be missing and are filtered. A campaign belongs to one channel and placement. Time windows use UTC and an exclusive end. The admin UI is a basic CRUD with JSON fields, not a finished marketing dashboard. Admin API fields are not Store API aware.
+
+## Phase 2 — selection
+SQL filters placement, active, channel and date; stable priority then ID; at most 25 candidates and 12 products each. Context and promotion strategies evaluate further. Lower priority campaigns are fallbacks. Native sales-channel product repository applies product visibility; stock is the current local Shopware stock. Product lookup batched (max 300). Rule IDs are those already computed in SalesChannelContext, not a full cart-rule evaluator. Promotion visibility is not a guarantee of checkout discount. No direct ERP calls on the request path; existing ERP connector updates local stock. Freshness SLA and fail-closed stale-stock policy are not implemented. Candidate cap can exclude lower-priority eligible campaigns; operational limit for this slice.
+
+## Phase 3 — CMS and cache
+Place BroWorld campaign placement in Shopping Experiences, choose placement key e.g. homepage. Create two campaigns in marketing module, select sales channel, set priority, variants and optional products; publish layout. CMS resolver returns only placement, no personalized content. The browser requests private JSON from the same-origin storefront route; no-store response prevents shared caching of personalized data while the surrounding page remains cacheable. The fragment uses textContent and validated local links, no raw HTML, and fails closed on network errors. No public cache TTL/tag invalidation implemented; per-fragment load is the trade-off, measure request volume. No scheduled task needed for request-time dates.
+
+## Phase 4 — experiment
+HMAC bucket with stable ordering and configured weights for authenticated customer ID, no persistent anonymous identifier. Anonymous visitors get first variant. No analytics, consent-dependent tracking or frequency cap in this slice. This is deterministic allocation only, not a validated experiment platform. Weight edits can reassign users. No identifier or promotion code exposed. Review consent and legal requirements before enabling measurement.
+
+## Phase 5 — security and tests
+DAL permissions and admin ACL mapping; server-side eligibility; restricted payload; no direct arbitrary external URL. Verify ACL with non-admin API credentials, isolation across channels, anonymous/VIP, invalid dates, product visibility, deleted promotions, and response cache headers. Test date boundary, fallback, malformed JSON and max limit. Domain test included, not executed here; PHP lint, DI compilation, migrations, frontend builds and E2E still required. Admin form validates only basic fields; DAL-level write validation and audit/versioning are pending. Do not deploy as production-ready.
+
+## ADRs / next phases
+See [architecture decisions](architecture.md). Missing relative to the complete target: normalized variants/media/product associations, multiple promotions/channels, full localized editor, backend write validation, stock freshness/ERP events, Redis atomic caps, consent-aware signed tracking events, Messenger retries and analytics projections, dashboard, scheduling lifecycle events, cache tags/TTL, observability and integration/E2E.

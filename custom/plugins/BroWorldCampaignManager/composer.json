@@ -1,0 +1,23 @@
+{
+  "name": "bro-world/campaign-manager",
+  "description": "Context-aware marketing campaign engine",
+  "version": "0.1.0",
+  "type": "shopware-platform-plugin",
+  "license": "proprietary",
+  "require": {
+    "shopware/core": "~6.7.0",
+    "shopware/storefront": "~6.7.0"
+  },
+  "autoload": {
+    "psr-4": {
+      "BroWorldCampaignManager\\": "src/"
+    }
+  },
+  "extra": {
+    "shopware-plugin-class": "BroWorldCampaignManager\\BroWorldCampaignManager",
+    "label": {
+      "en-GB": "BroWorld Campaign Manager",
+      "de-DE": "BroWorld Kampagnenmanager"
+    }
+  }
+}

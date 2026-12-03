@@ -1,0 +1,11 @@
+import config from './config.html.twig';
+import block from './block.html.twig';
+import preview from './preview.html.twig';
+const {Component,Mixin}=Shopware;
+Component.register('sw-cms-el-bw-campaign-placement',{template:preview,mixins:[Mixin.getByName('cms-element')],created(){this.initElementConfig('bw-campaign-placement');}});
+Component.register('sw-cms-el-config-bw-campaign-placement',{template:config,mixins:[Mixin.getByName('cms-element')],created(){this.initElementConfig('bw-campaign-placement');},methods:{update(value){this.element.config.placement.value=value;this.$emit('element-update',this.element);}}});
+Component.register('sw-cms-el-preview-bw-campaign-placement',{template:preview});
+Component.register('sw-cms-block-bw-campaign-placement',{template:block});
+Component.register('sw-cms-preview-bw-campaign-placement',{template:preview});
+Shopware.Service('cmsService').registerCmsElement({name:'bw-campaign-placement',label:'BroWorld campaign placement',component:'sw-cms-el-bw-campaign-placement',configComponent:'sw-cms-el-config-bw-campaign-placement',previewComponent:'sw-cms-el-preview-bw-campaign-placement',defaultConfig:{placement:{source:'static',value:'homepage'}}});
+Shopware.Service('cmsService').registerCmsBlock({name:'bw-campaign-placement',label:'BroWorld campaign placement',category:'commerce',component:'sw-cms-block-bw-campaign-placement',previewComponent:'sw-cms-preview-bw-campaign-placement',defaultConfig:{marginTop:'0px',marginBottom:'0px',marginLeft:'0px',marginRight:'0px',sizingMode:'boxed'},slots:{content:'bw-campaign-placement'}});

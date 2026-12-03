@@ -1,0 +1,14 @@
+import template from './page.html.twig';
+Shopware.Service('privileges').addPrivilegeMappingEntry({category:'permissions',parent:'marketing',key:'bw_campaign',roles:{viewer:{privileges:['bw_campaign:read'],dependencies:[]},editor:{privileges:['bw_campaign:update','sales_channel:read','customer_group:read','rule:read','promotion:read'],dependencies:['bw_campaign.viewer']},creator:{privileges:['bw_campaign:create'],dependencies:['bw_campaign.editor']},deleter:{privileges:['bw_campaign:delete'],dependencies:['bw_campaign.viewer']}}});
+Shopware.Component.register('bw-campaign-page',{
+ template,inject:['repositoryFactory','acl'],data(){return {items:[],entry:null,variantsText:'',productsText:'',error:'',busy:false};},
+ computed:{repository(){return this.repositoryFactory.create('bw_campaign');}},
+ created(){this.load();},
+ methods:{
+ async load(){this.error='';try{this.items=await this.repository.search(new Shopware.Data.Criteria(1,50),Shopware.Context.api);}catch(e){this.error=String(e.message||e);}},
+ create(){this.entry=this.repository.create(Shopware.Context.api);Object.assign(this.entry,{name:'',placement:'homepage',active:false,priority:0,minimumStock:0,productIds:[],variants:[]});this.variantsText=JSON.stringify([{key:'A',headline:'New collection',description:'',link:'/',weight:100}],null,2);this.productsText='[]';},
+ edit(item){this.entry=item;this.variantsText=JSON.stringify(item.variants,null,2);this.productsText=JSON.stringify(item.productIds,null,2);},
+ async save(){this.busy=true;this.error='';try{const variants=JSON.parse(this.variantsText),products=JSON.parse(this.productsText);if(!Array.isArray(variants)||!variants.length||variants.length>10||!Array.isArray(products)||products.length>12||!this.entry.salesChannelId||!this.entry.name||!(/^[a-zA-Z0-9_-]{1,64}$/).test(this.entry.placement))throw Error('Invalid campaign configuration');if(this.entry.startsAt&&this.entry.endsAt&&Date.parse(this.entry.startsAt)>=Date.parse(this.entry.endsAt))throw Error('Invalid date range');this.entry.variants=variants;this.entry.productIds=products;await this.repository.save(this.entry,Shopware.Context.api);this.entry=null;await this.load();}catch(e){this.error=String(e.message||e);}finally{this.busy=false;}},
+ async remove(item){if(!window.confirm('Delete campaign?'))return;try{await this.repository.delete(item.id,Shopware.Context.api);this.entry=null;await this.load();}catch(e){this.error=String(e.message||e);}}
+ }});
+Shopware.Module.register('bw-campaign',{type:'plugin',name:'BroWorld campaigns',title:'BroWorld campaigns',description:'Manage campaigns',color:'#557788',icon:'regular-megaphone',routes:{index:{component:'bw-campaign-page',path:'index',meta:{privilege:'bw_campaign.viewer'}}},navigation:[{label:'BroWorld campaigns',path:'bw.campaign.index',parent:'sw-marketing',privilege:'bw_campaign.viewer',position:100}]});

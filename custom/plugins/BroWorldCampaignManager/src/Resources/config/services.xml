@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<container xmlns="http://symfony.com/schema/dic/services">
+ <services>
+  <defaults autowire="true" autoconfigure="false" public="false"/>
+  <service id="BroWorldCampaignManager\Infrastructure\DAL\CampaignDefinition"><tag name="shopware.entity.definition" entity="bw_campaign"/></service>
+  <service id="BroWorldCampaignManager\Infrastructure\DAL\CampaignRepository"><argument type="service" id="bw_campaign.repository"/></service>
+  <service id="BroWorldCampaignManager\Infrastructure\DAL\ProductAvailability"><argument type="service" id="sales_channel.product.repository"/></service>
+  <service id="BroWorldCampaignManager\Domain\Experiment\VariantAssignment"/>
+  <service id="BroWorldCampaignManager\Application\ContextEligibility"/>
+  <service id="BroWorldCampaignManager\Application\PromotionEligibility"/>
+  <service id="BroWorldCampaignManager\Application\CampaignSelector">
+   <argument key="$clock" type="service" id="clock"/>
+   <argument key="$secret">%kernel.secret%</argument>
+  </service>
+  <service id="BroWorldCampaignManager\Storefront\Controller\CampaignController" public="true">
+   <call method="setContainer"><argument type="service" id="service_container"/></call>
+  </service>
+  <service id="BroWorldCampaignManager\Storefront\Cms\CampaignPlacementResolver"><tag name="shopware.cms.data_resolver"/></service>
+ </services>
+</container>

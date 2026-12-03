@@ -1,0 +1,4 @@
+<?xml version="1.0"?>
+<routes xmlns="http://symfony.com/schema/routing">
+ <import resource="../../Storefront/Controller/*Controller.php" type="attribute"/>
+</routes>

@@ -10,3 +10,5 @@
 - [BroWorldCustomerLoyalty](../custom/plugins/BroWorldCustomerLoyalty/docs/README.md) — Gérer les points fidélité et récompenses
 - [BroWorldOrderAutomation](../custom/plugins/BroWorldOrderAutomation/docs/README.md) — Automatiser le traitement des commandes
 - [BroWorldAnalytics](../custom/plugins/BroWorldAnalytics/docs/README.md) — Créer un tableau de bord métier pour les commerçants
+
+- [BroWorldCampaignManager](../custom/plugins/BroWorldCampaignManager/docs/README.md) — Dynamic marketing campaigns, first vertical slice (see documented limitations)
