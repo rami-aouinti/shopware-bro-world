@@ -1,0 +1,10 @@
+{
+  "bwCms": {
+    "banner": "Bannière BroWorld",
+    "headline": "Titre",
+    "description": "Description",
+    "button": "Texte du bouton",
+    "link": "Lien interne",
+    "preview": "Bannière de campagne"
+  }
+}

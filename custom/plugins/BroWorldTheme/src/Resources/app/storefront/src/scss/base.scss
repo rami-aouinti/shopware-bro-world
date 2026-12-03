@@ -31,3 +31,18 @@
 .footer-main { border-top: 1px solid #e2e8f0; }
 :where(a, button, input, select):focus-visible { outline: 2px solid #176b60; outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { .product-box { transition: none; } }
+
+.bw-campaign {
+    padding: clamp(1.5rem, 5vw, 4rem);
+    background: #e8f4f1;
+    color: #183e46;
+    border-radius: var(--bw-radius);
+    overflow-wrap: anywhere;
+    &__headline { font-size: clamp(1.5rem, 4vw, 3rem); font-weight: 750; line-height: 1.15; }
+    &__description { max-width: 65ch; margin: 1rem 0 1.5rem; white-space: pre-line; }
+    &__cta { max-width: 100%; white-space: normal; }
+}
+.product-listing .product-box { height: 100%; }
+.product-box .product-name { line-height: 1.4; }
+.product-detail-name { overflow-wrap: anywhere; }
+.footer-main { background: #f8fafc; }

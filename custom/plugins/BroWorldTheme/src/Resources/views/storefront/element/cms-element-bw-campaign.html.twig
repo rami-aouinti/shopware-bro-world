@@ -1,0 +1,16 @@
+{% block element_bw_campaign %}
+    {% set headline = element.config.headline.value|default('') %}
+    {% set description = element.config.description.value|default('') %}
+    {% set button = element.config.button.value|default('') %}
+    {% set link = element.config.link.value|default('')|trim %}
+    {% if headline or description %}
+        <section class="bw-campaign">
+            {% if headline %}<h2 class="bw-campaign__headline">{{ headline }}</h2>{% endif %}
+            {% if description %}<p class="bw-campaign__description">{{ description }}</p>{% endif %}
+            {# Only simple root-relative paths, no protocol-relative links, backslashes or whitespace. #}
+            {% if button and link matches '~^/[a-zA-Z0-9/_-]*$~' and not (link starts with '//') %}
+                <a class="btn btn-primary bw-campaign__cta" href="{{ link }}">{{ button }}</a>
+            {% endif %}
+        </section>
+    {% endif %}
+{% endblock %}

@@ -60,3 +60,25 @@ Wie werden Styles konfiguriert? Über theme.json und SCSS-Variablen, die pro The
 Wie teste ich Updates? Durch Kompilierung, visuelle Regression und End-to-End-Tests für Suche, Warenkorb und Checkout.
 
 Sources : https://developer.shopware.com/docs/guides/plugins/themes/
+
+## Version 0.3.0 — CMS campaign banner
+
+Un bloc Shopping Experiences de catégorie Text possède un slot content de type bw-campaign. L'éditeur peut saisir titre, description, texte du bouton et chemin interne. Les textes sont traités comme texte brut et échappés par Twig. Les liens ne sont rendus que s'ils correspondent à un chemin local ASCII simple (exemple /Navigation ou /account) ; les URLs externes, protocol-relative et caractères ambigus sont refusés. Pas de HTML brut, pas d'appel API, pas de requête DAL supplémentaire. Un resolver PHP sera utile pour une future version qui charge des médias ou produits via collect/enrich ; inutile pour ces champs statiques.
+
+### Build
+```bash
+bash scripts/console.sh plugin:refresh
+bash scripts/console.sh plugin:update BroWorldTheme
+docker compose exec -T shopware bash -lc 'cd /var/www/html && bin/build-administration.sh'
+bash scripts/console.sh theme:refresh
+bash scripts/console.sh theme:compile
+bash scripts/console.sh cache:clear
+```
+Le build Administration peut demander davantage de mémoire WSL2. Vérifier les logs ; ne pas prétendre que le composant est validé avant compilation.
+
+Dans Content > Shopping Experiences, créer ou modifier une landing page, choisir Text > BroWorld campaign banner, glisser le bloc, configurer les champs, enregistrer et assigner le layout à une catégorie de test. Vérifier le rendu et les trois langues. Tester aussi un lien //example.com ou javascript:alert(1) : aucun CTA ne doit apparaître. Tester le texte contenant des balises : il doit rester du texte. Ne pas supprimer le bloc du plugin tant que des pages publiées l'utilisent.
+
+### Senior interview
+- Pourquoi séparer bloc et élément ? Le bloc organise les slots ; l'élément porte sa configuration et son rendu.
+- Pourquoi aucun DAL resolver ? Les champs sont statiques ; ajouter des requêtes serait inutile. Pour une relation media, collect prépare les Criteria, enrich remplit le slot avec le résultat groupé.
+- Wie entwickeln Sie eigene CMS-Elemente? Ich registriere Block und Element im Administration-CMS-Service, definiere die Konfiguration und rendere den Slot im Storefront mit Twig. Dabei achte ich auf sichere Ausgabe und vermeide unnötige Datenbankabfragen.

@@ -1,0 +1,6 @@
+<div class="bw-cms-config">
+    <sw-text-field :label="$t('bwCms.headline')" :value="element.config.headline.value" @update:value="updateField('headline', $event)" />
+    <sw-text-field :label="$t('bwCms.description')" :value="element.config.description.value" @update:value="updateField('description', $event)" />
+    <sw-text-field :label="$t('bwCms.button')" :value="element.config.button.value" @update:value="updateField('button', $event)" />
+    <sw-text-field :label="$t('bwCms.link')" :value="element.config.link.value" @update:value="updateField('link', $event)" />
+</div>
