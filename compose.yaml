@@ -25,11 +25,14 @@ services:
     command: ["php", "-S", "0.0.0.0:8080", "/app/router.php"]
     environment:
       ERP_MOCK_TOKEN: ${ERP_MOCK_TOKEN:-local-demo-only}
+      ERP_MOCK_FAIL_ORDERS: ${ERP_MOCK_FAIL_ORDERS:-0}
     volumes:
       - ./infrastructure/mock-api/erp:/app:ro
+      - erp-mock-data:/data
   mailpit:
     image: axllent/mailpit:v1.27
     ports:
       - "127.0.0.1:8025:8025"
 volumes:
   shopware-db:
+  erp-mock-data:
