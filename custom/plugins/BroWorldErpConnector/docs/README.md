@@ -1,6 +1,6 @@
 # BroWorldErpConnector
 
-Statut : v0.2.1, import de stock unitaire avec ERP mock HTTP, journal et contrôle de version implémentés. Export commandes, prix, workers et administration restent à développer.
+Statut : v0.3.0, import de stock unitaire avec ERP mock HTTP, journal et contrôle de version implémentés. Export commandes, prix, workers et administration restent à développer.
 
 ## Objectif métier
 Échanger les données de commerce avec un ERP.
@@ -30,7 +30,7 @@ Une commande exportée une seule fois côté ERP malgré retry ; panne simulée 
 
 ## Lot 2A — synchronisation de stock
 
-Le mock HTTP local renvoie un snapshot absolu {sku, quantity, version}. Les options quantity/version sont exclusivement des paramètres de simulation ; un véritable ERP décide lui-même du stock et de la révision. Bearer local de démonstration ; pas de port publié pour le mock. Le client désactive les redirections et borne les délais. StockSnapshot valide le contrat. StockSynchronizer verrouille une ligne par SKU (SELECT FOR UPDATE), vérifie la révision puis modifie uniquement stock via product.repository. Les tables techniques utilisent DBAL, pas d'Admin API. Une transaction couvre le journal, l'état et l'écriture DAL sur la connexion partagée ; les effets externes d'éventuels subscribers ne sont pas transactionnels. Les SKU sont supposés stables et canoniques (respecter la casse exacte du catalogue). Le journal couvre les résultats métier, pas les erreurs HTTP/SQL qui font échouer la commande. Pas de promesse exactly-once. Ne pas utiliser en production avant de définir la propriété du stock, les réservations et la concurrence avec commandes ; ce verrou ne protège pas les autres writers Shopware.
+Le mock HTTP local renvoie un snapshot absolu {sku, quantity, version}. Les options quantity/version sont exclusivement des paramètres de simulation ; un véritable ERP décide lui-même du stock et de la révision. Bearer local de démonstration ; pas de port publié pour le mock. Le client désactive les redirections et borne les délais. StockSnapshot valide le contrat. StockSynchronizer verrouille une ligne par SKU (SELECT FOR UPDATE), vérifie la révision puis modifie uniquement stock via product.repository. Depuis v0.3.0, les données métier de synchronisation utilisent le DAL ; seule la table de verrouillage utilise DBAL. Une transaction couvre le journal, l'état et l'écriture DAL sur la connexion partagée ; les effets externes d'éventuels subscribers ne sont pas transactionnels. Les SKU sont supposés stables et canoniques (respecter la casse exacte du catalogue). Le journal couvre les résultats métier, pas les erreurs HTTP/SQL qui font échouer la commande. Pas de promesse exactly-once. Ne pas utiliser en production avant de définir la propriété du stock, les réservations et la concurrence avec commandes ; ce verrou ne protège pas les autres writers Shopware.
 
 ## Tester
 Sauvegarder d'abord la base et les assets non persistants avant toute recréation de Dockware. Pour éviter de recréer Shopware juste pour ses variables, les commandes de démonstration peuvent fournir BW_ERP_BASE_URL et BW_ERP_TOKEN via docker compose exec -e ; utiliser la même valeur ERP_MOCK_TOKEN que le mock. Démarrer uniquement le mock :
@@ -52,3 +52,32 @@ Ich trenne den HTTP-Adapter von der fachlichen Synchronisation. Über den DAL ak
 
 ## Correctif 0.2.1
 Symfony Console réserve --version : utiliser --revision pour la révision du snapshot (le JSON ERP conserve la propriété version). Le tag console.command indique explicitement le nom pour l'enregistrement différé. Les variables ERP sont optionnelles au démarrage du conteneur DI ; le client refuse explicitement un appel non configuré. Aucun token par défaut n'est introduit dans le code PHP. Sur un conteneur Dockware existant, utiliser les variables explicites via docker compose exec -e comme ci-dessus, sans recréation. Le SKU doit correspondre exactement à un produit existant (par exemple SWDEMO10005.1 si présent).
+
+## v0.3.0 — architecture DAL
+
+- Core/Content : deux EntityDefinition, Entity et EntityCollection typées. Le compiler pass Shopware génère bw_erp_stock_record.repository et bw_erp_sync_entry.repository.
+- StockRecord 1:N SyncEntry ; FK SQL avec RESTRICT, historique conservé. IDs BINARY(16), dates Shopware, index SKU/révision. Les champs métiers sont ApiAware(AdminApiSource) et WriteProtected(SYSTEM_SCOPE). Les champs de date natifs suivent les defaults Shopware. Ce ne sont pas des endpoints publics Store API ; aucune UI ACL personnalisée ni garantie d'immutabilité face à un administrateur qui possède les permissions de suppression.
+- Repository : wrappers typés pour les trois repositories DAL, SQL isolé dans StockLockRepository. Le service métier ne contient aucun SQL et orchestre une transaction sur la connexion partagée. Une révision n'avance pas si le produit exact n'existe pas. Le contexte doit être live et system. Le contrôle de casse évite que deux variantes de casse du SKU soient appliquées à un même produit.
+- Stock : DTO immuable, enum SyncOutcome et RevisionPolicy pure, testable sans Shopware.
+- Migration additive : nouvelles tables bw_erp_stock_record, bw_erp_sync_entry, bw_erp_stock_lock. Les anciennes tables restent intactes comme archive, ne sont plus alimentées. Les données existantes sont recopiées avec des identifiants déterministes et la migration peut être relancée sans réécraser les nouvelles révisions. Ne pas rétrograder le plugin après migration sans plan de reprise. Sauvegarder la base avant update. Arrêter les anciens workers ERP si présents.
+- Limites : pas d'atomicité avec des effets externes des événements DAL, verrouillage des imports ERP uniquement, pas du checkout. Aucun indexer ni test de charge ajouté. Les écritures techniques sont protégées au niveau des champs, une stratégie ACL UI et suppression reste à faire. Les erreurs infrastructure ne sont pas persistées dans le journal transactionnel.
+
+### Validation v0.3.0
+```bash
+git pull origin main
+bash scripts/console.sh plugin:refresh
+bash scripts/console.sh plugin:update BroWorldErpConnector
+bash scripts/console.sh cache:clear
+bash scripts/console.sh debug:container bw_erp_stock_record.repository
+bash scripts/console.sh debug:container bw_erp_sync_entry.repository
+docker compose exec -T shopware php custom/plugins/BroWorldErpConnector/tests/revision-policy.php
+docker compose exec -T shopware php custom/plugins/BroWorldErpConnector/tests/stock-snapshot.php
+```
+Utiliser un SKU existant et une révision supérieure à la dernière enregistrée. Vérifier applied, duplicate, stale, conflict, unknown_sku puis association et historique :
+```sql
+SELECT sku, revision, quantity FROM bw_erp_stock_record;
+SELECT e.sku, e.revision, e.outcome, e.created_at, HEX(r.id) AS record_id
+FROM bw_erp_sync_entry e JOIN bw_erp_stock_record r ON r.id=e.stock_record_id
+ORDER BY e.created_at DESC;
+```
+Tests autonomes fournis ; migration, DI, hydratation et scénario transactionnel à valider dans Docker. Aucun build administration requis.

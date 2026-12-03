@@ -41,8 +41,8 @@ final class SyncStockCommand extends Command
                 return self::SUCCESS;
             }
             $result = $this->sync->apply($snapshot, Context::createDefaultContext());
-            $output->writeln(sprintf('%s: %s stock=%d version=%d', $result, $snapshot->sku, $snapshot->quantity, $snapshot->version));
-            return in_array($result, ['applied','duplicate','stale'], true) ? self::SUCCESS : self::FAILURE;
+            $output->writeln(sprintf('%s: %s stock=%d version=%d', $result->value, $snapshot->sku, $snapshot->quantity, $snapshot->version));
+            return $result->isSuccessful() ? self::SUCCESS : self::FAILURE;
         } catch (\LogicException $e) {
             if ($e->getMessage() === 'ERP configuration missing: set BW_ERP_BASE_URL and BW_ERP_TOKEN.') {
                 $output->writeln('<error>ERP configuration missing: set BW_ERP_BASE_URL and BW_ERP_TOKEN.</error>');

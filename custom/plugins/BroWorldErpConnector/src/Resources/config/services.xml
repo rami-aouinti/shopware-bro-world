@@ -8,9 +8,27 @@
             <argument>%env(default::BW_ERP_TOKEN)%</argument>
         </service>
         <service id="BroWorldErpConnector\Stock\StockSource" alias="BroWorldErpConnector\Stock\HttpStockSource"/>
+        <service id="BroWorldErpConnector\Core\Content\StockRecord\StockRecordDefinition">
+            <tag name="shopware.entity.definition" entity="bw_erp_stock_record"/>
+        </service>
+        <service id="BroWorldErpConnector\Core\Content\SyncEntry\SyncEntryDefinition">
+            <tag name="shopware.entity.definition" entity="bw_erp_sync_entry"/>
+        </service>
+        <service id="BroWorldErpConnector\Repository\StockLockRepository">
+            <argument type="service" id="Doctrine\DBAL\Connection"/>
+        </service>
+        <service id="BroWorldErpConnector\Repository\StockRecordRepository">
+            <argument type="service" id="bw_erp_stock_record.repository"/>
+        </service>
+        <service id="BroWorldErpConnector\Repository\SyncEntryRepository">
+            <argument type="service" id="bw_erp_sync_entry.repository"/>
+        </service>
+        <service id="BroWorldErpConnector\Repository\ProductStockRepository">
+            <argument type="service" id="product.repository"/>
+        </service>
+        <service id="BroWorldErpConnector\Stock\RevisionPolicy"/>
         <service id="BroWorldErpConnector\Stock\StockSynchronizer">
             <argument type="service" id="Doctrine\DBAL\Connection"/>
-            <argument type="service" id="product.repository"/>
         </service>
         <service id="BroWorldErpConnector\Command\SyncStockCommand">
             <tag name="console.command" command="bw:erp:stock:sync" description="Import one versioned ERP stock snapshot (local mock)."/>
