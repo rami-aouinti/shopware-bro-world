@@ -12,12 +12,21 @@ services:
       - shopware-db:/var/lib/mysql
     environment:
       XDEBUG_ENABLED: "0"
+      BW_ERP_BASE_URL: http://erp-mock:8080
+      BW_ERP_TOKEN: ${ERP_MOCK_TOKEN:-local-demo-only}
     healthcheck:
       test: ["CMD-SHELL", "curl -fsS http://localhost/admin >/dev/null"]
       interval: 15s
       timeout: 10s
       retries: 40
       start_period: 90s
+  erp-mock:
+    image: php:8.3-cli
+    command: ["php", "-S", "0.0.0.0:8080", "/app/router.php"]
+    environment:
+      ERP_MOCK_TOKEN: ${ERP_MOCK_TOKEN:-local-demo-only}
+    volumes:
+      - ./infrastructure/mock-api/erp:/app:ro
   mailpit:
     image: axllent/mailpit:v1.27
     ports:
