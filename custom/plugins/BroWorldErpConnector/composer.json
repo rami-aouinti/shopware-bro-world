@@ -1,7 +1,7 @@
 {
   "name": "bro-world/erp-connector",
   "description": "ERP stock integration with versioned stock updates and sync journal",
-  "version": "0.4.1",
+  "version": "0.5.0",
   "type": "shopware-platform-plugin",
   "license": "proprietary",
   "require": {

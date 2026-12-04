@@ -21,13 +21,13 @@ final readonly class StockSynchronizer
         private RevisionPolicy $policy,
     ) {}
 
-    public function apply(StockSnapshot $snapshot, Context $context): SyncOutcome
+    public function apply(StockSnapshot $snapshot, Context $context, bool $quietDuplicate = false): SyncOutcome
     {
         if ($context->getVersionId() !== Defaults::LIVE_VERSION || $context->getScope() !== Context::SYSTEM_SCOPE) {
             throw new \LogicException('ERP synchronization requires a live system context.');
         }
 
-        return $this->connection->transactional(function () use ($snapshot, $context): SyncOutcome {
+        return $this->connection->transactional(function () use ($snapshot, $context, $quietDuplicate): SyncOutcome {
             $this->locks->acquire($snapshot->sku);
             $record = $this->records->findBySku($snapshot->sku, $context)
                 ?? $this->records->createInitial($snapshot->sku, $context);
@@ -44,7 +44,9 @@ final readonly class StockSynchronizer
                 }
             }
 
-            $this->journal->append($record->getId(), $snapshot, $outcome, $context);
+            if (!$quietDuplicate || !in_array($outcome, [SyncOutcome::Duplicate, SyncOutcome::Stale], true)) {
+                $this->journal->append($record->getId(), $snapshot, $outcome, $context);
+            }
             return $outcome;
         });
     }

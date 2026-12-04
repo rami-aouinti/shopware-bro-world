@@ -19,3 +19,5 @@ framework:
                     queue_name: bw_erp_failed
         routing:
             'BroWorldErpConnector\Message\ExportOrderMessage': erp_async
+            'BroWorldErpConnector\Message\PollStockMessage': erp_async
+            'BroWorldErpConnector\Message\ImportStockSnapshotMessage': erp_async

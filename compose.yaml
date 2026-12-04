@@ -26,6 +26,7 @@ services:
     environment:
       ERP_MOCK_TOKEN: ${ERP_MOCK_TOKEN:-local-demo-only}
       ERP_MOCK_FAIL_ORDERS: ${ERP_MOCK_FAIL_ORDERS:-0}
+      ERP_MOCK_FAIL_STOCKS: ${ERP_MOCK_FAIL_STOCKS:-0}
     volumes:
       - ./infrastructure/mock-api/erp:/app:ro
       - erp-mock-data:/data

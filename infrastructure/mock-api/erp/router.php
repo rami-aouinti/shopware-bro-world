@@ -5,6 +5,15 @@ $path = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
 if ($path === '/health') { echo '{"status":"ok"}'; return; }
 $secret = getenv('ERP_MOCK_TOKEN') ?: 'local-demo-only';
 if (!hash_equals('Bearer '.$secret, $_SERVER['HTTP_AUTHORIZATION'] ?? '')) { http_response_code(401); echo '{}'; return; }
+if ($path === '/stocks' && $_SERVER['REQUEST_METHOD'] === 'GET') {
+    if (getenv('ERP_MOCK_FAIL_STOCKS') === '1') { http_response_code(503); echo '{}'; return; }
+    $file = '/data/stocks.json';
+    if (!is_file($file)) { echo '{"items":[]}'; return; }
+    $data = file_get_contents($file);
+    if ($data === false) { http_response_code(503); echo '{}'; return; }
+    echo $data;
+    return;
+}
 if ($path === '/orders' && $_SERVER['REQUEST_METHOD'] === 'POST') {
     $payload=json_decode(file_get_contents('php://input'),true);
     $id=$payload['orderId']??null; $key=$_SERVER['HTTP_IDEMPOTENCY_KEY']??'';

@@ -39,12 +39,20 @@
         <service id="BroWorldErpConnector\Export\FailureClassifier"></service>
         <service id="BroWorldErpConnector\Export\HttpOrderGateway"><argument type="service" id="http_client"/><argument>%env(default::BW_ERP_BASE_URL)%</argument><argument>%env(default::BW_ERP_TOKEN)%</argument></service>
         <service id="BroWorldErpConnector\Message\ExportOrderHandler"><tag name="messenger.message_handler" handles="BroWorldErpConnector\Message\ExportOrderMessage" from_transport="erp_async"/></service>
-        <service id="BroWorldErpConnector\Subscriber\OrderPlacedSubscriber"><tag name="kernel.event_subscriber"/></service>
         <service id="BroWorldErpConnector\Export\ExportPublisher"></service>
         <service id="BroWorldErpConnector\ScheduledTask\OrderExportTask"><tag name="shopware.scheduled.task"/></service>
         <service id="BroWorldErpConnector\ScheduledTask\OrderExportTaskHandler"><argument type="service" id="scheduled_task.repository"/><argument type="service" id="logger"/><tag name="messenger.message_handler" handles="BroWorldErpConnector\ScheduledTask\OrderExportTask"/></service>
         <service id="BroWorldErpConnector\Command\ExportQueueCommand"><tag name="console.command" command="bw:erp:orders"/></service>
         <service id="BroWorldErpConnector\Export\OrderGateway" alias="BroWorldErpConnector\Export\HttpOrderGateway"/>
         <service id="BroWorldErpConnector\Subscriber\ErpMessengerSubscriber"><tag name="kernel.event_subscriber"/></service>
+        <service id="BroWorldErpConnector\Subscriber\TransactionalOrderSubscriber"><argument key="$connection" type="service" id="Doctrine\DBAL\Connection"/><tag name="kernel.event_subscriber"/></service>
+        <service id="BroWorldErpConnector\Stock\StockFeedDecoder"></service>
+        <service id="BroWorldErpConnector\Stock\HttpStockFeed"><argument type="service" id="http_client"/><argument>%env(default::BW_ERP_BASE_URL)%</argument><argument>%env(default::BW_ERP_TOKEN)%</argument></service>
+        <service id="BroWorldErpConnector\Message\PollStockHandler"><tag name="messenger.message_handler" handles="BroWorldErpConnector\Message\PollStockMessage" from_transport="erp_async"/></service>
+        <service id="BroWorldErpConnector\Message\ImportStockSnapshotHandler"><tag name="messenger.message_handler" handles="BroWorldErpConnector\Message\ImportStockSnapshotMessage" from_transport="erp_async"/></service>
+        <service id="BroWorldErpConnector\ScheduledTask\StockPollTask"><tag name="shopware.scheduled.task"/></service>
+        <service id="BroWorldErpConnector\ScheduledTask\StockPollTaskHandler"><argument type="service" id="scheduled_task.repository"/><argument type="service" id="logger"/><tag name="messenger.message_handler" handles="BroWorldErpConnector\ScheduledTask\StockPollTask"/></service>
+        <service id="BroWorldErpConnector\Command\PollStockCommand"><tag name="console.command" command="bw:erp:stock:poll"/></service>
+        <service id="BroWorldErpConnector\Stock\StockFeed" alias="BroWorldErpConnector\Stock\HttpStockFeed"/>
     </services>
 </container>
