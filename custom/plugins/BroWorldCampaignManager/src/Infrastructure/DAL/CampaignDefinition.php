@@ -33,6 +33,7 @@ final class CampaignDefinition extends EntityDefinition
             new FkField('promotion_id','promotionId',PromotionDefinition::class),
             (new JsonField('product_ids','productIds'))->addFlags(new Required()),
             (new IntField('minimum_stock','minimumStock',0,1000000))->addFlags(new Required()),
+            new IntField('daily_cap','dailyCap',0,1000),
             (new JsonField('variants','variants'))->addFlags(new Required()),
             new ManyToOneAssociationField('promotion','promotion_id',PromotionDefinition::class,'id',false),
         ];

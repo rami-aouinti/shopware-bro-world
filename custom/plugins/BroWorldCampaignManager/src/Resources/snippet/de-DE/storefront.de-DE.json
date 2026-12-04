@@ -1,0 +1,8 @@
+{
+  "bwCampaign": {
+    "cookie": {
+      "title": "Kampagnenstatistik",
+      "description": "Misst Kampagnenaufrufe und Klicks sowie optionale Anzeigehäufigkeit."
+    }
+  }
+}

@@ -3,6 +3,11 @@
  <template #smart-bar-actions><sw-button v-if="acl.can('bw_campaign.creator')" variant="primary" @click="create">New campaign</sw-button></template>
  <template #content>
   <sw-card-view>
+   <sw-card title="Marketing statistics — last 30 UTC days">
+    <sw-button @click="loadStatistics">Refresh</sw-button>
+    <table style="width:100%;text-align:left"><thead><tr><th>Campaign</th><th>Variant</th><th>Impressions</th><th>Clicks</th><th>CTR</th></tr></thead>
+    <tbody><tr v-for="row in statistics" :key="row.campaignId+row.variant"><td>{{ row.name }}</td><td>{{ row.variant }}</td><td>{{ row.impressions }}</td><td>{{ row.clicks }}</td><td>{{ ctr(row) }}</td></tr></tbody></table>
+   </sw-card>
    <sw-card title="Campaigns">
     <p v-if="error" role="alert">{{ error }}</p>
     <div v-for="item in items" :key="item.id" style="display:flex;gap:12px;padding:8px;align-items:center">
@@ -16,6 +21,7 @@
      <sw-switch-field label="Active" v-model:value="entry.active"/>
      <sw-number-field label="Priority" v-model:value="entry.priority"/>
      <sw-number-field label="Minimum stock" v-model:value="entry.minimumStock"/>
+     <sw-number-field label="Daily display cap (0 = unlimited)" :min="0" :max="1000" v-model:value="entry.dailyCap"/>
      <sw-datepicker date-type="datetime" label="Starts at" v-model:value="entry.startsAt"/>
      <sw-datepicker date-type="datetime" label="Ends at" v-model:value="entry.endsAt"/>
      <sw-entity-single-select entity="sales_channel" label="Sales channel" v-model:value="entry.salesChannelId"/>

@@ -16,6 +16,25 @@ export default class CampaignPlacement extends Plugin {
             for (const product of data.products || []) { const item = document.createElement('li'); item.textContent = product.name; list.append(item); }
             if (list.childNodes.length) this.el.append(list);
             this.el.hidden = false;
+            if (data.trackingToken && this.el.dataset.bwCampaignTrack) {
+                const send = type => {
+                    // Revocation applies immediately; server checks the cookie too.
+                    if (!document.cookie.split(';').some(c => c.trim() === 'bw-campaign-analytics=1')) return;
+                    fetch(this.el.dataset.bwCampaignTrack, {method:'POST',credentials:'same-origin',keepalive:true,
+                        headers:{'Content-Type':'application/json','X-Requested-With':'XMLHttpRequest'},
+                        body:JSON.stringify({token:data.trackingToken,type})}).catch(()=>{});
+                };
+                this.el.querySelector('a')?.addEventListener('click',()=>send('click'),{once:true});
+                if ('IntersectionObserver' in window) {
+                    const observer=new IntersectionObserver(entries=>{
+                        if(entries.some(entry=>entry.isIntersecting&&entry.intersectionRatio>=0.5)){
+                            send('impression');observer.disconnect();
+                        }
+                    },{threshold:0.5});
+                    observer.observe(this.el);
+                    this._campaignObserver=observer;
+                }
+            }
         } catch { /* campaign failure must not block storefront */ }
     }
 }

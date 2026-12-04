@@ -28,5 +28,15 @@
    <tag name="messenger.message_handler" handles="BroWorldCampaignManager\Infrastructure\ScheduledTask\CampaignMaintenanceTask"/>
   </service>
   <service id="BroWorldCampaignManager\Command\CampaignStatisticsCommand"><tag name="console.command"/></service>
+  <service id="BroWorldCampaignManager\Infrastructure\Consent\CampaignCookieProvider" decorates="Shopware\Storefront\Framework\Cookie\CookieProvider">
+   <argument type="service" id="BroWorldCampaignManager\Infrastructure\Consent\CampaignCookieProvider.inner"/>
+  </service>
+  <service id="BroWorldCampaignManager\Infrastructure\Consent\AnalyticsConsent"/>
+  <service id="BroWorldCampaignManager\Infrastructure\Delivery\DatabaseQuota"><argument key="$secret">%kernel.secret%</argument></service>
+  <service id="BroWorldCampaignManager\Infrastructure\Delivery\QuotaFactory"><argument key="$secret">%kernel.secret%</argument></service>
+  <service id="BroWorldCampaignManager\Domain\Delivery\Quota">
+   <factory service="BroWorldCampaignManager\Infrastructure\Delivery\QuotaFactory" method="create"/>
+  </service>
+  <service id="BroWorldCampaignManager\Storefront\Controller\StatisticsController" public="true"/>
  </services>
 </container>

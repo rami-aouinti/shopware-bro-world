@@ -20,6 +20,8 @@ final class CampaignEntity extends Entity
     protected ?string $promotionId = null;
     protected array $productIds = [];
     protected int $minimumStock;
+    protected int $dailyCap = 0;
+    public function getDailyCap(): int { return $this->dailyCap; }
     protected array $variants = [];
     protected ?PromotionEntity $promotion = null;
     public function getName(): string { return $this->name; }

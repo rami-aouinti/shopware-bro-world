@@ -1,0 +1,8 @@
+{
+  "bwCampaign": {
+    "cookie": {
+      "title": "Campaign analytics",
+      "description": "Measure campaign impressions and clicks; optional display frequency limits."
+    }
+  }
+}

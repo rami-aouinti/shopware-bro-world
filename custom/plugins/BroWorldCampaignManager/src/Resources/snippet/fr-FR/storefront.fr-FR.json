@@ -1,0 +1,8 @@
+{
+  "bwCampaign": {
+    "cookie": {
+      "title": "Statistiques des campagnes",
+      "description": "Mesure les impressions, clics et limites facultatives de fréquence."
+    }
+  }
+}
