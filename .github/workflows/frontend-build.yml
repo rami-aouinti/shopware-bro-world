@@ -11,6 +11,7 @@ on:
       - 'scripts/ci-runtime-image.sh'
       - 'scripts/validate-frontend-release.py'
       - 'scripts/report-frontend-assets.py'
+      - 'scripts/ci-browser-domain.php'
       - 'tests/browser/**'
       - '.github/workflows/frontend-build.yml'
 permissions:
@@ -54,7 +55,15 @@ jobs:
       - name: Prepare isolated storefront for browser tests
         if: github.ref == 'refs/heads/staging'
         run: |
+          docker compose exec -T -e BW_EPHEMERAL_BROWSER_CI=1 shopware php < scripts/ci-browser-domain.php
           docker compose exec -T shopware php bin/console cache:clear
+          status=$(curl -sS --max-time 60 -o /tmp/bw-ci-home.html -w '%{http_code}' http://127.0.0.1:8080/)
+          echo "Storefront preflight HTTP $status"
+          if [[ "$status" != 200 ]]; then
+            head -c 2000 /tmp/bw-ci-home.html
+            exit 1
+          fi
+          grep -q 'bw-header-grid' /tmp/bw-ci-home.html
       - name: Install browser test dependencies
         if: github.ref == 'refs/heads/staging'
         working-directory: tests/browser
