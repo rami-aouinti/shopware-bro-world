@@ -43,3 +43,25 @@
     .bw-header-grid .header-logo-main-img { max-width:90px; }
     .bw-header-grid .header-actions-col .header-actions-btn { min-width:32px; }
 }
+
+/* Native mobile drawer components, with stable AJAX selectors. */
+.bw-mobile-localization { background:var(--bw-surface); border-bottom:1px solid var(--bw-line); }
+.bw-mobile-localization .navigation-offcanvas-actions { margin:0; border:0; padding:.75rem; }
+.bw-mobile-category-heading { padding:.65rem .75rem; background:var(--bw-surface); }
+.bw-mobile-category-list { margin:0; padding:0 .75rem; }
+.bw-mobile-category-list .navigation-offcanvas-link { padding:.75rem .25rem; min-height:48px; }
+.bw-drawer-cart-heading { display:flex; align-items:center; justify-content:space-between; gap:.75rem; margin:0; }
+.bw-drawer-cart-heading h4 { margin:0; font-size:1.15rem; }
+.bw-drawer-empty { padding:1.25rem 0; }
+.bw-drawer-empty-icon { display:grid; place-items:center; width:56px; height:56px; margin:0 auto 1rem; border-radius:50%; background:var(--bw-surface); color:var(--bw-primary); }
+.bw-drawer-cart-actions { border-top:1px solid var(--bw-line); padding-top:1rem; }
+.bw-drawer-promotion:empty { display:none; }
+.bw-drawer-checkout-actions { display:grid; gap:.5rem; }
+.bw-filter-trigger { align-items:center; justify-content:center; gap:.5rem; }
+.bw-account-dropdown { border-radius:6px; border-color:var(--bw-line); }
+@media(max-width:991.98px) {
+    .bw-search-control { width:100%; min-width:0; }
+    .bw-search-control .header-search-input { min-width:0; }
+    .bw-filter-trigger { width:100%; min-height:44px; }
+    .bw-drawer-checkout-actions .btn { min-height:48px; }
+}

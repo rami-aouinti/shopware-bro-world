@@ -1,0 +1,9 @@
+{% sw_extends '@Storefront/storefront/element/cms-element-sidebar-filter.html.twig' %}
+
+{% block element_product_listing_filter_button %}
+    <button class="btn btn-outline-primary filter-panel-wrapper-toggle bw-filter-trigger"
+            type="button" data-off-canvas-filter="true" aria-haspopup="true" aria-expanded="false">
+        {{ block('element_product_listing_filter_button_icon') }}
+        <span>{{ 'listing.filterTitleText'|trans }}</span>
+    </button>
+{% endblock %}

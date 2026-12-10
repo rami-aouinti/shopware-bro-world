@@ -46,3 +46,8 @@
 .footer-main .footer-vat,.footer-main .footer-copyright,.footer-main .footer-service-menu-list { margin:0; padding:.3rem 0; }
 .footer-main .footer-vat p { margin:0; }
 @media(max-width:767.98px) { .footer-main .bw-footer-layout { grid-template-columns:1fr; gap:1rem; padding:1rem 0; } .footer-main .footer-columns { grid-template-columns:1fr; } }
+
+.bw-footer-navigation { min-width:0; }
+.footer-main .bw-footer-layout.bw-footer-no-intro { grid-template-columns:minmax(0,1fr); }
+.footer-main .bw-footer-brand-link img { max-width:180px; }
+.footer-main .footer-columns { align-items:start; }

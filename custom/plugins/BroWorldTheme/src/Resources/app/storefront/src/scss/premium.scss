@@ -17,10 +17,7 @@ body { color: var(--bw-ink); line-height: 1.6; }
 .main-navigation-link { color: var(--bw-ink); }
 .main-navigation-link:hover, .main-navigation-link.active { color: var(--bw-primary); }
 .navigation-flyout { border-radius: 0 0 var(--bw-radius) var(--bw-radius); box-shadow: var(--bw-shadow); }
-.btn { border-radius: 10px; font-weight: 600; }
 .btn-primary { min-height: 44px; }
-.form-control, .form-select { border-radius: 4px; min-height: 44px; border-color: var(--bw-line); }
-.form-control:focus, .form-select:focus { border-color: var(--bw-primary); }
 .breadcrumb { font-size: .85rem; padding-block: .65rem; }
 .cms-section .cms-block { scroll-margin-top: 1rem; }
 .cms-element-title h1, .cms-element-title h2, .product-detail-name { color: var(--bw-ink); letter-spacing: -.035em; font-weight: 750; }

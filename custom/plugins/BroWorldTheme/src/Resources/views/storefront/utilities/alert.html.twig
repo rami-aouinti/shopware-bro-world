@@ -1,0 +1,19 @@
+{% sw_extends '@Storefront/storefront/utilities/alert.html.twig' %}
+
+{% block utilities_alert %}
+    <div role="alert" aria-live="polite"
+         class="alert bw-alert{% if type %} alert-{{ type }}{% endif %}{% if dismissible %} alert-dismissible fade show{% endif %}">
+        {% if icon is not same as(false) and icon != 'false' %}
+            <span class="bw-alert-symbol" aria-hidden="true">{{ block('utilities_alert_icon') }}</span>
+        {% endif %}
+        {{ block('utilities_alert_content_container') }}
+    </div>
+{% endblock %}
+
+{% block utilities_alert_content_container %}
+    <div class="alert-content-container bw-alert-body">
+        {{ block('utilities_alert_heading') }}
+        <div class="bw-alert-message">{{ block('utilities_alert_content') }}</div>
+    </div>
+    {{ block('utilities_alert_dismissible') }}
+{% endblock %}

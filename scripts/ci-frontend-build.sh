@@ -16,6 +16,8 @@ for plugin in "${plugins[@]}"; do
   docker compose exec -T shopware php bin/console plugin:install --activate --skip-asset-build "$plugin"
 done
 docker compose exec -T shopware php bin/console cache:clear
+# Parse every custom theme template before investing in asset compilation.
+docker compose exec -T shopware php bin/console lint:twig custom/plugins/BroWorldTheme/src/Resources/views
 # Load Dockware login-shell Node and validate the supported major explicitly.
 docker compose exec -T shopware bash -lc '
 set -Eeuo pipefail

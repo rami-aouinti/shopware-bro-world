@@ -1,0 +1,9 @@
+{% sw_extends '@Storefront/storefront/layout/header/search.html.twig' %}
+
+{% block layout_header_search_input_group %}
+    <div class="input-group bw-search-control">
+        {{ block('layout_header_search_input') }}
+        {{ block('layout_header_search_button') }}
+        {{ block('layout_header_close_button') }}
+    </div>
+{% endblock %}

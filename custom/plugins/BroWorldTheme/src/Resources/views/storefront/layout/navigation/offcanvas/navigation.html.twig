@@ -1,0 +1,14 @@
+{% sw_extends '@Storefront/storefront/layout/navigation/offcanvas/navigation.html.twig' %}
+
+{% block utilities_offcanvas_content %}
+    <div class="bw-mobile-navigation">
+        {% block layout_navigation_offcanvas_navigation_actions %}
+            <div class="bw-mobile-localization">
+                {{ parent() }}
+            </div>
+        {% endblock %}
+        {% block layout_navigation_offcanvas_navigation_placeholder %}
+            {{ parent() }}
+        {% endblock %}
+    </div>
+{% endblock %}

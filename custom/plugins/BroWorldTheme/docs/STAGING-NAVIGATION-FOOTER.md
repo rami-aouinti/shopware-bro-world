@@ -1,0 +1,3 @@
+# Staging navigation and footer composition
+
+Explicit header utility sibling outside native action block, conditional utility rendering, dedicated flyout header and body grids with optional actual category media, footer brand/navigation regions with single-column fallback and customer links even without a contact CMS page. Native navbar, offcanvas, cart, search, category recursion, footer category collapses, legal links and payment media retained. Existing theme settings not overwritten. Native offcanvas markup remains unchanged. Browser verification and final build required; no production deployment.

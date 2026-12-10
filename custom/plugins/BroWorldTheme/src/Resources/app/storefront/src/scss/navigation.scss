@@ -31,7 +31,7 @@
 .bw-header-utilities .top-bar { padding:0; flex:1; }
 .bw-header-utilities .top-bar-nav-btn { padding-block:.2rem; font-size:.75rem; }
 .bw-header-utilities .bw-appearance-control .form-select { min-height:28px; padding-block:.1rem; }
-.bw-header-grid { --bs-gutter-x:0; display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto; align-items:center; column-gap:clamp(.65rem,2vw,2rem); margin:0; min-height:76px; }
+.bw-header-grid { --bs-gutter-x:0; display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto; align-items:center; column-gap:clamp(.65rem,2vw,2rem); margin:0; min-height:72px; }
 .bw-header-grid > :is(.header-logo-col,.header-search-col,.header-actions-col) { width:100%; min-width:0; margin:0 !important; padding:0; }
 .bw-header-grid .header-logo-col { grid-column:2; grid-row:1; text-align:center; }
 .bw-header-grid .header-search-col { grid-column:1; grid-row:1; }
@@ -101,3 +101,19 @@
     .bw-header-layout-3 .bw-header-grid > .bw-header-utilities { grid-column:1 / -1; grid-row:3; }
     .bw-header-grid .bw-header-utilities .top-bar { display:none; }
 }
+
+/* Native controls in a dedicated commerce header and flyout grid. */
+.bw-header-grid > .bw-header-utilities:empty { display:none; }
+.bw-header-grid > .header-search-col > .row { margin-inline:0; }
+.bw-header-grid > .header-search-col > .row > .col { min-width:0; padding-inline:0; }
+.bw-header-grid .header-logo-main-img { max-height:64px; }
+.bw-header-grid .header-actions-col .row { margin:0; }
+.bw-mega-header { display:flex; align-items:flex-start; justify-content:space-between; gap:1rem; }
+.bw-mega-header .bw-mega-heading { min-width:0; padding-bottom:.75rem; }
+.bw-mega-menu .bw-mega-body { display:grid; grid-template-columns:minmax(0,1fr); gap:1.25rem; }
+.bw-mega-menu .bw-mega-with-media { grid-template-columns:minmax(0,1fr) minmax(140px,22%); }
+.bw-mega-categories,.bw-mega-teaser { min-width:0; }
+.bw-mega-menu .bw-mega-group { border:0; }
+.bw-mega-menu .bw-mega-category-media { aspect-ratio:3/2; }
+.bw-mega-menu .navigation-flyout-categories.is-level-0 { grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr)); gap:.4rem 1rem; }
+@media(max-width:991.98px) { .bw-header-grid .header-logo-main-img { max-height:44px; } }
