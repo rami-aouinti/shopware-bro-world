@@ -21,7 +21,8 @@
     "app/storefront/src/scss/hero.scss",
     "app/storefront/src/scss/visual-corrections.scss",
     "app/storefront/src/scss/listing-layout.scss",
-    "app/storefront/src/scss/footer.scss"
+    "app/storefront/src/scss/footer.scss",
+    "app/storefront/src/scss/checkout.scss"
   ],
   "script": [
     "@Storefront"

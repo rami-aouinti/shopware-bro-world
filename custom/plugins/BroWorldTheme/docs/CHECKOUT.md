@@ -1,0 +1,3 @@
+# Premium checkout
+
+Based on Shopware 6.7.2.2 cart and confirmation templates. Adds continue-shopping/back-to-cart links, an empty-cart panel and compact responsive styles for native line items, summary, promotions, address/payment/shipping cards and offcanvas cart. The native cart totals, rounding, taxes, forms, terms, validation and order submission remain unchanged. No new payment method is added. Test empty and populated cart, quantity/removal, coupons, guest and logged-in checkout, shipping and payment changes, terms validation, order submission in a test environment, mobile and offcanvas. Compilation and browser tests have not been performed.

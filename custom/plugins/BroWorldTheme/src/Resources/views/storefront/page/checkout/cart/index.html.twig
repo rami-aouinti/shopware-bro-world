@@ -1,0 +1,21 @@
+{% sw_extends '@Storefront/storefront/page/checkout/cart/index.html.twig' %}
+
+{% block page_checkout_cart_header %}
+    <div class="bw-checkout-heading">
+        <div>{{ parent() }}</div>
+        <a class="bw-continue-shopping" href="{{ path('frontend.home.page') }}">
+            <span aria-hidden="true">←</span> {{ 'checkout.continueShopping'|trans|sw_sanitize }}
+        </a>
+    </div>
+{% endblock %}
+
+{% block page_checkout_container %}
+    {% if page.cart.lineItems.count is same as(0) %}
+        <div class="bw-empty-cart">
+            {{ parent() }}
+            <a class="btn btn-primary" href="{{ path('frontend.home.page') }}">{{ 'checkout.continueShopping'|trans|sw_sanitize }}</a>
+        </div>
+    {% else %}
+        {{ parent() }}
+    {% endif %}
+{% endblock %}

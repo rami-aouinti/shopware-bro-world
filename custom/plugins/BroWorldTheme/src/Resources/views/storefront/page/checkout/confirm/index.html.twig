@@ -1,0 +1,10 @@
+{% sw_extends '@Storefront/storefront/page/checkout/confirm/index.html.twig' %}
+
+{% block page_checkout_confirm_header %}
+    <div class="bw-checkout-heading">
+        <div>{{ parent() }}</div>
+        <a class="bw-continue-shopping" href="{{ path('frontend.checkout.cart.page') }}">
+            <span aria-hidden="true">←</span> {{ 'checkout.cartHeader'|trans|sw_sanitize }}
+        </a>
+    </div>
+{% endblock %}
