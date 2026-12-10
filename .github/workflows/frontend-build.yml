@@ -20,7 +20,8 @@ concurrency:
   cancel-in-progress: true
 jobs:
   build:
-    runs-on: ubuntu-latest
+    # Playwright 1.51 supports Ubuntu 24.04; avoid runner image drift.
+    runs-on: ubuntu-24.04
     timeout-minutes: 45
     env:
       COMPOSE_PROJECT_NAME: shopware-frontend-ci
