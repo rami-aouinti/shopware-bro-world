@@ -8,7 +8,7 @@
 {% endblock %}
 
 {% block layout_navbar_categories_item_link %}
-    {% if level == 0 and category.type == 'page' and category.media and category.media.url %}
+    {% if level == 0 and category.type == 'page' and category.media and category.media.url and not category.media.isSpatialObject() and category.media.getMediaType().getName() != 'VIDEO' %}
         <div class="bw-mega-category-media" aria-hidden="true">
             {% sw_thumbnails 'bw-mega-category-thumbnails' with {
                 media: category.media,

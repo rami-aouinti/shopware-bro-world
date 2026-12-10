@@ -6,7 +6,7 @@
     <div class="bw-home-category-grid">
         {% for category in categories %}
             <a class="bw-home-category" href="{{ seoUrl('frontend.navigation.page', {navigationId: category.id}) }}">
-                {% if category.media and category.media.url %}
+                {% if category.media and category.media.url and not category.media.isSpatialObject() and category.media.getMediaType().getName() != 'VIDEO' %}
                     <div class="bw-home-category-media">
                         {% sw_thumbnails 'bw-home-category-image' with {
                             media: category.media,

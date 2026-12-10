@@ -10,12 +10,18 @@
                 <a class="btn btn-primary" href="{{ seoUrl('frontend.navigation.page', {navigationId: (categories|first).id}) }}">{{ 'broWorldTheme.home.shopNow'|trans }} <span aria-hidden="true">→</span></a>
             {% endif %}
         </div>
+        {% set heroImageAssigned = false %}
         {% if products|length %}
             <div class="bw-commerce-hero-products">
                 {% for product in products|slice(0, 3) %}
                     {% if product.cover.media.url and not product.cover.media.isSpatialObject() and product.cover.media.getMediaType().getName() != 'VIDEO' %}
                         <a class="bw-commerce-hero-product" href="{{ seoUrl('frontend.detail.page', {productId: product.id}) }}">
-                            {% sw_thumbnails 'bw-home-hero-product' with {media: product.cover.media, sizes:{default:'320px'}, attributes:{alt:product.translated.name, class:'bw-commerce-hero-image', decoding:'async'}} %}
+                            {% set heroAttributes = {alt: '', class: 'bw-commerce-hero-image', decoding: 'async', loading: 'eager'} %}
+                            {% if not heroImageAssigned %}
+                                {% set heroAttributes = heroAttributes|merge({fetchpriority:'high'}) %}
+                                {% set heroImageAssigned = true %}
+                            {% endif %}
+                            {% sw_thumbnails 'bw-home-hero-product' with {media: product.cover.media, sizes:{default:'240px', xs:'120px'}, attributes:heroAttributes} %}
                             <span>{{ product.translated.name }}</span>
                         </a>
                     {% endif %}
