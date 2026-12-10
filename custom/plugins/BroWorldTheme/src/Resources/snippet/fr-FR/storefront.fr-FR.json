@@ -7,6 +7,9 @@
       "discover": "Découvrez notre boutique",
       "collections": "Explorez les collections",
       "account": "Votre espace client"
+    },
+    "listing": {
+      "count": "%count% produits"
     }
   }
 }

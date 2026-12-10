@@ -1,0 +1,8 @@
+{% sw_extends '@Storefront/storefront/component/listing/filter-panel.html.twig' %}
+
+{% block component_filter_panel_items_container %}
+    {% if sidebar %}
+        <h2 class="bw-filter-heading d-none d-lg-block">{{ 'listing.filterTitleText'|trans|sw_sanitize }}</h2>
+    {% endif %}
+    {{ parent() }}
+{% endblock %}

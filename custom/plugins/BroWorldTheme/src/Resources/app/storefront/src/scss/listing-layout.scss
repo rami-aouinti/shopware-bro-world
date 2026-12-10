@@ -1,0 +1,25 @@
+// Listing toolbar and sidebar use Shopware's native listing AJAX and filter plugins.
+.cms-element-product-listing { padding: clamp(.85rem,2vw,1.5rem); }
+.bw-listing-toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .75rem; padding-bottom: .85rem; border-bottom: 1px solid var(--bw-line); margin-bottom: 1rem; }
+.bw-listing-count { font-size: .9rem; font-weight: 600; color: var(--bw-ink); }
+.bw-listing-sort { min-width: min(100%, 200px); }
+.bw-listing-sort .sorting { margin: 0; }
+.bw-listing-sort .sorting-select { width: 100%; }
+.bw-listing-pagination-top { margin-bottom: 1rem; }
+.bw-listing-pagination-top .pagination { margin-bottom: 0; }
+.bw-filter-heading { font-size: 1rem; font-weight: 650; color: var(--bw-ink); padding: .8rem 1rem; margin: 0; border-bottom: 1px solid var(--bw-line); }
+.cms-section-sidebar .cms-section-sidebar-sidebar-content { background: transparent; }
+.filter-panel.is--sidebar { background: #fff; border: 1px solid var(--bw-line); }
+.filter-panel.is--sidebar .filter-panel-item { margin: 0; }
+.filter-panel.is--sidebar .filter-panel-item-toggle { border: 0; border-bottom: 1px solid var(--bw-line); border-radius: 0; width: 100%; text-align: left; padding: .75rem 1rem; font-weight: 500; }
+.filter-panel.is--sidebar .filter-panel-item-dropdown { box-shadow: none; border-radius: 0; }
+.filter-panel.is--sidebar .filter-panel-active-container:not(:empty) { padding: .75rem; }
+.cms-element-product-listing .cms-listing-row { --bs-gutter-x: clamp(.75rem,1.5vw,1.25rem); --bs-gutter-y: clamp(.75rem,1.5vw,1.25rem); }
+.cms-element-product-listing .cms-listing-col { min-width: 0; }
+@media (max-width: 575.98px) {
+    .cms-element-product-listing { padding: .5rem; }
+    .bw-listing-toolbar { gap: .5rem; }
+    .bw-listing-sort { flex: 1 1 100%; }
+    .cms-element-product-listing .product-box .product-image-link { padding: .4rem; }
+    .cms-element-product-listing .product-box .product-name { font-size: .85rem; }
+}
