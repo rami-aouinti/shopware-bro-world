@@ -33,20 +33,35 @@ bash bin/build-administration.sh
 bash bin/build-storefront.sh
 '
 mkdir -p .production/ci-release
-# Export only compiled public plugin resources and installed public bundles.
+# Export compiled public bundles plus storefront dist needed by theme:compile.
 # Never export .env, database, config, theme cache or node_modules.
+echo "========== ASSET VERIFICATION =========="
 docker compose exec -T shopware bash -c '
 set -Eeuo pipefail
 cd /var/www/html
-paths=(public/bundles)
+require_js() {
+  local dir="$1"
+  echo "Checking $dir"
+  if [[ ! -d "$dir" ]] || [[ -z "$(find "$dir" -type f -name "*.js" -print -quit)" ]]; then
+    echo "Missing compiled JavaScript in $dir" >&2
+    exit 1
+  fi
+}
+for plugin in BroWorldCampaignManager BroWorldTheme; do
+  require_js "custom/plugins/$plugin/src/Resources/public/administration"
+done
+require_js custom/plugins/BroWorldCampaignManager/src/Resources/app/storefront/dist/storefront
+require_js vendor/shopware/storefront/Resources/app/storefront/dist/storefront
+'
+echo "========== ASSET PACKAGING =========="
+docker compose exec -T shopware bash -c '
+set -Eeuo pipefail
+cd /var/www/html
+paths=(public/bundles vendor/shopware/storefront/Resources/app/storefront/dist/storefront custom/plugins/BroWorldCampaignManager/src/Resources/app/storefront/dist/storefront)
 for plugin in custom/plugins/BroWorld*; do
   if [[ -d "$plugin/src/Resources/public" ]]; then paths+=("$plugin/src/Resources/public"); fi
 done
-# Ensure the two administration extensions and storefront extension generated output.
-for plugin in BroWorldCampaignManager BroWorldTheme; do
-  test -n "$(find "custom/plugins/$plugin/src/Resources/public" -type f -name "*.js" -print -quit)"
-done
-test -n "$(find custom/plugins/BroWorldCampaignManager/src/Resources/public -path "*/storefront/*" -type f -name "*.js" -print -quit)"
+printf "Packaging %s\\n" "${paths[@]}" >&2
 tar -czf - "${paths[@]}"
 ' > .production/ci-release/assets.tar.gz
 tar -tzf .production/ci-release/assets.tar.gz >/dev/null
