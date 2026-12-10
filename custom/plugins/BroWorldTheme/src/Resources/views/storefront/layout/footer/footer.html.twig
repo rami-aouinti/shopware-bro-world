@@ -11,14 +11,22 @@
     </div>
 {% endblock %}
 
-{% block layout_footer_navigation_hotline %}
-    <div class="footer-column bw-footer-contact-column">
-        <h2 class="footer-column-headline">{{ 'broWorldTheme.footer.contact'|trans }}</h2>
-        {% if config('core.basicInformation.contactPage') %}
-            <a class="footer-link" href="{{ path('frontend.cms.page.full', {id: config('core.basicInformation.contactPage')}) }}">{{ 'broWorldTheme.footer.contactForm'|trans }}</a>
-        {% endif %}
-        <a class="footer-link" href="{{ path('frontend.account.home.page') }}">{{ 'broWorldTheme.footer.account'|trans }}</a>
-        <a class="footer-link" href="{{ path('frontend.checkout.cart.page') }}">{{ 'checkout.cartTitle'|trans|striptags }}</a>
+{% block layout_footer_navigation_hotline_headline %}
+    <div class="footer-column-headline footer-headline js-footer-column-headline" id="collapseFooterHotlineTitle" role="listitem">
+        {{ 'broWorldTheme.footer.contact'|trans }}
+        {{ block('layout_footer_navigation_hotline_icons') }}
+    </div>
+{% endblock %}
+
+{% block layout_footer_navigation_hotline_content %}
+    <div id="collapseFooterHotline" class="footer-column-content collapse js-footer-column-content footer-contact" aria-labelledby="collapseFooterHotlineTitle" role="listitem">
+        <ul class="list-unstyled bw-footer-service-links">
+            {% if config('core.basicInformation.contactPage') %}
+                <li><a class="footer-link" href="{{ path('frontend.cms.page.full', {id:config('core.basicInformation.contactPage')}) }}">{{ 'broWorldTheme.footer.contactForm'|trans }}</a></li>
+            {% endif %}
+            <li><a class="footer-link" href="{{ path('frontend.account.home.page') }}">{{ 'broWorldTheme.footer.account'|trans }}</a></li>
+            <li><a class="footer-link" href="{{ path('frontend.checkout.cart.page') }}">{{ 'checkout.cartTitle'|trans|striptags }}</a></li>
+        </ul>
     </div>
 {% endblock %}
 

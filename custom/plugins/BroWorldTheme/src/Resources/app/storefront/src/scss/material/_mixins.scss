@@ -1,0 +1,11 @@
+// BroWorld adaptations: restrained elevation and native form focus.
+@mixin bw-material-panel {
+    border:1px solid var(--bw-line);
+    border-radius:var(--bw-panel-radius);
+    background:var(--bw-card-bg);
+    box-shadow:var(--bw-material-elevation);
+}
+@mixin bw-material-focus {
+    outline:2px solid var(--bw-primary);
+    outline-offset:2px;
+}

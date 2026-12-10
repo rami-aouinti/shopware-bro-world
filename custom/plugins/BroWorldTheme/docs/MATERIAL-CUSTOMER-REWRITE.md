@@ -1,0 +1,3 @@
+# Material customer journey
+
+Checkout main and summary use dedicated Twig regions with native child blocks. Finish page gains final milestone; original details and line items retained. Account content has a labelled section. Footer contact column now preserves native collapse markup, IDs and mobile JS while replacing demo hotline with configured links. Material panel styling centralized in material/customer; duplicate panel mixin removed from commerce. No changes to order processing, payment or legal VAT output. Validate exact build, completed checkout, authenticated account and mobile footer before merge. Production unchanged.

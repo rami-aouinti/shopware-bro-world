@@ -1,8 +1,8 @@
 {% sw_extends '@Storefront/storefront/component/product/listing.html.twig' %}
 
 {% block element_product_listing_pagination_nav_actions %}
-    <div class="bw-listing-toolbar">
-        <p class="bw-listing-count mb-0">{{ 'broWorldTheme.listing.count'|trans({'%count%': searchResult.total}) }}</p>
+    <div class="cms-element-product-listing-actions bw-listing-toolbar">
+        <p class="bw-listing-count mb-0" role="status">{{ 'broWorldTheme.listing.count'|trans({'%count%': searchResult.total}) }}</p>
         <div class="bw-listing-sort">
             {{ block('element_product_listing_sorting') }}
         </div>

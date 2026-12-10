@@ -28,7 +28,12 @@
     },
     "home": {
       "categories": "Shop by category",
-      "discover": "Explore our collections"
+      "discover": "Explore our collections",
+      "heroTitle": "Discover your next favourite",
+      "heroDescription": "Explore our collections and discover products from our catalogue.",
+      "shopNow": "Explore the shop",
+      "recentTitle": "Recently added",
+      "recentDescription": "Discover the latest additions to our catalogue."
     },
     "checkout": {
       "progress": "Checkout progress",

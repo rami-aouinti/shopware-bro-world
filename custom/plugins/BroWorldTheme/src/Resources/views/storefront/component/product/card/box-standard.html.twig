@@ -1,11 +1,9 @@
 {% sw_extends '@Storefront/storefront/component/product/card/box-standard.html.twig' %}
 
 {% block component_product_box_rating %}
-    <div class="bw-product-brand">
-        {% if product.manufacturer and product.manufacturer.translated.name %}
-            {{ product.manufacturer.translated.name }}
-        {% endif %}
-    </div>
+    {% if product.manufacturer and product.manufacturer.translated.name %}
+        <div class="bw-product-brand">{{ product.manufacturer.translated.name }}</div>
+    {% endif %}
 {% endblock %}
 
 {% block component_product_box_name %}
@@ -21,7 +19,7 @@
 
 {% block component_product_box_image_inner %}
     {% if not cover.url or (cover.getMediaType().getName() != 'VIDEO' and not cover.isSpatialObject()) %}
-        <a class="bw-product-image-link" href="{{ seoUrl('frontend.detail.page', routeArguments) }}" aria-label="{{ name }}" tabindex="-1">
+        <a class="bw-product-image-link" href="{{ seoUrl('frontend.detail.page', routeArguments) }}" aria-label="{{ name }}">
             {{ parent() }}
         </a>
     {% else %}

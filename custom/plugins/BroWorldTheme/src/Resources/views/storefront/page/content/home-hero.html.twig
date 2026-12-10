@@ -1,0 +1,26 @@
+{% set products = page.extensions.bwHomeProducts.items|default([]) %}
+{% set categories = page.extensions.bwHomeCategories.items|default([]) %}
+<section class="bw-commerce-hero container">
+    <div class="bw-commerce-hero-panel">
+        <div class="bw-commerce-hero-copy">
+            <span class="bw-commerce-eyebrow">{{ context.salesChannel.translated.name }}</span>
+            <h1>{{ 'broWorldTheme.home.heroTitle'|trans }}</h1>
+            <p>{{ 'broWorldTheme.home.heroDescription'|trans }}</p>
+            {% if categories|length %}
+                <a class="btn btn-primary" href="{{ seoUrl('frontend.navigation.page', {navigationId: (categories|first).id}) }}">{{ 'broWorldTheme.home.shopNow'|trans }} <span aria-hidden="true">→</span></a>
+            {% endif %}
+        </div>
+        {% if products|length %}
+            <div class="bw-commerce-hero-products">
+                {% for product in products|slice(0, 3) %}
+                    {% if product.cover.media.url and not product.cover.media.isSpatialObject() and product.cover.media.getMediaType().getName() != 'VIDEO' %}
+                        <a class="bw-commerce-hero-product" href="{{ seoUrl('frontend.detail.page', {productId: product.id}) }}">
+                            {% sw_thumbnails 'bw-home-hero-product' with {media: product.cover.media, sizes:{default:'320px'}, attributes:{alt:product.translated.name, class:'bw-commerce-hero-image', decoding:'async'}} %}
+                            <span>{{ product.translated.name }}</span>
+                        </a>
+                    {% endif %}
+                {% endfor %}
+            </div>
+        {% endif %}
+    </div>
+</section>

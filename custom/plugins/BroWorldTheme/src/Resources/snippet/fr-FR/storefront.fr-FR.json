@@ -28,7 +28,12 @@
     },
     "home": {
       "categories": "Acheter par catégorie",
-      "discover": "Explorez nos collections"
+      "discover": "Explorez nos collections",
+      "heroTitle": "Trouvez votre prochain coup de cœur",
+      "heroDescription": "Explorez nos collections et découvrez les produits de notre catalogue.",
+      "shopNow": "Explorer la boutique",
+      "recentTitle": "Nouveautés",
+      "recentDescription": "Découvrez les derniers produits ajoutés à notre catalogue."
     },
     "checkout": {
       "progress": "Étapes de commande",

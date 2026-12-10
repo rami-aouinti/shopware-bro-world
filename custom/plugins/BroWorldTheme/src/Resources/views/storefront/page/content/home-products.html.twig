@@ -1,0 +1,13 @@
+<section class="container bw-home-products" aria-labelledby="bw-home-recent-title">
+    <header class="bw-home-section-heading">
+        <h2 id="bw-home-recent-title">{{ 'broWorldTheme.home.recentTitle'|trans }}</h2>
+        <p>{{ 'broWorldTheme.home.recentDescription'|trans }}</p>
+    </header>
+    <div class="bw-home-product-grid">
+        {% for product in products %}
+            <div class="bw-home-product">
+                {% sw_include '@Storefront/storefront/component/product/card/box.html.twig' with {product:product, layout:'standard', displayMode:'contain'} %}
+            </div>
+        {% endfor %}
+    </div>
+</section>
