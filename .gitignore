@@ -4,3 +4,5 @@
 **/vendor/
 **/node_modules/
 **/.phpunit.cache/
+/backups/
+/.production/
