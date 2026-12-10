@@ -17,6 +17,8 @@ backup="${snapshots[0]}"
 bash scripts/production-verify-backup.sh "$backup"
 docker image inspect "$image" >/dev/null
 available="$(awk '/MemAvailable:/ {print $2}' /proc/meminfo)"
+swap_free="$(awk '/SwapFree:/ {print $2}' /proc/meminfo)"
+(( swap_free >= 1572864 )) || { echo "Insufficient free swap for isolated rehearsal." >&2; exit 1; }
 (( available >= 1258291 )) || { echo "Insufficient available RAM; use a larger host." >&2; exit 1; }
 mkdir -p .production
 exec 9>.production/.runtime-drill.lock
@@ -25,9 +27,16 @@ stage="$(mktemp -d "$PWD/.production/.runtime-drill-XXXXXX")"
 name="broworld-runtime-drill-$(openssl rand -hex 6)"
 volume="$name-db"
 cleanup() {
+  local rc=$?
+  if (( rc != 0 )); then
+    docker inspect -f 'Status={{.State.Status}} OOM={{.State.OOMKilled}} Exit={{.State.ExitCode}}' "$name" >&2 || true
+    docker stats --no-stream "$name" >&2 || true
+    echo "Rehearsal failed; check kernel cgroup OOM events. Live volumes were not mounted." >&2
+  fi
   docker rm -fv "$name" >/dev/null 2>&1 || true
   docker volume rm "$volume" >/dev/null 2>&1 || true
   rm -rf -- "$stage"
+  return "$rc"
 }
 trap cleanup EXIT
 trap 'exit 130' INT
@@ -46,7 +55,7 @@ for p in "${paths[@]}"; do
 done
 sha256sum "$stage/.env" "$stage/.env.local" "$stage/config/packages/bro_world_proxy.yaml" > "$stage/config.sha256"
 docker volume create "$volume" >/dev/null
-docker run -d --name "$name" --network none --memory 768m --memory-swap 768m --cpus 0.75 \
+docker run -d --name "$name" --network none --memory 768m --memory-swap 1536m --cpus 0.75 \
   -e XDEBUG_ENABLED=0 -e SHOP_DOMAIN=localhost -e SW_TASKS_ENABLED=0 -e SUPERVISOR_ENABLED=0 \
   --mount "type=volume,src=$volume,dst=/var/lib/mysql" \
   --mount "type=bind,src=$stage/plugins,dst=/var/www/html/custom/plugins" \

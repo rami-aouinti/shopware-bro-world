@@ -9,3 +9,7 @@ Activation requires a separate maintenance operation: drain workers, stop extern
 ## Candidate rehearsal
 
 Run bash scripts/production-ghcr-release-drill.sh RELEASE_SHA. This creates a fresh backup and restores it into an isolated container with a new DB volume and private copies of candidate assets, no network, a 768 MiB memory cap and 0.75 CPU. The script reuses the previously tested recovery procedure and adds the actual candidate plugin lifecycle and theme compilation. It records drill-ok only on success. No live mounts or database are modified. A low-memory host may reject or fail the rehearsal; use an isolated runner or larger host rather than dropping the guard. The lifecycle updates installed BroWorld plugins only when their composer version increases, refuses downgrades, and does not automatically install new plugins. Version bumps must accompany schema changes. The scripts are not yet runtime-validated. A separate activation engine and external traffic gate remain required; no automatic database rollback is provided.
+
+## Memory guard
+
+The rehearsal uses 768 MiB RAM and at most 768 MiB additional swap (1536 MiB combined Docker limit), with at least 1.2 GiB available host RAM and 1.5 GiB free swap before startup. The initial no-swap rehearsal encountered a confirmed cgroup OOM kill of mysqld during plugin refresh. These limits are for the isolated container only; production resources are unchanged. If the rehearsal fails again, move it off the shared VPS rather than repeatedly increasing its resource limits.
