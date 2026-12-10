@@ -26,6 +26,7 @@
     "app/storefront/src/scss/account.scss",
     "app/storefront/src/scss/homepage.scss",
     "app/storefront/src/scss/mobile.scss",
+    "app/storefront/src/scss/interactions.scss",
     "app/storefront/src/scss/dark-mode.scss"
   ],
   "script": [
@@ -358,6 +359,17 @@
         "value": 1,
         "editable": true,
         "scss": false
+      },
+      "bw-motion-enabled": {
+        "label": {
+          "en-GB": "Subtle transitions (1 enabled, 0 disabled)",
+          "de-DE": "Dezente Übergänge (1 an, 0 aus)",
+          "fr-FR": "Transitions discrètes (1 actives, 0 inactives)"
+        },
+        "type": "number",
+        "value": 1,
+        "editable": true,
+        "scss": true
       }
     }
   }

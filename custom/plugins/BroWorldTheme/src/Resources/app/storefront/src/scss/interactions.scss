@@ -1,0 +1,30 @@
+// Interaction feedback; no changes to native loading, modal or checkout behavior.
+:root { --bw-focus:var(--bw-primary); }
+:where(.header-main,.main-navigation,.cms-page,.checkout,.account,.offcanvas,.footer-main) :where(a,button,input,select,textarea):focus-visible {
+    outline:2px solid var(--bw-focus); outline-offset:3px;
+}
+.product-box .product-name:focus-visible { text-decoration:underline; text-underline-offset:3px; }
+.product-box:focus-within { border-color:var(--bw-primary); }
+.product-box .product-wishlist-action:focus-visible { outline:2px solid var(--bw-focus); outline-offset:2px; }
+:where(.btn,.product-wishlist-action,.base-slider-controls button):disabled { cursor:not-allowed; }
+:is(.header-main,.cms-page,.checkout,.account,.offcanvas) .btn:not(:disabled):active { box-shadow:inset 0 0 0 1px currentColor; }
+@if $bw-motion-enabled == 1 {
+    @media(prefers-reduced-motion:no-preference) {
+        :where(.header-main,.cms-page,.checkout,.account,.offcanvas,.footer-main) .btn { transition:background-color .15s ease,border-color .15s ease,color .15s ease,box-shadow .15s ease; }
+        .bw-home-category-image,.bw-mega-category-media img { transition:transform .2s ease; }
+        .bw-mega-menu .navigation-flyout-link,.footer-link { transition:color .15s ease; }
+    }
+    @media(hover:hover) and (prefers-reduced-motion:no-preference) {
+        .bw-home-category:hover .bw-home-category-image { transform:scale(1.025); }
+    }
+}
+@media(prefers-reduced-motion:reduce) {
+    .product-box,.product-box .product-image,.bw-home-category-image,.bw-mega-category-media img,
+    :where(.header-main,.cms-page,.checkout,.account,.offcanvas,.footer-main) .btn { transition:none; }
+    .product-box:hover .product-image,.bw-home-category:hover .bw-home-category-image { transform:none; }
+}
+@if $bw-motion-enabled != 1 {
+    .product-box,.product-box .product-image,.bw-home-category-image,.bw-mega-category-media img,
+    :where(.header-main,.cms-page,.checkout,.account,.offcanvas,.footer-main) .btn { transition:none; }
+    .product-box:hover .product-image,.bw-home-category:hover .bw-home-category-image { transform:none; }
+}
