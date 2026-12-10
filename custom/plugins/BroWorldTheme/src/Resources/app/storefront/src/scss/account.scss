@@ -1,0 +1,33 @@
+// Account surfaces retain Shopware authentication, customer data and order actions.
+.account.account-content { max-width: 1280px; margin-inline: auto; padding-block: clamp(1rem,3vw,2.5rem); --bs-gutter-x: clamp(1rem,2vw,1.75rem); }
+.account .account-content-main { min-width: 0; }
+.account .account-aside { border: 0; }
+.account .account-menu-inner { border: 1px solid var(--bw-line); border-radius: 8px; overflow: hidden; background: #fff; }
+.account .account-aside-header { background: var(--bw-surface); font-size: .9rem; font-weight: 700; padding: 1rem; overflow-wrap: anywhere; }
+.account .account-aside-item { font-size: .875rem; padding: .8rem 1rem; border-inline-start: 3px solid transparent; color: var(--bw-ink); }
+.account .account-aside-item.is-active { color: var(--bw-primary); background: var(--bw-surface); border-inline-start-color: var(--bw-primary); font-weight: 650; }
+.account .account-aside-footer { background: #fff; }
+.account .account-aside-btn { font-size: .85rem; }
+.account .account-welcome { margin-bottom: 1.25rem; }
+.account .account-welcome h1, .account h1.account-welcome, .account .account-content-main h1 { font-size: clamp(1.5rem,2.5vw,2rem); line-height: 1.25; letter-spacing: -.025em; font-weight: 750; }
+.account .account-welcome p { font-size: .95rem; color: #64748b; }
+.account .account-overview-card { margin-bottom: 1rem; }
+.account .card { background: #fff; border: 1px solid var(--bw-line); border-radius: 8px; box-shadow: none; }
+.account .card-body { padding: clamp(1rem,2vw,1.5rem); }
+.account .card-title { font-size: 1.05rem; font-weight: 700; margin-bottom: .85rem; }
+.account .card-actions { margin-top: 1rem; }
+.account .account-overview-profile { width: 100%; }
+.account .form-label { font-size: .875rem; font-weight: 600; }
+.account .form-control, .account .form-select { min-height: 42px; }
+.account .order-table { font-size: .875rem; }
+.account .order-table .order-table-header { background: var(--bw-surface); }
+.account .order-table .order-table-body { overflow-wrap: anywhere; }
+.bw-account-mobile-nav { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1rem; }
+.bw-account-mobile-nav a { padding: .55rem .8rem; border: 1px solid var(--bw-line); border-radius: 6px; background: #fff; color: var(--bw-ink); font-size: .8rem; text-decoration: none; }
+.bw-account-mobile-nav a[aria-current="page"] { color: var(--bw-primary); border-color: var(--bw-primary); font-weight: 650; }
+.account .login-card, .account .register-card { border: 1px solid var(--bw-line); border-radius: 8px; background: #fff; }
+@media (min-width: 1200px) {
+    .account.account-content > .account-content-aside { width: 23%; }
+    .account.account-content > .account-content-main { width: 77%; }
+}
+@media (max-width: 767.98px) { .account.account-content { padding-block: .75rem; } .account .card-body { padding: 1rem; } }

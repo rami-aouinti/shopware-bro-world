@@ -1,0 +1,6 @@
+{% sw_extends '@Storefront/storefront/page/account/index.html.twig' %}
+
+{% block page_account_overview_profile_actions_content %}
+    {{ parent() }}
+    <a class="btn btn-outline-primary" href="{{ path('frontend.account.profile.page') }}">{{ 'account.profileLink'|trans|sw_sanitize }} <span aria-hidden="true">→</span></a>
+{% endblock %}

@@ -22,7 +22,8 @@
     "app/storefront/src/scss/visual-corrections.scss",
     "app/storefront/src/scss/listing-layout.scss",
     "app/storefront/src/scss/footer.scss",
-    "app/storefront/src/scss/checkout.scss"
+    "app/storefront/src/scss/checkout.scss",
+    "app/storefront/src/scss/account.scss"
   ],
   "script": [
     "@Storefront"
