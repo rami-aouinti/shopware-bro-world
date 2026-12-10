@@ -40,6 +40,17 @@ for p in "$@"; do
   [[ ! -e "$p" || -d "$p" ]]
 done
 ' bash "${roots[@]}"
+smoke_check() {
+  local status
+  status=$(curl --noproxy '*' --max-time 30 -sS -o /dev/null -w '%{http_code}' http://127.0.0.1:8190/admin) || return 1
+  echo "Admin HTTP: $status"
+  [[ "$status" == 200 ]] || return 1
+  status=$(curl --noproxy '*' --max-time 30 -sS -o /dev/null -w '%{http_code}' -H 'Host: bro-world.shop' -H 'X-Forwarded-Proto: https' http://127.0.0.1:8190/) || return 1
+  echo "Storefront HTTP: $status"
+  [[ "$status" == 200 ]]
+}
+echo '========== BASELINE HTTP =========='
+smoke_check
 bash scripts/production-backup.sh
 docker compose exec -T -u root shopware bash -ec '
 cd /var/www/html
@@ -66,8 +77,7 @@ extract_assets() {
 compile_and_check() {
   docker compose exec -T shopware php bin/console theme:compile --active-only &&
   docker compose exec -T shopware php bin/console cache:clear &&
-  docker compose exec -T shopware curl -fsS -o /dev/null http://localhost/admin &&
-  docker compose exec -T shopware curl -fsS -o /dev/null -H 'Host: bro-world.shop' -H 'X-Forwarded-Proto: https' http://localhost/
+  smoke_check
 }
 rollback() {
   trap - ERR
