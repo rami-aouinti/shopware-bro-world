@@ -1,5 +1,32 @@
 {% sw_extends '@Storefront/storefront/page/account/index.html.twig' %}
 
+{% block page_account_overview %}
+    <div class="account-overview bw-account-dashboard">
+        {{ block('page_account_overview_shipping_warning') }}
+        {{ block('page_account_overview_request_group_info') }}
+        {{ block('page_account_overview_welcome') }}
+        <div class="bw-account-dashboard-grid">
+            {% block page_account_overview_main %}
+                <section class="bw-account-dashboard-profile">
+                    {{ block('page_account_overview_profile') }}
+                </section>
+            {% endblock %}
+            <section class="bw-account-dashboard-newsletter">
+                {{ block('page_account_overview_newsletter') }}
+            </section>
+            <section class="bw-account-dashboard-addresses">
+                {{ block('page_account_overview_addresses_include') }}
+            </section>
+            {% if page.newestOrder %}
+                <section class="bw-account-dashboard-order">
+                    {{ block('page_account_overview_newest_order') }}
+                    <a class="btn btn-outline-primary" href="{{ path('frontend.account.order.page') }}">{{ 'account.ordersLink'|trans|sw_sanitize }} <span aria-hidden="true">→</span></a>
+                </section>
+            {% endif %}
+        </div>
+    </div>
+{% endblock %}
+
 {% block page_account_overview_profile_actions_content %}
     {{ parent() }}
     <a class="btn btn-outline-primary" href="{{ path('frontend.account.profile.page') }}">{{ 'account.profileLink'|trans|sw_sanitize }} <span aria-hidden="true">→</span></a>

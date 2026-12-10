@@ -57,3 +57,32 @@
 .bw-auth .register-required-info { font-size:.8rem; color:var(--bw-card-muted,#64748b); }
 .bw-auth .bw-auth-register-submit { margin:1rem 0 0; width:100%; }
 @media(max-width:991.98px) { .bw-auth-grid { grid-template-columns:minmax(0,1fr); } .bw-auth-benefits { margin-bottom:.25rem; } }
+
+/* Account shell and dashboard: actual native data blocks in a dedicated grid. */
+.account.bw-account-shell { display:grid; grid-template-columns: minmax(210px,250px) minmax(0,1fr); gap:clamp(1rem,3vw,2rem); align-items:start; }
+.account.bw-account-shell.bw-account-shell-guest { grid-template-columns:minmax(0,1fr); }
+.account.bw-account-shell > .account-content-aside,.account.bw-account-shell > .account-content-main { width:100%; min-width:0; padding:0; }
+.bw-account-shell .account-menu-inner { background:var(--bw-card-bg,#fff); border-radius:6px; }
+.bw-account-shell .bw-account-identity { display:flex; gap:.75rem; align-items:center; background:var(--bw-surface); padding:1rem; }
+.bw-account-avatar { flex:0 0 38px; height:38px; display:grid; place-items:center; border-radius:50%; background:var(--bw-primary); color:#fff; font-size:.8rem; }
+.bw-account-identity-text { min-width:0; display:grid; gap:.2rem; }
+.bw-account-identity-text strong { font-size:.85rem; overflow-wrap:anywhere; }
+.bw-account-identity-text span { font-size:.72rem; font-weight:400; overflow-wrap:anywhere; }
+.bw-account-shell .account-aside-item { padding:.65rem .85rem; }
+.bw-account-shell .account-aside-footer { background:transparent; padding:.5rem; }
+.bw-account-dashboard .account-welcome { padding-bottom:1rem; border-bottom:1px solid var(--bw-line); }
+.bw-account-dashboard-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; align-items:stretch; }
+.bw-account-dashboard-grid > section { min-width:0; }
+.bw-account-dashboard-profile .account-overview-profile { width:100%; padding:0; }
+.bw-account-dashboard-grid .account-overview-card { margin-bottom:0; }
+.bw-account-dashboard-grid .account-overview-card .card { height:100%; background:var(--bw-card-bg,#fff); border-radius:6px; }
+.bw-account-dashboard-grid .card-title { padding-bottom:.75rem; border-bottom:1px solid var(--bw-line); }
+.bw-account-dashboard-grid .card-actions { margin-top:auto; padding-top:.75rem; }
+.bw-account-dashboard-grid .card-body { display:flex; flex-direction:column; }
+.bw-account-dashboard-grid .card-actions .btn { font-size:.8rem; min-height:38px; }
+.bw-account-dashboard-addresses,.bw-account-dashboard-order { grid-column:1 / -1; }
+.bw-account-dashboard-addresses .js-account-overview-addresses { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; margin:0; }
+.bw-account-dashboard-addresses .js-account-overview-addresses > div { width:100%; padding:0; }
+.bw-account-dashboard-order > .btn { margin-top:.75rem; }
+@media(max-width:991.98px) { .account.bw-account-shell { grid-template-columns:minmax(0,1fr); } .bw-account-shell .account-aside-list-group { flex-direction:row; flex-wrap:wrap; } .bw-account-shell .account-aside-item { width:auto; flex:1 1 40%; border-inline-start:0; border-bottom:2px solid transparent; } .bw-account-shell .account-aside-item.is-active { border-bottom-color:var(--bw-primary); } }
+@media(max-width:575.98px) { .bw-account-dashboard-grid,.bw-account-dashboard-addresses .js-account-overview-addresses { grid-template-columns:minmax(0,1fr); } }
