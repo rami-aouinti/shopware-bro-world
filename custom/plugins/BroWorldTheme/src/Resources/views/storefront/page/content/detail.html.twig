@@ -1,0 +1,8 @@
+{% sw_extends '@Storefront/storefront/page/content/detail.html.twig' %}
+
+{% block page_content_section %}
+    {{ parent() }}
+    {% if loop.first and app.request.attributes.get('_route') == 'frontend.home.page' and theme_config('bw-home-categories') == 1 and page.extensions.bwHomeCategories.items|default([])|length %}
+        {% sw_include '@BroWorldTheme/storefront/page/content/home-categories.html.twig' with {categories: page.extensions.bwHomeCategories.items} %}
+    {% endif %}
+{% endblock %}
