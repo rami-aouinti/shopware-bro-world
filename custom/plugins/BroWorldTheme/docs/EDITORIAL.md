@@ -1,0 +1,3 @@
+# Editorial storefront direction
+
+Inspired by the supplied lifestyle theme references: centered brand, separate navigation, warm background, wide editorial hero and white catalogue surfaces. Three new configurable colors control page, campaign and header backgrounds. Existing primary/accent settings are preserved. No default CMS layout or product content is overwritten; real image sliders and sidebar listing sections must be configured in Shopping Experiences. The hero remains a text campaign until an actual media-backed CMS block is configured. No automated logo palette extraction is implemented. Verify contrast after changing colors. Compile and test on desktop and mobile before production acceptance.

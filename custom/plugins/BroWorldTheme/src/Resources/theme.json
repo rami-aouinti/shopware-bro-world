@@ -14,7 +14,8 @@
     "app/storefront/src/scss/discovery.scss",
     "app/storefront/src/scss/catalog.scss",
     "app/storefront/src/scss/product-detail.scss",
-    "app/storefront/src/scss/navigation.scss"
+    "app/storefront/src/scss/navigation.scss",
+    "app/storefront/src/scss/editorial.scss"
   ],
   "script": [
     "@Storefront"
@@ -58,6 +59,39 @@
         },
         "type": "color",
         "value": "#111827",
+        "editable": true,
+        "scss": true
+      },
+      "bw-paper-color": {
+        "label": {
+          "en-GB": "Page background",
+          "de-DE": "Seitenhintergrund",
+          "fr-FR": "Fond de page"
+        },
+        "type": "color",
+        "value": "#f5f3ee",
+        "editable": true,
+        "scss": true
+      },
+      "bw-hero-color": {
+        "label": {
+          "en-GB": "Campaign background",
+          "de-DE": "Kampagnenhintergrund",
+          "fr-FR": "Fond de campagne"
+        },
+        "type": "color",
+        "value": "#34483f",
+        "editable": true,
+        "scss": true
+      },
+      "bw-header-color": {
+        "label": {
+          "en-GB": "Header background",
+          "de-DE": "Header-Hintergrund",
+          "fr-FR": "Fond de l’en-tête"
+        },
+        "type": "color",
+        "value": "#ffffff",
         "editable": true,
         "scss": true
       }

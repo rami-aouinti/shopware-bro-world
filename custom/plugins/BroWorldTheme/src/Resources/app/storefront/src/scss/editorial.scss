@@ -1,0 +1,57 @@
+// Editorial layout inspired by premium lifestyle storefronts.
+// Native Shopware search, mobile collapse, cart and navigation remain operational.
+:root {
+    --bw-paper: #{$bw-paper-color};
+    --bw-hero: #{$bw-hero-color};
+    --bw-header: #{$bw-header-color};
+}
+body { background-color: var(--bw-paper); }
+.header-main, .main-navigation, .nav-main { background: var(--bw-header); }
+.header-main { border-bottom: 0; }
+.bw-editorial-header .header-row { row-gap: .5rem; }
+.bw-editorial-header .header-logo-main-link { justify-content: center; }
+.bw-editorial-header .bw-wordmark { font-size: clamp(1.7rem,3vw,2.7rem); letter-spacing: -.055em; }
+.bw-editorial-header .header-logo-main-img { max-height: 72px; }
+.bw-editorial-header .header-search-form { max-width: 360px; margin-inline: 0 auto; }
+.bw-editorial-header .header-search-input, .bw-editorial-header .header-search-btn { background: transparent; border-color: var(--bw-line); border-radius: 0; min-height: 42px; }
+.bw-editorial-header .header-actions-col .row { justify-content: flex-end; }
+.main-navigation-menu .main-navigation-menu-list { justify-content: center; width: 100%; }
+.main-navigation-menu .nav-link.main-navigation-link { font-size: .92rem; font-weight: 500; padding-inline: .8rem !important; }
+@media (min-width: 992px) {
+    .bw-editorial-header .header-row { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.15fr) minmax(0,1fr); align-items: center; min-height: 104px; }
+    .bw-editorial-header .header-row > .header-search-col { grid-column: 1; grid-row: 1; width: 100%; }
+    .bw-editorial-header .header-row > .header-logo-col { grid-column: 2; grid-row: 1; width: 100%; }
+    .bw-editorial-header .header-row > .header-actions-col { grid-column: 3; grid-row: 1; width: 100%; }
+}
+@media (max-width: 575.98px) {
+    .bw-editorial-header .header-logo-col { text-align: center; }
+    .bw-editorial-header .header-logo-main-img { max-height: 48px; }
+    .bw-editorial-header .header-actions-col .row { justify-content: space-between; }
+    .bw-editorial-header .header-search-form { max-width: none; }
+}
+.cms-page { padding-bottom: 2rem; }
+.cms-section .cms-section-default { background: transparent; }
+.cms-element-image-slider .image-slider-container { border-radius: 0; }
+.bw-campaign { min-height: clamp(20rem,42vw,36rem); border-radius: 0; background: var(--bw-hero); justify-content: center; text-align: center; padding: clamp(2rem,6vw,5rem); }
+.bw-campaign::after { background: radial-gradient(ellipse at center,rgba(255,255,255,.13),transparent 65%); inset: 0; }
+.bw-campaign__content { max-width: 52rem; }
+.bw-campaign__headline { max-width: none; font-family: Georgia,serif; font-weight: 500; font-size: clamp(2.2rem,5vw,4.4rem); letter-spacing: -.035em; }
+.bw-campaign__description { margin-inline: auto; }
+.bw-campaign__cta { border-radius: 2px; padding-inline: 2rem; color: #17231d; }
+.bw-showcase__heading { justify-content: center; }
+.bw-showcase__heading::before, .bw-showcase__heading::after { content: ''; flex: 1; height: 1px; background: #d7d3ca; }
+.bw-showcase__title { font-family: Georgia,serif; font-weight: 500; text-align: center; }
+.cms-element-product-listing { background: #fff; padding: clamp(.75rem,2vw,2rem); }
+.cms-element-product-listing .product-box, .bw-showcase .product-box { background: #fff; border: 1px solid var(--bw-line); padding: clamp(.65rem,1.4vw,1.2rem); }
+.cms-element-product-listing .product-box .product-image-wrapper, .bw-showcase .product-box .product-image-wrapper { background: #fff; border-radius: 0; }
+.cms-element-product-listing .product-box .product-action .btn, .bw-showcase .product-box .product-action .btn { border-radius: 2px; }
+.cms-section-sidebar .cms-section-sidebar-sidebar-content { background: #fff; }
+.filter-panel-item-toggle { border-radius: 2px; }
+.filter-panel-wrapper .filter-panel-item { margin-bottom: .35rem; }
+:is(.is-ctl-product,.is-act-detail) .cms-page { background: #fff; }
+.footer-main { background: var(--bw-header); }
+@media (max-width: 767.98px) {
+    .bw-campaign { min-height: 17rem; padding: 1.5rem; }
+    .cms-element-product-listing { padding: .5rem; }
+    .cms-element-product-listing .product-box, .bw-showcase .product-box { padding: .55rem; }
+}
