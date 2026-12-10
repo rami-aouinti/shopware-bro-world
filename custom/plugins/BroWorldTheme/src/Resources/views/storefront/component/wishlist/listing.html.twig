@@ -10,7 +10,5 @@
 {% endblock %}
 
 {% block element_product_listing_pagination_nav_actions %}
-    <div class="bw-listing-toolbar">
-        <p class="bw-listing-count mb-0">{{ 'broWorldTheme.listing.count'|trans({'%count%': searchResult.total}) }}</p>
-    </div>
+    {{ parent() }}
 {% endblock %}

@@ -1,0 +1,26 @@
+// Discovery surfaces: native search/listing and wishlist behavior.
+.bw-search-heading { align-items:center; gap:1rem; }
+.bw-search-heading .search-headline { flex:1 1 260px; }
+.bw-search-refine { display:flex; flex:0 1 380px; min-width:0; gap:.4rem; }
+.bw-search-refine .form-control { min-width:0; border-radius:var(--bw-material-radius); }
+.bw-search-refine .btn { flex:none; width:44px; min-height:44px; padding:.45rem; }
+.bw-search-filters { min-width:0; }
+.bw-search-results { min-width:0; }
+.bw-search-results .cms-listing-row { --bs-gutter-x:1rem; --bs-gutter-y:1rem; }
+.bw-wishlist-content .bw-discovery-heading { align-items:center; }
+.bw-wishlist-title { min-width:0; }
+.bw-discovery-count { margin:.4rem 0 0; font-size:.8rem; color:var(--bw-card-muted); }
+.bw-wishlist-content .bw-wishlist-empty { @include bw-material-panel; box-shadow:none; padding:clamp(1.25rem,3vw,2rem); }
+.bw-wishlist-content .bw-wishlist-empty-icon { width:56px; height:56px; }
+.bw-wishlist-content .bw-wishlist-empty .btn { min-height:44px; }
+.bw-wishlist-content .cms-listing-row { --bs-gutter-x:1rem; --bs-gutter-y:1rem; }
+.search-suggest-container { background:var(--bw-card-bg); border-color:var(--bw-line); border-radius:var(--bw-material-radius-large); box-shadow:var(--bw-shadow); padding:.4rem; }
+.search-suggest-container .search-suggest-product { border-color:var(--bw-line); }
+.search-suggest-container .search-suggest-product-link { display:block; color:var(--bw-ink); border-radius:var(--bw-material-radius); }
+.search-suggest-container .search-suggest-product-link:hover,.search-suggest-container .search-suggest-product-link:focus-visible { background:var(--bw-surface); }
+.search-suggest-container .bw-suggest-item { padding:.65rem; }
+.search-suggest-container .search-suggest-product-image-container { background:#f7f7f5; }
+.search-suggest-container .search-suggest-total { padding:.65rem; border-top:1px solid var(--bw-line); }
+.search-suggest-container .search-suggest-total-count { font-size:.75rem; color:var(--bw-card-muted); }
+.search-suggest-container .bw-suggest-empty { display:flex; align-items:center; gap:.65rem; padding:1rem; font-size:.875rem; color:var(--bw-card-muted); }
+@media(max-width:575.98px) { .bw-search-refine { flex-basis:100%; } .bw-wishlist-heading .btn { width:100%; } .search-suggest-container .bw-suggest-item { padding:.45rem; } }

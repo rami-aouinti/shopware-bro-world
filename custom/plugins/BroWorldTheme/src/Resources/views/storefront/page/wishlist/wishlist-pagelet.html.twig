@@ -5,7 +5,10 @@
         {% if searchResult.total > 0 %}
             {% block block_wishlist_listing_header %}
                 <header class="bw-discovery-heading bw-wishlist-heading">
-                    <h1 class="wishlist-headline">{% block block_wishlist_listing_header_text %}{{ parent() }}{% endblock %}</h1>
+                    <div class="bw-wishlist-title">
+                        <h1 class="wishlist-headline">{% block block_wishlist_listing_header_text %}{{ parent() }}{% endblock %}</h1>
+                        <p class="bw-discovery-count" role="status">{{ 'broWorldTheme.listing.count'|trans({'%count%':searchResult.total}) }}</p>
+                    </div>
                     <a class="btn btn-outline-primary" href="{{ path('frontend.home.page') }}">{{ 'checkout.continueShopping'|trans|sw_sanitize }}</a>
                 </header>
             {% endblock %}
