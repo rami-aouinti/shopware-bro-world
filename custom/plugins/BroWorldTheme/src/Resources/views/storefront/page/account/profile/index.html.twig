@@ -1,37 +1,39 @@
 {% sw_extends '@Storefront/storefront/page/account/profile/index.html.twig' %}
 
 {% block page_account_profile_main %}
-    <header class="bw-account-section-heading">
+    <header class="bw-account-section-heading bw-profile-heading">
         {{ block('page_account_profile_personal_welcome') }}
     </header>
-    <div class="bw-profile-grid">
-        <section class="bw-profile-personal">
+    <div class="bw-profile-settings">
+        <section class="bw-profile-personal" aria-labelledby="bw-profile-personal-title">
             {{ block('page_account_profile_personal') }}
         </section>
-        <section class="bw-profile-security">
+        <section class="bw-profile-security" aria-labelledby="bw-profile-security-title">
             {{ block('page_account_profile_credentials') }}
             {{ block('page_account_profile_mail_and_password') }}
         </section>
+        {% if config('core.loginRegistration.allowCustomerDeletion') %}
+            <section class="bw-profile-danger">
+                {{ block('page_account_profile_delete_account') }}
+            </section>
+        {% endif %}
     </div>
-    {% if config('core.loginRegistration.allowCustomerDeletion') %}
-        <section class="bw-profile-danger">
-            {{ block('page_account_profile_delete_account') }}
-        </section>
-    {% endif %}
     {{ block('page_account_delete_account_confirm_modal') }}
 {% endblock %}
 
 {% block page_account_profile_personal_header %}
-    <h2 class="card-title">{{ 'account.profilePersonalTitle'|trans|sw_sanitize }}</h2>
+    <h2 class="card-title" id="bw-profile-personal-title">{{ 'account.profilePersonalTitle'|trans|sw_sanitize }}</h2>
 {% endblock %}
 
 {% block page_account_profile_credentials_header %}
-    <h2 class="card-title">{{ 'account.profileCredentialsTitle'|trans|sw_sanitize }}</h2>
+    <h2 class="card-title" id="bw-profile-security-title">{{ 'account.profileCredentialsTitle'|trans|sw_sanitize }}</h2>
 {% endblock %}
 
 {% block page_account_profile_credentials_container %}
     <div class="bw-profile-credentials">
-        {{ block('page_account_profile_credentials_current_mail') }}
+        <div class="bw-profile-current-email">
+            {{ block('page_account_profile_credentials_current_mail_label') }}
+        </div>
         <div class="bw-profile-credential-actions">
             {{ block('page_account_profile_credentials_change_mail') }}
             {{ block('page_account_profile_credentials_change_password') }}
@@ -40,5 +42,13 @@
 {% endblock %}
 
 {% block page_account_profile_personal_action_button_send %}
+    <button type="submit" class="profile-form-submit btn btn-primary">{{ 'account.profileSaveChanges'|trans|sw_sanitize }}</button>
+{% endblock %}
+
+{% block page_account_profile_mail_action_button_send %}
+    <button type="submit" class="profile-form-submit btn btn-primary">{{ 'account.profileSaveChanges'|trans|sw_sanitize }}</button>
+{% endblock %}
+
+{% block page_account_profile_password_action_button_send %}
     <button type="submit" class="profile-form-submit btn btn-primary">{{ 'account.profileSaveChanges'|trans|sw_sanitize }}</button>
 {% endblock %}

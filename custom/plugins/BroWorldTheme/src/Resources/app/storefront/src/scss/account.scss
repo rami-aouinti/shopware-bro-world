@@ -91,10 +91,6 @@
 .bw-account-section-heading { border-bottom:1px solid var(--bw-line); padding-bottom:.85rem; margin-bottom:1.25rem; }
 .bw-account-section-heading :is(h1,p,.account-welcome) { margin:0; }
 .bw-account-section-heading p { margin-top:.4rem; color:var(--bw-card-muted,#64748b); font-size:.875rem; }
-.bw-profile-grid { display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,1fr); gap:1rem; align-items:start; }
-.bw-profile-grid > section { min-width:0; }
-.bw-profile-grid .card { background:var(--bw-card-bg,#fff); border-radius:6px; margin-bottom:1rem !important; }
-.bw-profile-grid .card-title { border-bottom:1px solid var(--bw-line); padding-bottom:.75rem; }
 .bw-profile-credentials { display:grid; gap:1rem; }
 .bw-profile-credentials > div,.bw-profile-credential-actions > div { width:100%; padding:0; margin:0!important; }
 .bw-profile-credentials .account-profile-mail-label,.bw-profile-credentials .account-profile-mail { display:block; overflow-wrap:anywhere; }
@@ -113,4 +109,4 @@
 .bw-order-list .order-item-status-badge { border-radius:4px; }
 .bw-account-orders-empty { padding:1rem; border:1px solid var(--bw-line); border-radius:6px; }
 .bw-account-orders .account-orders-pagination { margin-top:1rem; }
-@media(max-width:1199.98px) { .bw-profile-grid { grid-template-columns:minmax(0,1fr); } }
+@media(max-width:1199.98px) { 
