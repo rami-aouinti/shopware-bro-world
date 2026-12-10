@@ -28,6 +28,11 @@ jobs:
       - uses: actions/checkout@v4
       - name: Build Administration and Storefront
         run: bash scripts/ci-frontend-build.sh
+      - name: Register themes and compile active sales channel themes
+        run: |
+          docker compose exec -T shopware php bin/console theme:refresh
+          docker compose exec -T shopware php bin/console theme:change BroWorldTheme --all --sync --no-interaction
+          docker compose exec -T shopware php bin/console theme:compile --active-only --no-interaction
       - name: Measure frontend assets
         run: python3 scripts/report-frontend-assets.py .production/ci-release/assets.tar.gz --revision "${GITHUB_SHA}" --output .production/quality/frontend-assets.json
       - name: Upload frontend quality report
@@ -48,7 +53,6 @@ jobs:
       - name: Prepare isolated storefront for browser tests
         if: github.ref == 'refs/heads/staging'
         run: |
-          docker compose exec -T shopware php bin/console theme:change BroWorldTheme --all --sync --no-interaction
           docker compose exec -T shopware php bin/console cache:clear
       - name: Install browser test dependencies
         if: github.ref == 'refs/heads/staging'
