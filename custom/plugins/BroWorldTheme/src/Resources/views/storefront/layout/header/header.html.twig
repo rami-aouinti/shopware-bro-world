@@ -4,12 +4,7 @@
     {% if theme_config('bw-usp-enabled') == 1 %}
         {% sw_include '@BroWorldTheme/storefront/layout/header/usp-bar.html.twig' %}
     {% endif %}
-    <div class="bw-header-utilities">
-        {{ parent() }}
-        {% if theme_config('bw-dark-mode-enabled') == 1 %}
-            {% sw_include '@BroWorldTheme/storefront/layout/header/appearance.html.twig' %}
-        {% endif %}
-    </div>
+
 {% endblock %}
 
 {% block layout_header_navigation %}
@@ -20,5 +15,15 @@
             {{ block('layout_header_search') }}
             {{ block('layout_header_actions') }}
         </div>
+    </div>
+{% endblock %}
+
+{% block layout_header_actions %}
+    {{ parent() }}
+    <div class="bw-header-utilities">
+        {% sw_include '@Storefront/storefront/layout/header/top-bar.html.twig' %}
+        {% if theme_config('bw-dark-mode-enabled') == 1 %}
+            {% sw_include '@BroWorldTheme/storefront/layout/header/appearance.html.twig' %}
+        {% endif %}
     </div>
 {% endblock %}

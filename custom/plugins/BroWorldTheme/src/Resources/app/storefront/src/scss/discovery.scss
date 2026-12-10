@@ -1,9 +1,4 @@
 // Discovery surfaces: native Shopware navigation, search and CMS remain in control.
-.header-main { padding-block: .35rem; }
-.header-main .header-search-form { max-width: 700px; margin-inline: auto; }
-.header-main .header-search-input { background: var(--bw-surface); border-color: var(--bw-line); }
-.header-main .header-search-btn { background: var(--bw-surface); border-color: var(--bw-line); }
-.header-main .header-actions-btn { border-radius: 12px; min-width: 44px; min-height: 44px; }
 .header-main .header-actions-btn:hover { background: var(--bw-surface); }
 .header-main .header-cart-badge { background: var(--bw-primary); color: #fff; }
 .main-navigation-link { position: relative; }
