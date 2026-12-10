@@ -20,7 +20,8 @@
     "app/storefront/src/scss/usp.scss",
     "app/storefront/src/scss/hero.scss",
     "app/storefront/src/scss/visual-corrections.scss",
-    "app/storefront/src/scss/listing-layout.scss"
+    "app/storefront/src/scss/listing-layout.scss",
+    "app/storefront/src/scss/footer.scss"
   ],
   "script": [
     "@Storefront"
@@ -240,6 +241,83 @@
         },
         "type": "number",
         "value": 2,
+        "editable": true,
+        "scss": false
+      },
+      "bw-footer-background": {
+        "label": {
+          "en-GB": "Footer background",
+          "de-DE": "Footer-Hintergrund",
+          "fr-FR": "Fond du pied de page"
+        },
+        "type": "color",
+        "value": "#f5f3ee",
+        "editable": true,
+        "scss": true
+      },
+      "bw-footer-text": {
+        "label": {
+          "en-GB": "Footer text color",
+          "de-DE": "Footer-Textfarbe",
+          "fr-FR": "Texte du pied de page"
+        },
+        "type": "color",
+        "value": "#28332e",
+        "editable": true,
+        "scss": true
+      },
+      "bw-footer-intro": {
+        "label": {
+          "en-GB": "Brand introduction: 1 show, 0 hide",
+          "de-DE": "Markenbereich: 1 an, 0 aus",
+          "fr-FR": "Présentation : 1 active, 0 inactive"
+        },
+        "type": "number",
+        "value": 1,
+        "editable": true,
+        "scss": false
+      },
+      "bw-footer-description": {
+        "label": {
+          "en-GB": "Optional brand description",
+          "de-DE": "Optionale Markenbeschreibung",
+          "fr-FR": "Description de la marque facultative"
+        },
+        "type": "text",
+        "value": "",
+        "editable": true,
+        "scss": false
+      },
+      "bw-footer-newsletter": {
+        "label": {
+          "en-GB": "Newsletter page URL (relative path)",
+          "de-DE": "Newsletter-Seite (relativer Pfad)",
+          "fr-FR": "Page newsletter (chemin relatif)"
+        },
+        "type": "text",
+        "value": "",
+        "editable": true,
+        "scss": false
+      },
+      "bw-footer-instagram": {
+        "label": {
+          "en-GB": "Instagram HTTPS URL",
+          "de-DE": "Instagram HTTPS URL",
+          "fr-FR": "URL Instagram HTTPS"
+        },
+        "type": "text",
+        "value": "",
+        "editable": true,
+        "scss": false
+      },
+      "bw-footer-facebook": {
+        "label": {
+          "en-GB": "Facebook HTTPS URL",
+          "de-DE": "Facebook HTTPS URL",
+          "fr-FR": "URL Facebook HTTPS"
+        },
+        "type": "text",
+        "value": "",
         "editable": true,
         "scss": false
       }

@@ -1,0 +1,3 @@
+# Premium footer
+
+The native Shopware 6.7.2.2 footer navigation, mobile collapse, hotline, legal/service links, VAT notice and copyright are retained. The brand introduction, colors, optional relative newsletter page link and optional Instagram/Facebook profile links are theme settings. Newsletter signup is not implemented here: configure a real Shopware newsletter CMS page and supply its path. No fictional social profiles or payment logos are added. Payment/shipping logos are rendered by the native template from configured methods. Verify legal links and payment/shipping methods in the sales channel, mobile collapse, color contrast and compilation. No runtime validation performed.

@@ -10,6 +10,12 @@
     },
     "listing": {
       "count": "%count% products"
+    },
+    "footer": {
+      "description": "Discover products and collections at BroWorld Shop.",
+      "newsletter": "Newsletter",
+      "subscribe": "Discover the newsletter",
+      "follow": "Follow us"
     }
   }
 }

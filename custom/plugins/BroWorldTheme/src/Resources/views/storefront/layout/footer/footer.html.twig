@@ -1,0 +1,16 @@
+{% sw_extends '@Storefront/storefront/layout/footer/footer.html.twig' %}
+
+{% block layout_footer_navigation %}
+    {% if theme_config('bw-footer-intro') == 1 %}
+        {% sw_include '@BroWorldTheme/storefront/layout/footer/brand-intro.html.twig' %}
+    {% endif %}
+    {{ parent() }}
+{% endblock %}
+
+{% block layout_footer_payment_shipping_logos %}
+    {% if footer.paymentMethods|length or footer.shippingMethods|length %}
+        <div class="bw-footer-methods">
+            {{ parent() }}
+        </div>
+    {% endif %}
+{% endblock %}

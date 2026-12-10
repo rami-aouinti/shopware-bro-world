@@ -1,0 +1,32 @@
+{% set newsletter = theme_config('bw-footer-newsletter')|default('')|trim %}
+{% set instagram = theme_config('bw-footer-instagram')|default('')|trim %}
+{% set facebook = theme_config('bw-footer-facebook')|default('')|trim %}
+<div class="bw-footer-intro">
+    <div class="bw-footer-brand">
+        <a href="{{ path('frontend.home.page') }}" class="bw-footer-brand-link">
+            {% if theme_config('sw-logo-desktop') %}
+                <img src="{{ theme_config('sw-logo-desktop')|sw_encode_url }}" alt="BroWorld Shop" loading="lazy" decoding="async">
+            {% else %}
+                <span>BroWorld Shop</span>
+            {% endif %}
+        </a>
+        <p>{{ theme_config('bw-footer-description')|default('broWorldTheme.footer.description'|trans) }}</p>
+    </div>
+    {% if newsletter matches '~^/[a-zA-Z0-9/_-]*$~' and not (newsletter starts with '//') %}
+        <div class="bw-footer-newsletter">
+            <h2>{{ 'broWorldTheme.footer.newsletter'|trans }}</h2>
+            <a class="btn btn-primary" href="{{ newsletter }}">{{ 'broWorldTheme.footer.subscribe'|trans }} <span aria-hidden="true">→</span></a>
+        </div>
+    {% endif %}
+    {% if instagram matches '~^https://(www\[.])?instagram\[.]com/[a-zA-Z0-9._/-]+$~' or facebook matches '~^https://(www\[.])?facebook\[.]com/[a-zA-Z0-9._/-]+$~' %}
+        <div class="bw-footer-social">
+            <h2>{{ 'broWorldTheme.footer.follow'|trans }}</h2>
+            {% if instagram matches '~^https://(www\[.])?instagram\[.]com/[a-zA-Z0-9._/-]+$~' %}
+                <a href="{{ instagram }}" target="_blank" rel="noopener noreferrer">Instagram</a>
+            {% endif %}
+            {% if facebook matches '~^https://(www\[.])?facebook\[.]com/[a-zA-Z0-9._/-]+$~' %}
+                <a href="{{ facebook }}" target="_blank" rel="noopener noreferrer">Facebook</a>
+            {% endif %}
+        </div>
+    {% endif %}
+</div>
