@@ -1,0 +1,8 @@
+{% sw_extends '@Storefront/storefront/component/pagination.html.twig' %}
+
+{% block component_pagination %}
+    <div class="bw-pagination">
+        <p class="bw-pagination-summary">{{ 'broWorldTheme.pagination.position'|trans({'%current%': currentPage, '%total%': totalPages}) }}</p>
+        {{ parent() }}
+    </div>
+{% endblock %}

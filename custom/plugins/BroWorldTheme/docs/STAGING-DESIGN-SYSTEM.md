@@ -1,0 +1,3 @@
+# Shared component system
+
+Native alert structure is recomposed with semantic content and dismiss action, preserving native sanitized messages and icon cache behavior. Pagination adds localized page position while retaining all native links, data attributes and focus IDs. Shared tokens and controls are loaded before page-specific styles; duplicate global button/input rules removed from premium.scss. Dark palette moves from purple to blue for primary controls. Existing merchant-configured light colors are not overwritten. Native modal and offcanvas markup is not rewritten in this lot. Verify alert variants, dismissal, AJAX pagination, dark contrast and form interactions before merging. Production unchanged.

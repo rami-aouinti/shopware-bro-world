@@ -11,6 +11,7 @@
     "@Storefront",
     "app/storefront/src/scss/base.scss",
     "app/storefront/src/scss/premium.scss",
+    "app/storefront/src/scss/components.scss",
     "app/storefront/src/scss/discovery.scss",
     "app/storefront/src/scss/catalog.scss",
     "app/storefront/src/scss/product-detail.scss",
