@@ -13,6 +13,7 @@
             {{ block('layout_header_logo') }}
             {{ block('layout_header_search') }}
             {{ block('layout_header_actions') }}
+            {% if header.languages.count > 1 or header.currencies.count > 1 or theme_config('bw-dark-mode-enabled') == 1 %}
             <div class="bw-header-utilities">
                 {% if header.languages.count > 1 or header.currencies.count > 1 %}
                     {% sw_include '@Storefront/storefront/layout/header/top-bar.html.twig' %}
@@ -21,6 +22,7 @@
                     {% sw_include '@BroWorldTheme/storefront/layout/header/appearance.html.twig' %}
                 {% endif %}
             </div>
+            {% endif %}
         </div>
     </div>
 {% endblock %}

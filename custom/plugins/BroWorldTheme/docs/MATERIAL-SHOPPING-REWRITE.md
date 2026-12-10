@@ -1,0 +1,3 @@
+# Material shopping composition
+
+Consolidated catalog.scss into one product-card layout owner, retaining native price and purchase blocks. Header utility region renders only when applicable. Listing keeps native actions selector and result count. Product detail CMS gallery and buybox slots are wrapped in a responsive grid; native gallery, variant and cart forms retained. Material panel styling applied to purchase area. Card layout settings retain radius/elevation variation but no longer remove card boundaries for minimal style. Existing CMS category assignments and media files untouched. No production changes. Validate Twig lint, full build and browser rendering (including CMS editor, variants, filters, keyboard and mobile) before merging.

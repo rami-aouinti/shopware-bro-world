@@ -1,0 +1,17 @@
+// Material commerce layout, shared tokens, no global Vuetify selectors.
+.bw-header-shell { padding-inline:clamp(.5rem,1.5vw,1.25rem); }
+.bw-header-grid .header-search-form { max-width:720px; }
+.bw-header-grid .bw-search-control { border-radius:var(--bw-material-radius); background:var(--bw-surface); }
+.bw-header-grid .header-search-input { border-radius:var(--bw-material-radius) 0 0 var(--bw-material-radius); }
+.bw-header-grid .header-search-btn { border-radius:0 var(--bw-material-radius) var(--bw-material-radius) 0; }
+.main-navigation-menu .bw-mega-menu { box-shadow:var(--bw-shadow); }
+.bw-mega-menu .bw-mega-group > .navigation-flyout-link { border-radius:var(--bw-material-radius); }
+.cms-element-product-listing { background:transparent; }
+.bw-listing-toolbar { padding:.65rem .85rem; border:1px solid var(--bw-line); border-radius:var(--bw-material-radius); background:var(--bw-card-bg); }
+.cms-listing-row { align-items:stretch; }
+.bw-product-detail-grid { display:grid; grid-template-columns:minmax(0,1.12fr) minmax(0,1fr); align-items:start; gap:clamp(1rem,3vw,2.5rem); width:100%; padding-inline:calc(var(--bs-gutter-x,1.5rem)*.5); }
+.is-ctl-product .bw-product-detail-grid > .bw-detail-media,.is-ctl-product .bw-product-detail-grid > .bw-detail-purchase { width:100%; max-width:none; padding:0; min-width:0; }
+.is-ctl-product .bw-product-detail-grid .bw-detail-purchase { @include bw-material-panel; padding:clamp(1rem,2vw,1.5rem); }
+.is-ctl-product .bw-product-detail-grid .gallery-slider-image-container,.is-ctl-product .bw-product-detail-grid .gallery-slider-single-image { border-radius:var(--bw-material-radius-large); }
+.is-ctl-product .bw-product-detail-grid .product-detail-price { font-size:clamp(1.7rem,2.5vw,2.15rem); }
+@media(max-width:991.98px) { .bw-product-detail-grid { grid-template-columns:minmax(0,1fr); } .bw-header-shell { padding-inline:0; } }
