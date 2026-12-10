@@ -4,26 +4,23 @@
     {% if theme_config('bw-usp-enabled') == 1 %}
         {% sw_include '@BroWorldTheme/storefront/layout/header/usp-bar.html.twig' %}
     {% endif %}
-
 {% endblock %}
 
 {% block layout_header_navigation %}
     {% set layout = theme_config('bw-header-layout') %}
     <div class="bw-header-shell bw-header-layout-{{ layout in [2,3] ? layout : 1 }}">
-        <div class="row align-items-center header-row bw-header-grid">
+        <div class="bw-header-grid">
             {{ block('layout_header_logo') }}
             {{ block('layout_header_search') }}
             {{ block('layout_header_actions') }}
+            <div class="bw-header-utilities">
+                {% if header.languages.count > 1 or header.currencies.count > 1 %}
+                    {% sw_include '@Storefront/storefront/layout/header/top-bar.html.twig' %}
+                {% endif %}
+                {% if theme_config('bw-dark-mode-enabled') == 1 %}
+                    {% sw_include '@BroWorldTheme/storefront/layout/header/appearance.html.twig' %}
+                {% endif %}
+            </div>
         </div>
-    </div>
-{% endblock %}
-
-{% block layout_header_actions %}
-    {{ parent() }}
-    <div class="bw-header-utilities">
-        {% sw_include '@Storefront/storefront/layout/header/top-bar.html.twig' %}
-        {% if theme_config('bw-dark-mode-enabled') == 1 %}
-            {% sw_include '@BroWorldTheme/storefront/layout/header/appearance.html.twig' %}
-        {% endif %}
     </div>
 {% endblock %}

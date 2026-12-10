@@ -1,10 +1,30 @@
 {% sw_extends '@Storefront/storefront/layout/navbar/content.html.twig' %}
 
-{% block layout_navbar_content_row_category %}
-    <div class="col bw-mega-heading">
-        <h2 class="bw-mega-title">{{ name }}</h2>
-        <div class="navigation-flyout-category-link">
-            {{ block('layout_navbar_content_row_category_link') }}
-        </div>
+{% block layout_navbar_content_row %}
+    <div class="bw-mega-header">
+        {% block layout_navbar_content_row_category %}
+            <div class="bw-mega-heading">
+                <h2 class="bw-mega-title">{{ name }}</h2>
+                <div class="navigation-flyout-category-link">{{ block('layout_navbar_content_row_category_link') }}</div>
+            </div>
+        {% endblock %}
+        {{ block('layout_navbar_content_row_close') }}
+    </div>
+{% endblock %}
+
+{% block layout_navbar_content_row_content %}
+    <div class="navigation-flyout-content bw-mega-body{% if category.media and category.media.url %} bw-mega-with-media{% endif %}">
+        {% block layout_navbar_content_row_content_categories %}
+            <div class="bw-mega-categories">
+                {{ block('layout_navbar_content_row_content_categories_recoursion') }}
+            </div>
+        {% endblock %}
+        {% block layout_navbar_content_row_content_teaser %}
+            {% if category.media and category.media.url %}
+                <div class="navigation-flyout-teaser bw-mega-teaser">
+                    {{ block('layout_navbar_content_row_content_teaser_image') }}
+                </div>
+            {% endif %}
+        {% endblock %}
     </div>
 {% endblock %}
