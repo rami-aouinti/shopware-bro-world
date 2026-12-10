@@ -11,7 +11,8 @@
     "@Storefront",
     "app/storefront/src/scss/base.scss",
     "app/storefront/src/scss/premium.scss",
-    "app/storefront/src/scss/discovery.scss"
+    "app/storefront/src/scss/discovery.scss",
+    "app/storefront/src/scss/catalog.scss"
   ],
   "script": [
     "@Storefront"
