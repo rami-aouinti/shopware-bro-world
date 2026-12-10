@@ -28,3 +28,17 @@
     :where(.header-main,.cms-page,.checkout,.account,.offcanvas,.footer-main) .btn { transition:none; }
     .product-box:hover .product-image,.bw-home-category:hover .bw-home-category-image { transform:none; }
 }
+
+@if $bw-motion-enabled == 1 {
+    @media(prefers-reduced-motion:no-preference) {
+        .bw-commerce-hero-product,.bw-home-category,.product-box { transition:box-shadow .15s ease,border-color .15s ease; }
+        .bw-commerce-hero-image { transition:transform .18s ease; }
+    }
+    @media(hover:hover) and (prefers-reduced-motion:no-preference) {
+        .bw-commerce-hero-product:hover { border-color:var(--bw-primary); }
+        .bw-commerce-hero-product:hover .bw-commerce-hero-image { transform:scale(1.025); }
+    }
+}
+@media(prefers-reduced-motion:reduce) {
+    .bw-commerce-hero-product,.bw-commerce-hero-image,.bw-home-category { transition:none; transform:none; }
+}

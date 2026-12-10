@@ -9,3 +9,10 @@
     --bw-material-weight: #{$bw-md-font-weight-bold};
 }
 body { line-height:$bw-md-line-height-base; }
+
+:root {
+    --bw-control-radius: #{$bw-md-border-radius-md};
+    --bw-panel-radius: #{$bw-md-border-radius-lg};
+}
+.bw-home-section-heading h2,.bw-account-section-heading h1,.bw-checkout-heading h1 { line-height:1.25; letter-spacing:-.02em; }
+.bw-home-section-heading p,.bw-auth .form-label,.bw-account-shell .form-label { line-height:$bw-md-line-height-md; }

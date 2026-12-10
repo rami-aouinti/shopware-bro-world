@@ -1,0 +1,3 @@
+# Material finalization
+
+Native offcanvas header and content region recomposed while keeping close selector, child icon/text blocks and AJAX metadata. Modal styles only; native modal markup remains. Overlay colors, typography, radius and elevation share Material tokens. New hover feedback is opt-in via motion setting and respects reduced-motion preference. Dark-mode storefront hero, drawers and active pagination addressed. Previous static checks passed; latest frontend build was still running when inspected. No visual or checkout acceptance claimed. Stop feature commits until latest full CI and actual browser checks are complete.
