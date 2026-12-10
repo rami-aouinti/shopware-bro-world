@@ -322,6 +322,17 @@
         "value": "",
         "editable": true,
         "scss": false
+      },
+      "bw-color-preset": {
+        "label": {
+          "en-GB": "Color preset (0 Custom, 1 Signature, 2 Midnight, 3 Ocean, 4 Nature, 5 Luxury, 6 Sand, 7 Modern)",
+          "de-DE": "Farbpalette (0 Individuell, 1 Signature, 2 Midnight, 3 Ocean, 4 Nature, 5 Luxury, 6 Sand, 7 Modern)",
+          "fr-FR": "Palette (0 Personnalisée, 1 Signature, 2 Midnight, 3 Ocean, 4 Nature, 5 Luxury, 6 Sand, 7 Modern)"
+        },
+        "type": "number",
+        "value": 0,
+        "editable": true,
+        "scss": true
       }
     }
   }

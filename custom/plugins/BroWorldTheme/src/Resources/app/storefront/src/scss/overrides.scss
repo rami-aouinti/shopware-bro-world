@@ -1,1 +1,79 @@
-// Theme variables are supplied by Shopware's theme compiler.
+// Named palettes override theme colors only when explicitly selected. Custom retains all individual settings.
+@if $bw-color-preset == 1 {
+    $sw-color-brand-primary: #174a85 !global;
+    $bw-accent-color: #b45309 !global;
+    $bw-ink-color: #14263b !global;
+    $bw-paper-color: #f3f6fa !global;
+    $bw-hero-color: #183e69 !global;
+    $bw-header-color: #ffffff !global;
+    $bw-usp-background: #e5edf7 !global;
+    $bw-usp-text-color: #213d60 !global;
+    $bw-footer-background: #edf2f8 !global;
+    $bw-footer-text: #14263b !global;
+} @else if $bw-color-preset == 2 {
+    $sw-color-brand-primary: #334155 !global;
+    $bw-accent-color: #475569 !global;
+    $bw-ink-color: #111827 !global;
+    $bw-paper-color: #f1f5f9 !global;
+    $bw-hero-color: #172033 !global;
+    $bw-header-color: #ffffff !global;
+    $bw-usp-background: #e2e8f0 !global;
+    $bw-usp-text-color: #1e293b !global;
+    $bw-footer-background: #e2e8f0 !global;
+    $bw-footer-text: #1e293b !global;
+} @else if $bw-color-preset == 3 {
+    $sw-color-brand-primary: #075985 !global;
+    $bw-accent-color: #0e7490 !global;
+    $bw-ink-color: #123044 !global;
+    $bw-paper-color: #f0f9fc !global;
+    $bw-hero-color: #164e63 !global;
+    $bw-header-color: #ffffff !global;
+    $bw-usp-background: #d9eff5 !global;
+    $bw-usp-text-color: #164e63 !global;
+    $bw-footer-background: #e6f4f8 !global;
+    $bw-footer-text: #123044 !global;
+} @else if $bw-color-preset == 4 {
+    $sw-color-brand-primary: #365b46 !global;
+    $bw-accent-color: #426b51 !global;
+    $bw-ink-color: #25382b !global;
+    $bw-paper-color: #f4f5ef !global;
+    $bw-hero-color: #34483f !global;
+    $bw-header-color: #ffffff !global;
+    $bw-usp-background: #e2e8d9 !global;
+    $bw-usp-text-color: #34483f !global;
+    $bw-footer-background: #e9ede3 !global;
+    $bw-footer-text: #25382b !global;
+} @else if $bw-color-preset == 5 {
+    $sw-color-brand-primary: #49382c !global;
+    $bw-accent-color: #85602f !global;
+    $bw-ink-color: #2b2420 !global;
+    $bw-paper-color: #f8f5ef !global;
+    $bw-hero-color: #352a25 !global;
+    $bw-header-color: #ffffff !global;
+    $bw-usp-background: #e8dfd1 !global;
+    $bw-usp-text-color: #49382c !global;
+    $bw-footer-background: #eee8df !global;
+    $bw-footer-text: #352a25 !global;
+} @else if $bw-color-preset == 6 {
+    $sw-color-brand-primary: #78533b !global;
+    $bw-accent-color: #8a603e !global;
+    $bw-ink-color: #382c24 !global;
+    $bw-paper-color: #f5f0e8 !global;
+    $bw-hero-color: #634b3b !global;
+    $bw-header-color: #fffdf9 !global;
+    $bw-usp-background: #e9dfd0 !global;
+    $bw-usp-text-color: #49382c !global;
+    $bw-footer-background: #eee6da !global;
+    $bw-footer-text: #382c24 !global;
+} @else if $bw-color-preset == 7 {
+    $sw-color-brand-primary: #4338ca !global;
+    $bw-accent-color: #0f766e !global;
+    $bw-ink-color: #111827 !global;
+    $bw-paper-color: #f5f7fa !global;
+    $bw-hero-color: #312e81 !global;
+    $bw-header-color: #ffffff !global;
+    $bw-usp-background: #e8e7fb !global;
+    $bw-usp-text-color: #312e81 !global;
+    $bw-footer-background: #eef0f6 !global;
+    $bw-footer-text: #111827 !global;
+}
