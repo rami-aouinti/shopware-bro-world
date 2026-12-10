@@ -1,29 +1,3 @@
-# BroWorldImportExport
+# BroWorld ImportExport
 
-Statut : squelette PHP/Composer créé ; fonctionnalités métier à implémenter. Ce document reste le cahier des charges.
-
-## Objectif métier
-Fournir des imports et exports client personnalisés.
-
-## Périmètre fonctionnel
-CSV/Excel/JSON, mapping, aperçu dry-run, validation ligne, jobs asynchrones, rapports et historique.
-
-## Architecture Shopware
-DAL, Symfony Validator, Messenger, module Vue administration, ACL, stockage privé ; étudier Import/Export natif.
-
-## Points senior à maîtriser et résoudre
-Streaming, taille limite, CSV injection à l'export, fichiers malveillants, encodage, transactions par lot, concurrence, reprise.
-
-## Critères d'acceptation
-Dry-run sans mutation ; 10000 lignes testées ; erreurs téléchargeables ; accès non autorisé refusé.
-
-## Plan de réalisation
-1. Vérifier les fonctionnalités natives et les points d'extension de la version cible.
-2. Compléter le squelette existant ; définir les contrats et migrations nécessaires.
-3. Implémenter le scénario nominal puis les erreurs, ACL et observabilité.
-4. Ajouter tests unitaires, intégration et scénario de démonstration ; documenter installation, configuration et désinstallation.
-
-## Questions d'entretien
-- Pourquoi un plugin plutôt qu'une modification du Core ?
-- Quels compromis et modes de panne sont propres à ce périmètre ?
-- Comment prouver les critères d'acceptation et préparer une mise à jour Shopware ?
+Run `php bin/console bw:import:products dummyjson` after deployment. Optional `--limit=10` or `--dry-run`. Imports demo products into the configured BroWorld storefront, a dedicated DummyJSON Demo category tree, manufacturers and one cover image per product. Existing DUMMYJSON SKUs are skipped (not updated), so reruns do not reset stock or prices. Prices are illustrative EUR values using the source number as gross (not FX conversion), with 19% demo VAT. No variants or scheduled jobs. Partial failures are reported and can be retried; media or category records may remain after a failed product. Keep demo data private and do not treat it as commercial inventory. No database migration required. Runtime import not yet tested.
