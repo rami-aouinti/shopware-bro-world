@@ -26,3 +26,12 @@
 .bw-theme-studio .bw-studio-values input[type=color] {width:32px;height:28px;padding:0;margin:0;border:0}
 .bw-theme-studio button:disabled {opacity:.5;cursor:not-allowed}
 .bw-theme-studio a {display:block;margin-top:12px}
+
+.bw-theme-studio .bw-studio-presets {grid-template-columns:repeat(2,minmax(0,1fr))}
+.bw-theme-studio .bw-studio-preview-switch {display:flex;gap:8px;margin-bottom:12px}
+.bw-theme-studio .bw-studio-preview.is-mobile {max-width:320px;margin-inline:auto}
+.bw-theme-studio .bw-studio-preview.is-mobile .bw-studio-products {grid-template-columns:repeat(2,minmax(0,1fr))}
+.bw-theme-studio .bw-studio-products {gap:var(--studio-gap);padding:var(--studio-gap)}
+.bw-theme-studio .bw-studio-products>div {border-radius:var(--studio-radius);box-shadow:var(--studio-shadow);padding:var(--studio-gap);color:#17212b}
+.bw-theme-studio .bw-studio-cta {border-radius:var(--studio-button-radius)}
+.bw-theme-studio .bw-studio-settings input[type=number] {width:100%;padding:8px;border:1px solid #cbd5e1;border-radius:4px}

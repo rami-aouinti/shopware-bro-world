@@ -6,9 +6,10 @@ import { suggestPalette } from './palette.js';
 Shopware.Component.register('bw-theme-studio-index', {
     template,
     inject: ['acl', 'repositoryFactory', 'themeService'],
-    data() { return { palettes, selected: 1, custom: null, error: '', busy: false, generation: 0, themes: [], themeId: '', saving: false, saved: '', layout: { 'bw-header-layout': 2, 'bw-card-layout': 2, 'bw-heading-style': 2, 'bw-button-radius': 4, 'bw-content-width': 1440, 'bw-dark-mode-enabled': 1 } }; },
+    data() { return { palettes, selected: 1, custom: null, error: '', busy: false, generation: 0, themes: [], themeId: '', saving: false, saved: '', loading: false, loadedId: '', loadGeneration: 0, previewMode: 'desktop', layout: { 'bw-header-layout': 2, 'bw-card-layout': 2, 'bw-heading-style': 2, 'bw-button-radius': 4, 'bw-content-width': 1440, 'bw-dark-mode-enabled': 1, 'bw-card-radius': 6, 'bw-material-density': 2, 'bw-material-elevation': 1, 'bw-motion-enabled': 1, 'bw-footer-intro': 1, 'bw-home-commerce': 1, 'bw-usp-enabled': 1 } }; },
     computed: {
         colors() { return this.selected === 0 && this.custom ? this.custom : this.palettes.find(p => p.id === this.selected)?.colors || this.palettes[0].colors; },
+        previewStyle() { return { '--studio-radius': this.layout['bw-card-radius'] + 'px', '--studio-button-radius': this.layout['bw-button-radius'] + 'px', '--studio-gap': ([0,8,12,18][this.layout['bw-material-density']] || 12) + 'px', '--studio-shadow': ['none','0 2px 6px rgba(0,0,0,.08)','0 6px 16px rgba(0,0,0,.16)'][this.layout['bw-material-elevation']] || 'none' }; },
         exportText() { return JSON.stringify({ 'bw-color-preset': this.selected, ...this.colors, ...this.layout }, null, 2); },
     },
     async created() {
@@ -20,8 +21,35 @@ Shopware.Component.register('bw-theme-studio-index', {
             this.themes = await this.repositoryFactory.create('theme').search(criteria, Shopware.Context.api);
         } catch (e) { this.error = e.message; }
     },
-    beforeUnmount() { this.generation++; },
+    beforeUnmount() { this.generation++; this.loadGeneration++; },
     methods: {
+        async loadTheme(id) {
+            const generation = ++this.loadGeneration;
+            this.loadedId = ''; this.saved = ''; this.error = ''; this.loading = !!id;
+            if (!id) return;
+            try {
+                const config = await this.themeService.getConfiguration(id);
+                if (generation !== this.loadGeneration) return;
+                const fields = config.fields || {};
+                const read = key => fields[key]?.value;
+                const colors = {};
+                for (const key of Object.keys(this.palettes[0].colors)) {
+                    const value = read(key);
+                    if (typeof value !== 'string' || !/^#[0-9a-f]{6}$/i.test(value)) throw Error('Invalid or missing color: ' + key);
+                    colors[key] = value;
+                }
+                const layout = {};
+                for (const key of Object.keys(this.layout)) {
+                    const raw = read(key);
+                    if (raw === null || raw === undefined || raw === '' || !Number.isFinite(Number(raw))) throw Error('Missing theme setting: ' + key);
+                    layout[key] = Number(raw);
+                }
+                const preset = Number(read('bw-color-preset'));
+                this.selected = this.palettes.some(p => p.id === preset) ? preset : 0;
+                this.custom = colors; this.layout = layout; this.loadedId = id;
+            } catch (e) { if (generation === this.loadGeneration) this.error = e.message; }
+            finally { if (generation === this.loadGeneration) this.loading = false; }
+        },
         editColor(key, value) {
             if (!/^#[0-9a-f]{6}$/i.test(value)) return;
             this.custom = { ...this.colors, [key]: value };
@@ -29,14 +57,14 @@ Shopware.Component.register('bw-theme-studio-index', {
             this.saved = '';
         },
         async saveTheme() {
-            if (!this.acl.can('theme.editor') || !this.themeId || this.saving) return;
+            if (!this.acl.can('theme.editor') || !this.themeId || this.loadedId !== this.themeId || this.loading || this.saving) return;
             const id = this.themeId;
+            const values = JSON.parse(this.exportText);
             if (!this.themes.some(t => t.id === id)) return;
             if (!window.confirm('Apply this configuration to the selected theme? Assigned storefronts may be recompiled.')) return;
             this.saving = true; this.error = ''; this.saved = '';
             try {
                 const config = await this.themeService.getConfiguration(id);
-                const values = JSON.parse(this.exportText);
                 const patch = {};
                 for (const [key, value] of Object.entries(values)) {
                     if (!config.fields?.[key]) throw Error('Theme field unavailable: ' + key);

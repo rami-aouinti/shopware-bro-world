@@ -1,0 +1,3 @@
+# Material SCSS consolidation — customer surfaces
+
+The Material entry owns configurable radius, density and elevation. Components consume the responsive padding token directly instead of a final broad override. Dark mode respects flat/subtle/raised selection. Removed 7 occurrences of fixed shallow shadow declarations across customer modules, relying on the panel mixin or the elevation token. Kept intentional flat nested surfaces and Bootstrap utility overrides where required. No functional Twig changes. Previous authentication build succeeded; this commit requires new full CI, CSS-size comparison and desktop/mobile visual regression checks. No production modification.

@@ -23,3 +23,10 @@
         </a>
     </div>
 {% endblock %}
+
+{% block layout_search_suggest_no_result %}
+    <li class="search-suggest-no-result bw-suggest-empty" id="search-suggest-result-info" role="option">
+        <span aria-hidden="true">{% sw_icon 'search' %}</span>
+        <span>{{ 'header.searchNoResult'|trans|sw_sanitize }}</span>
+    </li>
+{% endblock %}

@@ -1,401 +1,421 @@
 {
-  "name": "BroWorldTheme",
-  "author": "BroWorld",
-  "views": [
-    "@Storefront",
-    "@Plugins",
-    "@BroWorldTheme"
-  ],
-  "style": [
-    "app/storefront/src/scss/overrides.scss",
-    "@Storefront",
-    "app/storefront/src/scss/base.scss",
-    "app/storefront/src/scss/premium.scss",
-    "app/storefront/src/scss/components.scss",
-    "app/storefront/src/scss/discovery.scss",
-    "app/storefront/src/scss/catalog.scss",
-    "app/storefront/src/scss/product-detail.scss",
-    "app/storefront/src/scss/navigation.scss",
-    "app/storefront/src/scss/editorial.scss",
-    "app/storefront/src/scss/customizer.scss",
-    "app/storefront/src/scss/usp.scss",
-    "app/storefront/src/scss/hero.scss",
-    "app/storefront/src/scss/visual-corrections.scss",
-    "app/storefront/src/scss/listing-layout.scss",
-    "app/storefront/src/scss/footer.scss",
-    "app/storefront/src/scss/checkout.scss",
-    "app/storefront/src/scss/account.scss",
-    "app/storefront/src/scss/homepage.scss",
-    "app/storefront/src/scss/mobile.scss",
-    "app/storefront/src/scss/interactions.scss",
-    "app/storefront/src/scss/discovery-pages.scss",
-    "app/storefront/src/scss/material.scss",
-    "app/storefront/src/scss/dark-mode.scss"
-  ],
-  "script": [
-    "@Storefront"
-  ],
-  "asset": [
-    "@Storefront"
-  ],
-  "configInheritance": [
-    "@Storefront"
-  ],
-  "config": {
-    "fields": {
-      "sw-color-brand-primary": {
-        "value": "#174a85"
-      },
-      "bw-card-radius": {
-        "label": {
-          "en-GB": "Card corner radius",
-          "de-DE": "Kartenradius"
-        },
-        "type": "number",
-        "value": 6,
-        "editable": true,
-        "scss": true
-      },
-      "bw-accent-color": {
-        "label": {
-          "en-GB": "Accent color",
-          "de-DE": "Akzentfarbe"
-        },
-        "type": "color",
-        "value": "#b45309",
-        "editable": true,
-        "scss": true
-      },
-      "bw-ink-color": {
-        "label": {
-          "en-GB": "Text color",
-          "de-DE": "Textfarbe",
-          "fr-FR": "Couleur du texte"
-        },
-        "type": "color",
-        "value": "#17212b",
-        "editable": true,
-        "scss": true
-      },
-      "bw-paper-color": {
-        "label": {
-          "en-GB": "Page background",
-          "de-DE": "Seitenhintergrund",
-          "fr-FR": "Fond de page"
-        },
-        "type": "color",
-        "value": "#ffffff",
-        "editable": true,
-        "scss": true
-      },
-      "bw-hero-color": {
-        "label": {
-          "en-GB": "Campaign background",
-          "de-DE": "Kampagnenhintergrund",
-          "fr-FR": "Fond de campagne"
-        },
-        "type": "color",
-        "value": "#183e69",
-        "editable": true,
-        "scss": true
-      },
-      "bw-header-color": {
-        "label": {
-          "en-GB": "Header background",
-          "de-DE": "Header-Hintergrund",
-          "fr-FR": "Fond de l’en-tête"
-        },
-        "type": "color",
-        "value": "#ffffff",
-        "editable": true,
-        "scss": true
-      },
-      "bw-button-radius": {
-        "label": {
-          "en-GB": "Button corner radius (px)",
-          "de-DE": "Buttonradius (px)",
-          "fr-FR": "Rayon des boutons (px)"
-        },
-        "type": "number",
-        "value": 4,
-        "editable": true,
-        "scss": true
-      },
-      "bw-content-width": {
-        "label": {
-          "en-GB": "Maximum storefront width (px)",
-          "de-DE": "Maximale Shopbreite (px)",
-          "fr-FR": "Largeur maximale (px)"
-        },
-        "type": "number",
-        "value": 1440,
-        "editable": true,
-        "scss": true
-      },
-      "bw-header-layout": {
-        "label": {
-          "en-GB": "Header layout: 1 centered, 2 classic, 3 stacked",
-          "de-DE": "Header: 1 zentriert, 2 klassisch, 3 gestapelt",
-          "fr-FR": "En-tête : 1 centré, 2 classique, 3 superposé"
-        },
-        "type": "number",
-        "value": 2,
-        "editable": true,
-        "scss": true
-      },
-      "bw-card-layout": {
-        "label": {
-          "en-GB": "Product card: 1 framed, 2 minimal, 3 soft",
-          "de-DE": "Produktkarte: 1 Rahmen, 2 minimal, 3 weich",
-          "fr-FR": "Carte : 1 encadrée, 2 minimaliste, 3 douce"
-        },
-        "type": "number",
-        "value": 2,
-        "editable": true,
-        "scss": true
-      },
-      "bw-heading-style": {
-        "label": {
-          "en-GB": "Heading style: 1 editorial, 2 modern",
-          "de-DE": "Überschrift: 1 Editorial, 2 modern",
-          "fr-FR": "Titres : 1 éditorial, 2 moderne"
-        },
-        "type": "number",
-        "value": 2,
-        "editable": true,
-        "scss": true
-      },
-      "bw-usp-enabled": {
-        "label": {
-          "en-GB": "USP bar: 1 enabled, 0 disabled",
-          "de-DE": "Vorteilsleiste: 1 an, 0 aus",
-          "fr-FR": "Barre avantages : 1 active, 0 inactive"
-        },
-        "type": "number",
-        "value": 1,
-        "editable": true,
-        "scss": false
-      },
-      "bw-usp-background": {
-        "label": {
-          "en-GB": "USP background",
-          "de-DE": "Vorteilsleiste Hintergrund",
-          "fr-FR": "Fond de la barre avantages"
-        },
-        "type": "color",
-        "value": "#edf2f8",
-        "editable": true,
-        "scss": true
-      },
-      "bw-usp-text-color": {
-        "label": {
-          "en-GB": "USP text color",
-          "de-DE": "Vorteilsleiste Textfarbe",
-          "fr-FR": "Couleur du texte avantages"
-        },
-        "type": "color",
-        "value": "#213d60",
-        "editable": true,
-        "scss": true
-      },
-      "bw-usp-item-1": {
-        "label": {
-          "en-GB": "USP 1 (optional custom text)",
-          "de-DE": "Vorteil 1 (optionaler Text)",
-          "fr-FR": "Avantage 1 (texte facultatif)"
-        },
-        "type": "text",
-        "value": "",
-        "editable": true,
-        "scss": false
-      },
-      "bw-usp-item-2": {
-        "label": {
-          "en-GB": "USP 2 (optional custom text)",
-          "de-DE": "Vorteil 2 (optionaler Text)",
-          "fr-FR": "Avantage 2 (texte facultatif)"
-        },
-        "type": "text",
-        "value": "",
-        "editable": true,
-        "scss": false
-      },
-      "bw-usp-item-3": {
-        "label": {
-          "en-GB": "USP 3 (optional custom text)",
-          "de-DE": "Vorteil 3 (optionaler Text)",
-          "fr-FR": "Avantage 3 (texte facultatif)"
-        },
-        "type": "text",
-        "value": "",
-        "editable": true,
-        "scss": false
-      },
-      "bw-listing-columns": {
-        "label": {
-          "en-GB": "Desktop products per row (2–4)",
-          "de-DE": "Produkte pro Zeile (2–4)",
-          "fr-FR": "Produits par ligne (2–4)"
-        },
-        "type": "number",
-        "value": 3,
-        "editable": true,
-        "scss": false
-      },
-      "bw-listing-mobile-columns": {
-        "label": {
-          "en-GB": "Mobile products per row (1 or 2)",
-          "de-DE": "Mobile Produkte pro Zeile (1 oder 2)",
-          "fr-FR": "Produits par ligne mobile (1 ou 2)"
-        },
-        "type": "number",
-        "value": 2,
-        "editable": true,
-        "scss": false
-      },
-      "bw-footer-background": {
-        "label": {
-          "en-GB": "Footer background",
-          "de-DE": "Footer-Hintergrund",
-          "fr-FR": "Fond du pied de page"
-        },
-        "type": "color",
-        "value": "#f7f8fa",
-        "editable": true,
-        "scss": true
-      },
-      "bw-footer-text": {
-        "label": {
-          "en-GB": "Footer text color",
-          "de-DE": "Footer-Textfarbe",
-          "fr-FR": "Texte du pied de page"
-        },
-        "type": "color",
-        "value": "#17212b",
-        "editable": true,
-        "scss": true
-      },
-      "bw-footer-intro": {
-        "label": {
-          "en-GB": "Brand introduction: 1 show, 0 hide",
-          "de-DE": "Markenbereich: 1 an, 0 aus",
-          "fr-FR": "Présentation : 1 active, 0 inactive"
-        },
-        "type": "number",
-        "value": 1,
-        "editable": true,
-        "scss": false
-      },
-      "bw-footer-description": {
-        "label": {
-          "en-GB": "Optional brand description",
-          "de-DE": "Optionale Markenbeschreibung",
-          "fr-FR": "Description de la marque facultative"
-        },
-        "type": "text",
-        "value": "",
-        "editable": true,
-        "scss": false
-      },
-      "bw-footer-newsletter": {
-        "label": {
-          "en-GB": "Newsletter page URL (relative path)",
-          "de-DE": "Newsletter-Seite (relativer Pfad)",
-          "fr-FR": "Page newsletter (chemin relatif)"
-        },
-        "type": "text",
-        "value": "",
-        "editable": true,
-        "scss": false
-      },
-      "bw-footer-instagram": {
-        "label": {
-          "en-GB": "Instagram HTTPS URL",
-          "de-DE": "Instagram HTTPS URL",
-          "fr-FR": "URL Instagram HTTPS"
-        },
-        "type": "text",
-        "value": "",
-        "editable": true,
-        "scss": false
-      },
-      "bw-footer-facebook": {
-        "label": {
-          "en-GB": "Facebook HTTPS URL",
-          "de-DE": "Facebook HTTPS URL",
-          "fr-FR": "URL Facebook HTTPS"
-        },
-        "type": "text",
-        "value": "",
-        "editable": true,
-        "scss": false
-      },
-      "bw-color-preset": {
-        "label": {
-          "en-GB": "Color preset (0 Custom, 1 Signature, 2 Midnight, 3 Ocean, 4 Nature, 5 Luxury, 6 Sand, 7 Modern)",
-          "de-DE": "Farbpalette (0 Individuell, 1 Signature, 2 Midnight, 3 Ocean, 4 Nature, 5 Luxury, 6 Sand, 7 Modern)",
-          "fr-FR": "Palette (0 Personnalisée, 1 Signature, 2 Midnight, 3 Ocean, 4 Nature, 5 Luxury, 6 Sand, 7 Modern)"
-        },
-        "type": "number",
-        "value": 0,
-        "editable": true,
-        "scss": true
-      },
-      "bw-dark-mode-enabled": {
-        "label": {
-          "en-GB": "Appearance switch (1 enabled, 0 disabled)",
-          "de-DE": "Darstellungswechsel (1 an, 0 aus)",
-          "fr-FR": "Choix de l’apparence (1 actif, 0 inactif)"
-        },
-        "type": "number",
-        "value": 1,
-        "editable": true,
-        "scss": false
-      },
-      "bw-home-categories": {
-        "label": {
-          "en-GB": "Homepage category discovery (1 enabled, 0 disabled)",
-          "de-DE": "Kategorieübersicht Startseite (1 an, 0 aus)",
-          "fr-FR": "Catégories sur l’accueil (1 actif, 0 inactif)"
-        },
-        "type": "number",
-        "value": 1,
-        "editable": true,
-        "scss": false
-      },
-      "bw-motion-enabled": {
-        "label": {
-          "en-GB": "Subtle transitions (1 enabled, 0 disabled)",
-          "de-DE": "Dezente Übergänge (1 an, 0 aus)",
-          "fr-FR": "Transitions discrètes (1 actives, 0 inactives)"
-        },
-        "type": "number",
-        "value": 1,
-        "editable": true,
-        "scss": true
-      },
-      "bw-home-commerce": {
-        "label": {
-          "en-GB": "Commercial homepage (1 on, 0 off)",
-          "de-DE": "Commerce-Startseite (1 an, 0 aus)",
-          "fr-FR": "Accueil commercial (1 actif, 0 inactif)"
-        },
-        "type": "number",
-        "value": 1,
-        "editable": true,
-        "scss": false
-      },
-      "bw-home-keep-cms": {
-        "label": {
-          "en-GB": "Keep original CMS sections below commerce (1 on, 0 off)",
-          "de-DE": "CMS-Bereiche darunter behalten (1 an, 0 aus)",
-          "fr-FR": "Conserver les sections CMS en dessous (1 actif, 0 inactif)"
-        },
-        "type": "number",
-        "value": 0,
-        "editable": true,
-        "scss": false
-      }
+    "name": "BroWorldTheme",
+    "author": "BroWorld",
+    "views": [
+        "@Storefront",
+        "@Plugins",
+        "@BroWorldTheme"
+    ],
+    "style": [
+        "app/storefront/src/scss/overrides.scss",
+        "@Storefront",
+        "app/storefront/src/scss/base.scss",
+        "app/storefront/src/scss/premium.scss",
+        "app/storefront/src/scss/components.scss",
+        "app/storefront/src/scss/discovery.scss",
+        "app/storefront/src/scss/catalog.scss",
+        "app/storefront/src/scss/product-detail.scss",
+        "app/storefront/src/scss/navigation.scss",
+        "app/storefront/src/scss/editorial.scss",
+        "app/storefront/src/scss/customizer.scss",
+        "app/storefront/src/scss/usp.scss",
+        "app/storefront/src/scss/hero.scss",
+        "app/storefront/src/scss/visual-corrections.scss",
+        "app/storefront/src/scss/listing-layout.scss",
+        "app/storefront/src/scss/footer.scss",
+        "app/storefront/src/scss/checkout.scss",
+        "app/storefront/src/scss/account.scss",
+        "app/storefront/src/scss/homepage.scss",
+        "app/storefront/src/scss/mobile.scss",
+        "app/storefront/src/scss/interactions.scss",
+        "app/storefront/src/scss/discovery-pages.scss",
+        "app/storefront/src/scss/material.scss",
+        "app/storefront/src/scss/dark-mode.scss"
+    ],
+    "script": [
+        "@Storefront"
+    ],
+    "asset": [
+        "@Storefront"
+    ],
+    "configInheritance": [
+        "@Storefront"
+    ],
+    "config": {
+        "fields": {
+            "sw-color-brand-primary": {
+                "value": "#174a85"
+            },
+            "bw-card-radius": {
+                "label": {
+                    "en-GB": "Card corner radius",
+                    "de-DE": "Kartenradius"
+                },
+                "type": "number",
+                "value": 6,
+                "editable": true,
+                "scss": true
+            },
+            "bw-accent-color": {
+                "label": {
+                    "en-GB": "Accent color",
+                    "de-DE": "Akzentfarbe"
+                },
+                "type": "color",
+                "value": "#b45309",
+                "editable": true,
+                "scss": true
+            },
+            "bw-ink-color": {
+                "label": {
+                    "en-GB": "Text color",
+                    "de-DE": "Textfarbe",
+                    "fr-FR": "Couleur du texte"
+                },
+                "type": "color",
+                "value": "#17212b",
+                "editable": true,
+                "scss": true
+            },
+            "bw-paper-color": {
+                "label": {
+                    "en-GB": "Page background",
+                    "de-DE": "Seitenhintergrund",
+                    "fr-FR": "Fond de page"
+                },
+                "type": "color",
+                "value": "#ffffff",
+                "editable": true,
+                "scss": true
+            },
+            "bw-hero-color": {
+                "label": {
+                    "en-GB": "Campaign background",
+                    "de-DE": "Kampagnenhintergrund",
+                    "fr-FR": "Fond de campagne"
+                },
+                "type": "color",
+                "value": "#183e69",
+                "editable": true,
+                "scss": true
+            },
+            "bw-header-color": {
+                "label": {
+                    "en-GB": "Header background",
+                    "de-DE": "Header-Hintergrund",
+                    "fr-FR": "Fond de l’en-tête"
+                },
+                "type": "color",
+                "value": "#ffffff",
+                "editable": true,
+                "scss": true
+            },
+            "bw-button-radius": {
+                "label": {
+                    "en-GB": "Button corner radius (px)",
+                    "de-DE": "Buttonradius (px)",
+                    "fr-FR": "Rayon des boutons (px)"
+                },
+                "type": "number",
+                "value": 4,
+                "editable": true,
+                "scss": true
+            },
+            "bw-content-width": {
+                "label": {
+                    "en-GB": "Maximum storefront width (px)",
+                    "de-DE": "Maximale Shopbreite (px)",
+                    "fr-FR": "Largeur maximale (px)"
+                },
+                "type": "number",
+                "value": 1440,
+                "editable": true,
+                "scss": true
+            },
+            "bw-header-layout": {
+                "label": {
+                    "en-GB": "Header layout: 1 centered, 2 classic, 3 stacked",
+                    "de-DE": "Header: 1 zentriert, 2 klassisch, 3 gestapelt",
+                    "fr-FR": "En-tête : 1 centré, 2 classique, 3 superposé"
+                },
+                "type": "number",
+                "value": 2,
+                "editable": true,
+                "scss": true
+            },
+            "bw-card-layout": {
+                "label": {
+                    "en-GB": "Product card: 1 framed, 2 minimal, 3 soft",
+                    "de-DE": "Produktkarte: 1 Rahmen, 2 minimal, 3 weich",
+                    "fr-FR": "Carte : 1 encadrée, 2 minimaliste, 3 douce"
+                },
+                "type": "number",
+                "value": 2,
+                "editable": true,
+                "scss": true
+            },
+            "bw-heading-style": {
+                "label": {
+                    "en-GB": "Heading style: 1 editorial, 2 modern",
+                    "de-DE": "Überschrift: 1 Editorial, 2 modern",
+                    "fr-FR": "Titres : 1 éditorial, 2 moderne"
+                },
+                "type": "number",
+                "value": 2,
+                "editable": true,
+                "scss": true
+            },
+            "bw-usp-enabled": {
+                "label": {
+                    "en-GB": "USP bar: 1 enabled, 0 disabled",
+                    "de-DE": "Vorteilsleiste: 1 an, 0 aus",
+                    "fr-FR": "Barre avantages : 1 active, 0 inactive"
+                },
+                "type": "number",
+                "value": 1,
+                "editable": true,
+                "scss": false
+            },
+            "bw-usp-background": {
+                "label": {
+                    "en-GB": "USP background",
+                    "de-DE": "Vorteilsleiste Hintergrund",
+                    "fr-FR": "Fond de la barre avantages"
+                },
+                "type": "color",
+                "value": "#edf2f8",
+                "editable": true,
+                "scss": true
+            },
+            "bw-usp-text-color": {
+                "label": {
+                    "en-GB": "USP text color",
+                    "de-DE": "Vorteilsleiste Textfarbe",
+                    "fr-FR": "Couleur du texte avantages"
+                },
+                "type": "color",
+                "value": "#213d60",
+                "editable": true,
+                "scss": true
+            },
+            "bw-usp-item-1": {
+                "label": {
+                    "en-GB": "USP 1 (optional custom text)",
+                    "de-DE": "Vorteil 1 (optionaler Text)",
+                    "fr-FR": "Avantage 1 (texte facultatif)"
+                },
+                "type": "text",
+                "value": "",
+                "editable": true,
+                "scss": false
+            },
+            "bw-usp-item-2": {
+                "label": {
+                    "en-GB": "USP 2 (optional custom text)",
+                    "de-DE": "Vorteil 2 (optionaler Text)",
+                    "fr-FR": "Avantage 2 (texte facultatif)"
+                },
+                "type": "text",
+                "value": "",
+                "editable": true,
+                "scss": false
+            },
+            "bw-usp-item-3": {
+                "label": {
+                    "en-GB": "USP 3 (optional custom text)",
+                    "de-DE": "Vorteil 3 (optionaler Text)",
+                    "fr-FR": "Avantage 3 (texte facultatif)"
+                },
+                "type": "text",
+                "value": "",
+                "editable": true,
+                "scss": false
+            },
+            "bw-listing-columns": {
+                "label": {
+                    "en-GB": "Desktop products per row (2–4)",
+                    "de-DE": "Produkte pro Zeile (2–4)",
+                    "fr-FR": "Produits par ligne (2–4)"
+                },
+                "type": "number",
+                "value": 3,
+                "editable": true,
+                "scss": false
+            },
+            "bw-listing-mobile-columns": {
+                "label": {
+                    "en-GB": "Mobile products per row (1 or 2)",
+                    "de-DE": "Mobile Produkte pro Zeile (1 oder 2)",
+                    "fr-FR": "Produits par ligne mobile (1 ou 2)"
+                },
+                "type": "number",
+                "value": 2,
+                "editable": true,
+                "scss": false
+            },
+            "bw-footer-background": {
+                "label": {
+                    "en-GB": "Footer background",
+                    "de-DE": "Footer-Hintergrund",
+                    "fr-FR": "Fond du pied de page"
+                },
+                "type": "color",
+                "value": "#f7f8fa",
+                "editable": true,
+                "scss": true
+            },
+            "bw-footer-text": {
+                "label": {
+                    "en-GB": "Footer text color",
+                    "de-DE": "Footer-Textfarbe",
+                    "fr-FR": "Texte du pied de page"
+                },
+                "type": "color",
+                "value": "#17212b",
+                "editable": true,
+                "scss": true
+            },
+            "bw-footer-intro": {
+                "label": {
+                    "en-GB": "Brand introduction: 1 show, 0 hide",
+                    "de-DE": "Markenbereich: 1 an, 0 aus",
+                    "fr-FR": "Présentation : 1 active, 0 inactive"
+                },
+                "type": "number",
+                "value": 1,
+                "editable": true,
+                "scss": false
+            },
+            "bw-footer-description": {
+                "label": {
+                    "en-GB": "Optional brand description",
+                    "de-DE": "Optionale Markenbeschreibung",
+                    "fr-FR": "Description de la marque facultative"
+                },
+                "type": "text",
+                "value": "",
+                "editable": true,
+                "scss": false
+            },
+            "bw-footer-newsletter": {
+                "label": {
+                    "en-GB": "Newsletter page URL (relative path)",
+                    "de-DE": "Newsletter-Seite (relativer Pfad)",
+                    "fr-FR": "Page newsletter (chemin relatif)"
+                },
+                "type": "text",
+                "value": "",
+                "editable": true,
+                "scss": false
+            },
+            "bw-footer-instagram": {
+                "label": {
+                    "en-GB": "Instagram HTTPS URL",
+                    "de-DE": "Instagram HTTPS URL",
+                    "fr-FR": "URL Instagram HTTPS"
+                },
+                "type": "text",
+                "value": "",
+                "editable": true,
+                "scss": false
+            },
+            "bw-footer-facebook": {
+                "label": {
+                    "en-GB": "Facebook HTTPS URL",
+                    "de-DE": "Facebook HTTPS URL",
+                    "fr-FR": "URL Facebook HTTPS"
+                },
+                "type": "text",
+                "value": "",
+                "editable": true,
+                "scss": false
+            },
+            "bw-color-preset": {
+                "label": {
+                    "en-GB": "Color preset (0 Custom, 1 Signature, 2 Midnight, 3 Ocean, 4 Nature, 5 Luxury, 6 Sand, 7 Modern)",
+                    "de-DE": "Farbpalette (0 Individuell, 1 Signature, 2 Midnight, 3 Ocean, 4 Nature, 5 Luxury, 6 Sand, 7 Modern)",
+                    "fr-FR": "Palette (0 Personnalisée, 1 Signature, 2 Midnight, 3 Ocean, 4 Nature, 5 Luxury, 6 Sand, 7 Modern)"
+                },
+                "type": "number",
+                "value": 0,
+                "editable": true,
+                "scss": true
+            },
+            "bw-dark-mode-enabled": {
+                "label": {
+                    "en-GB": "Appearance switch (1 enabled, 0 disabled)",
+                    "de-DE": "Darstellungswechsel (1 an, 0 aus)",
+                    "fr-FR": "Choix de l’apparence (1 actif, 0 inactif)"
+                },
+                "type": "number",
+                "value": 1,
+                "editable": true,
+                "scss": false
+            },
+            "bw-home-categories": {
+                "label": {
+                    "en-GB": "Homepage category discovery (1 enabled, 0 disabled)",
+                    "de-DE": "Kategorieübersicht Startseite (1 an, 0 aus)",
+                    "fr-FR": "Catégories sur l’accueil (1 actif, 0 inactif)"
+                },
+                "type": "number",
+                "value": 1,
+                "editable": true,
+                "scss": false
+            },
+            "bw-motion-enabled": {
+                "label": {
+                    "en-GB": "Subtle transitions (1 enabled, 0 disabled)",
+                    "de-DE": "Dezente Übergänge (1 an, 0 aus)",
+                    "fr-FR": "Transitions discrètes (1 actives, 0 inactives)"
+                },
+                "type": "number",
+                "value": 1,
+                "editable": true,
+                "scss": true
+            },
+            "bw-home-commerce": {
+                "label": {
+                    "en-GB": "Commercial homepage (1 on, 0 off)",
+                    "de-DE": "Commerce-Startseite (1 an, 0 aus)",
+                    "fr-FR": "Accueil commercial (1 actif, 0 inactif)"
+                },
+                "type": "number",
+                "value": 1,
+                "editable": true,
+                "scss": false
+            },
+            "bw-home-keep-cms": {
+                "label": {
+                    "en-GB": "Keep original CMS sections below commerce (1 on, 0 off)",
+                    "de-DE": "CMS-Bereiche darunter behalten (1 an, 0 aus)",
+                    "fr-FR": "Conserver les sections CMS en dessous (1 actif, 0 inactif)"
+                },
+                "type": "number",
+                "value": 0,
+                "editable": true,
+                "scss": false
+            },
+            "bw-material-density": {
+                "label": {
+                    "en-GB": "Material density (1 compact, 2 standard, 3 spacious)",
+                    "de-DE": "Material Abstände (1 kompakt, 2 normal, 3 großzügig)"
+                },
+                "type": "number",
+                "value": 2,
+                "editable": true,
+                "scss": true
+            },
+            "bw-material-elevation": {
+                "label": {
+                    "en-GB": "Material elevation (0 flat, 1 subtle, 2 raised)",
+                    "de-DE": "Material Schatten (0 flach, 1 dezent, 2 erhöht)"
+                },
+                "type": "number",
+                "value": 1,
+                "editable": true,
+                "scss": true
+            }
+        }
     }
-  }
 }

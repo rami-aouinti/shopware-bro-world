@@ -11,3 +11,20 @@
 @import "material/customer";
 @import "material/overlays";
 @import "material/profile";
+@import "material/account";
+@import "material/account-details";
+@import "material/discovery";
+@import "material/auth";
+
+// User-configurable Material geometry, shared by storefront components.
+:root {
+    --bw-panel-radius: #{min(24, max(0, $bw-card-radius))}px;
+    --bw-material-radius: #{min(24, max(0, $bw-button-radius))}px;
+    --bw-control-radius: var(--bw-material-radius);
+    --bw-material-panel-padding: 1.25rem;
+    --bw-material-panel-padding-responsive: clamp(.85rem, 3vw, var(--bw-material-panel-padding));
+}
+@if $bw-material-density == 1 { :root { --bw-material-panel-padding: 1rem; } }
+@else if $bw-material-density == 3 { :root { --bw-material-panel-padding: 1.75rem; } }
+@if $bw-material-elevation == 0 { :root { --bw-material-elevation: none; } }
+@else if $bw-material-elevation == 2 { :root { --bw-material-elevation: 0 6px 16px rgba(0,0,0,.12); } }

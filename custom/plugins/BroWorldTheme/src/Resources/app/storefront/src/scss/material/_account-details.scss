@@ -1,0 +1,26 @@
+// Address forms and asynchronously loaded order details; native IDs and handlers remain.
+.account .bw-address-editor { max-width:860px; }
+.account .bw-address-editor > .card { @include bw-material-panel; }
+.account .bw-address-editor > .card > .card-body { padding:var(--bw-material-panel-padding-responsive); }
+.bw-address-editor .bw-address-editor-personal,.bw-address-editor .bw-address-editor-location { min-width:0; }
+.bw-address-editor .bw-address-editor-location { border-top:1px solid var(--bw-line); padding-top:1rem; margin-top:.75rem; }
+.bw-address-editor .form-label { margin-bottom:.35rem; font-size:.85rem; }
+.bw-address-editor .form-control,.bw-address-editor .form-select { min-height:44px; }
+.bw-address-editor .address-required-info { font-size:.75rem; color:var(--bw-card-muted); margin:.75rem 0; }
+.bw-address-editor .address-form-actions { border-top:1px solid var(--bw-line); padding-top:1rem; gap:.75rem; flex-wrap:wrap; }
+.bw-address-editor .address-form-actions .btn { min-height:44px; }
+.bw-address-editor .address-form-submit { box-shadow:var(--bw-material-button-shadow); }
+.bw-account-shell .order-item-detail .order-detail-content { padding:1rem; border-top:1px solid var(--bw-line); color:var(--bw-ink); }
+.bw-account-shell .order-detail-content .order-detail-content-header { background:var(--bw-surface); color:var(--bw-ink); font-size:.75rem; font-weight:600; padding:.75rem; }
+.bw-account-shell .bw-order-documents { margin-bottom:1rem; border:1px solid var(--bw-line); border-radius:var(--bw-material-radius); }
+.bw-account-shell .bw-order-documents .order-detail-content-body { margin:0; }
+.bw-account-shell .bw-order-products .order-detail-content-list { margin:0; }
+.bw-account-shell .bw-order-financial-details { margin-top:1rem; }
+.bw-account-shell .order-item-detail-footer { background:var(--bw-surface); border:1px solid var(--bw-line); border-radius:var(--bw-material-radius); padding:1rem; }
+.bw-account-shell .order-item-detail-labels,.bw-account-shell .order-item-detail-summary { margin:0; font-size:.85rem; overflow-wrap:anywhere; }
+.bw-account-shell .order-item-detail-labels dt,.bw-account-shell .order-item-detail-summary dt { font-weight:500; color:var(--bw-card-muted); }
+.bw-account-shell .order-item-detail-labels dd,.bw-account-shell .order-item-detail-summary dd { font-weight:600; font-variant-numeric:tabular-nums; }
+.bw-account-shell .order-item-detail-summary .order-item-total { font-size:1.05rem; font-weight:700; color:var(--bw-ink); }
+@media(min-width:768px) { .bw-account-shell .order-item-detail-labels { padding-inline-end:1rem; } .bw-account-shell .order-item-detail-summary { padding-inline-start:1rem; border-inline-start:1px solid var(--bw-line); } }
+@media(max-width:767.98px) { .bw-account-shell .order-item-detail-summary { margin-top:.75rem; padding-top:.75rem; border-top:1px solid var(--bw-line); } }
+@media(max-width:575.98px) { .bw-address-editor .address-form-actions .btn { flex:1 1 auto; } .bw-account-shell .order-item-detail .order-detail-content { padding:.65rem; } }

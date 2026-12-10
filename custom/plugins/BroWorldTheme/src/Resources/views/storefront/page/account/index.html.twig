@@ -4,16 +4,20 @@
     <div class="account-overview bw-account-dashboard">
         {{ block('page_account_overview_shipping_warning') }}
         {{ block('page_account_overview_request_group_info') }}
-        {{ block('page_account_overview_welcome') }}
+        <header class="bw-account-section-heading">{{ block('page_account_overview_welcome') }}</header>
+        <nav class="bw-account-shortcuts" aria-label="{{ 'account.myAccount'|trans|striptags }}">
+            {% for item in [{route:'frontend.account.order.page',label:'account.ordersLink'},{route:'frontend.account.address.page',label:'account.addressLink'},{route:'frontend.account.profile.page',label:'account.profileLink'}] %}
+                <a class="bw-account-shortcut" href="{{ path(item.route) }}">
+                    <span>{{ item.label|trans|sw_sanitize }}</span><span aria-hidden="true">→</span>
+                </a>
+            {% endfor %}
+        </nav>
         <div class="bw-account-dashboard-grid">
             {% block page_account_overview_main %}
                 <section class="bw-account-dashboard-profile">
                     {{ block('page_account_overview_profile') }}
                 </section>
             {% endblock %}
-            <section class="bw-account-dashboard-newsletter">
-                {{ block('page_account_overview_newsletter') }}
-            </section>
             <section class="bw-account-dashboard-addresses">
                 {{ block('page_account_overview_addresses_include') }}
             </section>
@@ -23,6 +27,9 @@
                     <a class="btn btn-outline-primary" href="{{ path('frontend.account.order.page') }}">{{ 'account.ordersLink'|trans|sw_sanitize }} <span aria-hidden="true">→</span></a>
                 </section>
             {% endif %}
+            <section class="bw-account-dashboard-newsletter">
+                {{ block('page_account_overview_newsletter') }}
+            </section>
         </div>
     </div>
 {% endblock %}

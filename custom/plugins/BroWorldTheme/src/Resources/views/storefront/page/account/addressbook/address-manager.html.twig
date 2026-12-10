@@ -7,3 +7,11 @@
         {{ 'account.addressCreateBtn'|trans|sw_sanitize }}
     </a>
 {% endblock %}
+
+{% block address_base_default_address %}
+    <div class="bw-default-addresses">{{ parent() }}</div>
+{% endblock %}
+
+{% block address_base_list %}
+    <section class="bw-saved-addresses">{{ parent() }}</section>
+{% endblock %}

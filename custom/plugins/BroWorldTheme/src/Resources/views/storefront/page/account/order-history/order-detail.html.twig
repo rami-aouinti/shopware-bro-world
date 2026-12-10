@@ -1,0 +1,17 @@
+{% sw_extends '@Storefront/storefront/page/account/order-history/order-detail.html.twig' %}
+
+{% block page_account_order_documents_table %}
+    {% if order.documents|length %}
+        <section class="bw-order-documents" aria-label="{{ 'account.orderDocumentsAriaLabel'|trans|striptags }}">
+            {{ parent() }}
+        </section>
+    {% endif %}
+{% endblock %}
+
+{% block page_account_order_item_detail_table_body %}
+    <div class="bw-order-products">{{ parent() }}</div>
+{% endblock %}
+
+{% block page_account_order_item_detail_table_footer %}
+    <section class="bw-order-financial-details">{{ parent() }}</section>
+{% endblock %}

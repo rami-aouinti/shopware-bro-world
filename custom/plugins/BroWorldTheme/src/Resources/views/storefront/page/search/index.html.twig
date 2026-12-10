@@ -3,12 +3,15 @@
 {% block page_search %}
     <section class="cms-page search-page bw-search-page">
         {% block page_search_headline %}
-            <header class="bw-discovery-heading">
+            <header class="bw-discovery-heading bw-search-heading">
                 <h1 class="search-headline">
-                    {% block page_search_headline_text %}
-                        {{ parent() }}
-                    {% endblock %}
+                    {% block page_search_headline_text %}{{ parent() }}{% endblock %}
                 </h1>
+                <form class="bw-search-refine" action="{{ path('frontend.search.page') }}" method="get" role="search">
+                    <label class="visually-hidden" for="bw-search-refine-input">{{ 'header.searchPlaceholder'|trans|striptags }}</label>
+                    <input id="bw-search-refine-input" class="form-control" type="search" name="search" value="{{ page.searchTerm }}" required>
+                    <button class="btn btn-primary" type="submit" aria-label="{{ 'header.searchButton'|trans|striptags }}">{% sw_icon 'search' %}</button>
+                </form>
             </header>
         {% endblock %}
         {% sw_include '@Storefront/storefront/page/search/search-pagelet.html.twig' with {page: page} %}

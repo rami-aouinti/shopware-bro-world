@@ -3,6 +3,9 @@
     <template #content>
         <div class="bw-studio">
             <section class="bw-studio-panel">
+                <h2>Storefront configuration</h2>
+                <label>Target theme <select v-model="themeId" :disabled="saving" @change="loadTheme(themeId)"><option value="">Select a theme</option><option v-for="theme in themes" :key="theme.id" :value="theme.id">{{ theme.name }} — {{ theme.salesChannels?.length || 0 }} sales channels</option></select></label>
+                <p v-if="loading" role="status">Loading current configuration…</p>
                 <h2>Color presets</h2>
                 <div class="bw-studio-presets">
                     <button v-for="palette in palettes" :key="palette.id" type="button" :aria-pressed="selected === palette.id" @click="selected = palette.id">
@@ -19,6 +22,13 @@
                     <label>Content width <select v-model.number="layout['bw-content-width']"><option v-for="n in [1200,1280,1440,1600,1920]" :key="n" :value="n">{{ n }} px</option></select></label>
                     <label>Appearance switch <select v-model.number="layout['bw-dark-mode-enabled']"><option :value="1">Enabled</option><option :value="0">Disabled</option></select></label>
                 </div>
+                <h2>Material appearance</h2>
+                <div class="bw-studio-settings">
+                    <label>Card radius <input type="number" min="0" max="24" v-model.number="layout['bw-card-radius']"></label>
+                    <label>Density <select v-model.number="layout['bw-material-density']"><option :value="1">Compact</option><option :value="2">Standard</option><option :value="3">Spacious</option></select></label>
+                    <label>Elevation <select v-model.number="layout['bw-material-elevation']"><option :value="0">Flat</option><option :value="1">Subtle</option><option :value="2">Raised</option></select></label>
+                    <label v-for="setting in [{key:'bw-motion-enabled',label:'Motion'},{key:'bw-footer-intro',label:'Footer introduction'},{key:'bw-home-commerce',label:'Commerce homepage'},{key:'bw-usp-enabled',label:'USP bar'}]" :key="setting.key">{{ setting.label }} <select v-model.number="layout[setting.key]"><option :value="1">Enabled</option><option :value="0">Disabled</option></select></label>
+                </div>
                 <h2>Analyze a logo</h2>
                 <label for="bw-logo-input">PNG, JPEG or WebP — max. 8 MiB / 4 MP</label>
                 <input id="bw-logo-input" type="file" accept="image/png,image/jpeg,image/webp" @change="analyze">
@@ -29,8 +39,9 @@
             </section>
             <section class="bw-studio-panel">
                 <h2>Storefront color preview</h2>
-                <div class="bw-studio-preview" :style="{backgroundColor: colors['bw-paper-color'], color: colors['bw-ink-color']}">
-                    <div class="bw-studio-bar" :style="{backgroundColor:colors['bw-usp-background'],color:colors['bw-usp-text-color']}">Discover our collections</div>
+                <div class="bw-studio-preview-switch"><button v-for="mode in ['desktop','mobile']" :key="mode" type="button" :aria-pressed="previewMode === mode" @click="previewMode = mode">{{ mode }}</button></div>
+                <div class="bw-studio-preview" :class="{'is-mobile':previewMode === 'mobile'}" :style="{...previewStyle, backgroundColor: colors['bw-paper-color'], color: colors['bw-ink-color']}">
+                    <div v-if="layout['bw-usp-enabled']" class="bw-studio-bar" :style="{backgroundColor:colors['bw-usp-background'],color:colors['bw-usp-text-color']}">Discover our collections</div>
                     <div class="bw-studio-brand" :style="{backgroundColor:colors['bw-header-color']}">BroWorld Shop</div>
                     <div class="bw-studio-hero" :style="{backgroundColor:colors['bw-hero-color']}">New collection</div>
                     <div class="bw-studio-products"><div v-for="n in 3" :key="n"><div class="bw-studio-image"></div><strong>Product {{ n }}</strong><span>99,99 €</span><span class="bw-studio-cta" :style="{backgroundColor:colors['sw-color-brand-primary']}">Add to cart</span></div></div>
@@ -39,9 +50,9 @@
                 <dl class="bw-studio-values"><template v-for="(color,key) in colors" :key="key"><dt>{{ key }}</dt><dd><input type="color" :aria-label="key" :value="color" @input="editColor(key, $event.target.value)">{{ color }}</dd></template></dl>
                 <button type="button" @click="download">Export palette JSON</button>
                 <h2>Apply configuration</h2>
-                <label>Target theme <select v-model="themeId" :disabled="saving"><option value="">Select a theme</option><option v-for="theme in themes" :key="theme.id" :value="theme.id">{{ theme.name }} — {{ theme.salesChannels?.length || 0 }} sales channels</option></select></label>
+                
                 <p>Saving updates the selected theme using the native Shopware API. Preview is schematic, not a live storefront.</p>
-                <button type="button" :disabled="!themeId || saving || !acl.can('theme.editor')" @click="saveTheme">{{ saving ? 'Saving…' : 'Apply configuration' }}</button>
+                <button type="button" :disabled="!themeId || loadedId !== themeId || loading || saving || !acl.can('theme.editor')" @click="saveTheme">{{ saving ? 'Saving…' : 'Apply configuration' }}</button>
                 <p v-if="saved" role="status">{{ saved }}</p>
                 <router-link :to="{name:'sw.theme.manager.index'}">Open native theme manager</router-link>
             </section>

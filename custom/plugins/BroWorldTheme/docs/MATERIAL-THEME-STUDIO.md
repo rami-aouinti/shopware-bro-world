@@ -1,0 +1,3 @@
+# Material Theme Studio
+
+Load the current selected theme configuration before allowing save. Keep ACL, native theme service, confirmation, and stale request protection. Extend editable configuration with density and elevation, expose existing radius/motion/footer/home/USP settings, and provide schematic desktop/mobile preview. Density applies to selected account, auth and checkout card bodies; elevation applies to shared Material panels (some scoped components retain explicit shadows). Preview is not an actual storefront render. Existing accent color serves as secondary accent. No production modification; administration build, real theme configuration response and save/recompile require validation.

@@ -8,3 +8,14 @@
 {% block base_esi_footer %}
     {{ render_esi(path('frontend.footer', {footerParameters: footerParameters}), {ignore_errors:false}) }}
 {% endblock %}
+
+{% block page_checkout_address %}
+    <section class="bw-checkout-auth">
+        <header class="bw-account-section-heading">{{ block('page_checkout_address_header') }}</header>
+        <div class="bw-checkout-existing">
+            {{ block('page_checkout_address_login_toggle') }}
+            {{ block('page_checkout_address_login') }}
+        </div>
+        <div class="bw-checkout-registration">{{ block('page_checkout_address_register') }}</div>
+    </section>
+{% endblock %}

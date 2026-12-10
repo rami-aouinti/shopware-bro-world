@@ -1,0 +1,22 @@
+{% sw_extends '@Storefront/storefront/page/account/addressbook/edit.html.twig' %}
+
+{% block page_account_main_content %}
+    <div class="account-address account-address-form bw-address-editor">
+        <header class="bw-account-section-heading">
+            {{ block('page_account_address_form_welcome') }}
+        </header>
+        {{ block('page_account_address_form_main') }}
+    </div>
+{% endblock %}
+
+{% block page_account_address_form_edit_personal %}
+    <section class="bw-address-editor-personal">
+        {{ parent() }}
+    </section>
+{% endblock %}
+
+{% block page_account_address_form_edit_general %}
+    <section class="bw-address-editor-location">
+        {{ parent() }}
+    </section>
+{% endblock %}

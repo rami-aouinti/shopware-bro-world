@@ -13,3 +13,13 @@
         {{ parent() }}
     {% endif %}
 {% endblock %}
+
+{% block page_account_sidebar_menu %}
+    {% if headerWidget or context.customer.guest %}
+        {{ parent() }}
+    {% else %}
+        <nav class="list-group list-group-flush account-aside-list-group bw-account-navigation" aria-label="{{ 'account.myAccount'|trans|striptags }}">
+            {{ block('page_account_sidebar_menu_inner') }}
+        </nav>
+    {% endif %}
+{% endblock %}
