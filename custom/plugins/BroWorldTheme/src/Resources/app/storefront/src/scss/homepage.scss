@@ -16,8 +16,8 @@
 .bw-home-category-placeholder {font-size:clamp(2rem,5vw,4rem);font-weight:500;color:var(--bw-ink);opacity:.55}
 .bw-home-category-label {display:flex;justify-content:space-between;align-items:center;gap:.5rem;padding-block:.75rem;font-weight:650;font-size:.9rem;overflow-wrap:anywhere}
 .bw-home-category:hover .bw-home-category-label {color:var(--bw-primary)}
-@media(max-width:991.98px){.bw-home-category-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.bw-home .bw-showcase__grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:575.98px){.bw-home-category-grid,.bw-home .bw-showcase__grid{grid-template-columns:repeat(2,minmax(0,1fr))}.bw-home .bw-campaign{min-height:22rem}.bw-home-category-label{font-size:.8rem}}
+@media(max-width:991.98px){.bw-home-category-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:575.98px){.bw-home-category-grid,.bw-home .bw-campaign{min-height:22rem}.bw-home-category-label{font-size:.8rem}}
 
 /* Native Shopware product slider: no additional JavaScript or autoplay. */
 .bw-showcase-slider { position:relative; padding-inline:1.75rem; }

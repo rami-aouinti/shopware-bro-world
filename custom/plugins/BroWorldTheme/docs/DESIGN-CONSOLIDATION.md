@@ -1,0 +1,3 @@
+# Phase 2.10 — Design consolidation
+
+Remove earlier product card rules from base/premium and obsolete showcase grid rules after native carousel migration. New installations default to a white modern design, navy primary, accessible burnt orange accent, classic header, minimal cards and modern headings. Existing theme configuration is preserved: select Custom (0) and set these values explicitly if existing settings override defaults. Do not reset the theme or overwrite its logo. No database changes. Validate CI, isolated release drill, then activate with the guarded GHCR procedure. Visual acceptance requires real desktop/mobile browser screenshots and product/checkout interactions. No browser or performance benchmark has been run.

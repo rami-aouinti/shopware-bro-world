@@ -10,27 +10,8 @@
 .header-search-btn { border-radius: 0 12px 12px 0; }
 .main-navigation-link { font-weight: 600; }
 .main-navigation-link.active { color: var(--bw-accent); }
-.product-box {
-    border: 1px solid #e2e8f0;
-    border-radius: var(--bw-radius);
-    overflow: hidden;
-    transition: box-shadow .18s ease, transform .18s ease;
-    background: #fff;
-    .card-body { padding: clamp(.75rem, 2vw, 1.25rem); }
-    .product-image-wrapper { background: #f8fafc; border-radius: 10px; }
-    .product-image { object-fit: contain; }
-    .product-name { font-weight: 650; color: #183e46; }
-    .product-price { font-weight: 750; }
-    .bw-product-brand { font-size: .75rem; font-weight: 600; color: #475569; }
-}
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-    .product-box:hover { box-shadow: 0 10px 24px rgba(15, 23, 42, .09); transform: translateY(-2px); }
-}
-.product-detail-name { font-weight: 750; letter-spacing: -.025em; }
-.product-detail-price { font-weight: 750; }
 .footer-main { border-top: 1px solid #e2e8f0; }
 :where(a, button, input, select):focus-visible { outline: 2px solid #176b60; outline-offset: 3px; }
-@media (prefers-reduced-motion: reduce) { .product-box { transition: none; } }
 
 .bw-campaign {
     padding: clamp(1.5rem, 5vw, 4rem);
@@ -42,13 +23,5 @@
     &__description { max-width: 65ch; margin: 1rem 0 1.5rem; white-space: pre-line; }
     &__cta { max-width: 100%; white-space: normal; }
 }
-.product-listing .product-box { height: 100%; }
-.product-box .product-name { line-height: 1.4; }
-.product-detail-name { overflow-wrap: anywhere; }
 .footer-main { background: #f8fafc; }
 
-.bw-showcase {
-    &__title { font-weight: 750; margin-bottom: 1.5rem; }
-    &__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 1.25rem; }
-    .product-box { height: 100%; }
-}

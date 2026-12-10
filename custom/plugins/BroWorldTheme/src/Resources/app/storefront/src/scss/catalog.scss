@@ -1,5 +1,5 @@
 // Product card design owner. Native Shopware price, tax, badge and purchase blocks remain intact.
-.product-box { position:relative; height:100%; min-width:0; border:1px solid var(--bw-line); border-radius:8px; background:var(--bw-card-bg,#fff); box-shadow:none; overflow:hidden; }
+.product-box { position:relative; height:100%; min-width:0; border:1px solid var(--bw-line); border-radius:8px; background:var(--bw-card-bg,#fff); box-shadow:none; overflow:hidden; transition:box-shadow .15s ease; }
 .product-box .card-body { padding:.65rem; display:flex; flex-direction:column; min-width:0; height:100%; }
 .product-box .product-image-wrapper { position:relative; aspect-ratio:1/1; height:auto; min-height:0; margin-bottom:.75rem; background:#f7f7f5; border-radius:5px; overflow:hidden; display:grid; place-items:center; }
 .product-box .product-image-link { width:100%; height:100%; padding:.65rem; }

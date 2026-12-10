@@ -19,7 +19,7 @@ body { color: var(--bw-ink); line-height: 1.6; }
 .navigation-flyout { border-radius: 0 0 var(--bw-radius) var(--bw-radius); box-shadow: var(--bw-shadow); }
 .btn { border-radius: 10px; font-weight: 600; }
 .btn-primary { min-height: 44px; }
-.form-control, .form-select { border-radius: 10px; min-height: 44px; border-color: #cbd5e1; }
+.form-control, .form-select { border-radius: 4px; min-height: 44px; border-color: var(--bw-line); }
 .form-control:focus, .form-select:focus { border-color: var(--bw-primary); }
 .breadcrumb { font-size: .85rem; padding-block: .65rem; }
 .cms-section .cms-block { scroll-margin-top: 1rem; }
@@ -29,15 +29,8 @@ body { color: var(--bw-ink); line-height: 1.6; }
 .bw-campaign__description { color: #e2e8f0; }
 .bw-campaign__cta { background: #fff; color: #312e81; border-color: #fff; }
 .bw-showcase__title { color: var(--bw-ink); letter-spacing: -.025em; }
-.product-box { border-color: var(--bw-line); }
-.product-box .product-image-wrapper { background: var(--bw-surface); }
-.product-box .product-name { color: var(--bw-ink); font-size: 1rem; }
-.product-box .product-price { color: var(--bw-ink); font-size: 1.15rem; }
-.product-box .product-action .btn { width: 100%; }
 .filter-panel-item-toggle, .sorting select { border-radius: 10px; }
 .filter-panel-item-dropdown { border-radius: 12px; box-shadow: var(--bw-shadow); }
-.product-detail-price { color: var(--bw-ink); font-size: clamp(1.6rem,3vw,2.4rem); }
-.product-detail-buy .btn-buy { min-height: 48px; }
 .product-detail-tabs .nav-link { font-weight: 600; }
 .product-detail-media .gallery-slider { border-radius: var(--bw-radius); overflow: hidden; }
 .checkout .card, .account .card, .checkout-aside-summary, .account-aside { border: 1px solid var(--bw-line); border-radius: var(--bw-radius); }
@@ -52,7 +45,5 @@ body { color: var(--bw-ink); line-height: 1.6; }
     .bw-brand-mark { width: 2rem; height: 2rem; }
     .bw-wordmark { gap: .4rem; }
     .bw-campaign { padding: 1.5rem; }
-    .product-box .card-body { padding: .75rem; }
     .checkout-aside-summary { padding: 1rem; }
 }
-@media (prefers-reduced-motion: reduce) { .product-box:hover { transform: none; } }

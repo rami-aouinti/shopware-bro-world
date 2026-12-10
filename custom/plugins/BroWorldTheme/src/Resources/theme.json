@@ -41,7 +41,7 @@
   "config": {
     "fields": {
       "sw-color-brand-primary": {
-        "value": "#4f46e5"
+        "value": "#174a85"
       },
       "bw-card-radius": {
         "label": {
@@ -49,7 +49,7 @@
           "de-DE": "Kartenradius"
         },
         "type": "number",
-        "value": 16,
+        "value": 6,
         "editable": true,
         "scss": true
       },
@@ -59,7 +59,7 @@
           "de-DE": "Akzentfarbe"
         },
         "type": "color",
-        "value": "#0d9488",
+        "value": "#b45309",
         "editable": true,
         "scss": true
       },
@@ -70,7 +70,7 @@
           "fr-FR": "Couleur du texte"
         },
         "type": "color",
-        "value": "#111827",
+        "value": "#17212b",
         "editable": true,
         "scss": true
       },
@@ -81,7 +81,7 @@
           "fr-FR": "Fond de page"
         },
         "type": "color",
-        "value": "#f5f3ee",
+        "value": "#ffffff",
         "editable": true,
         "scss": true
       },
@@ -92,7 +92,7 @@
           "fr-FR": "Fond de campagne"
         },
         "type": "color",
-        "value": "#34483f",
+        "value": "#183e69",
         "editable": true,
         "scss": true
       },
@@ -136,7 +136,7 @@
           "fr-FR": "En-tête : 1 centré, 2 classique, 3 superposé"
         },
         "type": "number",
-        "value": 1,
+        "value": 2,
         "editable": true,
         "scss": true
       },
@@ -147,7 +147,7 @@
           "fr-FR": "Carte : 1 encadrée, 2 minimaliste, 3 douce"
         },
         "type": "number",
-        "value": 1,
+        "value": 2,
         "editable": true,
         "scss": true
       },
@@ -158,7 +158,7 @@
           "fr-FR": "Titres : 1 éditorial, 2 moderne"
         },
         "type": "number",
-        "value": 1,
+        "value": 2,
         "editable": true,
         "scss": true
       },
@@ -180,7 +180,7 @@
           "fr-FR": "Fond de la barre avantages"
         },
         "type": "color",
-        "value": "#dedbd2",
+        "value": "#edf2f8",
         "editable": true,
         "scss": true
       },
@@ -191,7 +191,7 @@
           "fr-FR": "Couleur du texte avantages"
         },
         "type": "color",
-        "value": "#292d2a",
+        "value": "#213d60",
         "editable": true,
         "scss": true
       },
@@ -257,7 +257,7 @@
           "fr-FR": "Fond du pied de page"
         },
         "type": "color",
-        "value": "#f5f3ee",
+        "value": "#f7f8fa",
         "editable": true,
         "scss": true
       },
@@ -268,7 +268,7 @@
           "fr-FR": "Texte du pied de page"
         },
         "type": "color",
-        "value": "#28332e",
+        "value": "#17212b",
         "editable": true,
         "scss": true
       },
