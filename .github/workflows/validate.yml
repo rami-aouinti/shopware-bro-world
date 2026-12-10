@@ -13,3 +13,4 @@ jobs:
       - run: php custom/plugins/BroWorldTheme/tests/product-selection.php
       - run: python3 custom/plugins/BroWorldTheme/tests/theme-contracts.py
       - run: python3 custom/plugins/BroWorldTheme/tests/twig-composition.py
+      - run: python3 custom/plugins/BroWorldTheme/tests/commerce-regression.py

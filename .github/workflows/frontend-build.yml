@@ -10,6 +10,7 @@ on:
       - 'scripts/ci-frontend-build.sh'
       - 'scripts/ci-runtime-image.sh'
       - 'scripts/validate-frontend-release.py'
+      - 'scripts/report-frontend-assets.py'
       - '.github/workflows/frontend-build.yml'
 permissions:
   contents: read
@@ -26,6 +27,15 @@ jobs:
       - uses: actions/checkout@v4
       - name: Build Administration and Storefront
         run: bash scripts/ci-frontend-build.sh
+      - name: Measure frontend assets
+        run: python3 scripts/report-frontend-assets.py .production/ci-release/assets.tar.gz --revision "${GITHUB_SHA}" --output .production/quality/frontend-assets.json
+      - name: Upload frontend quality report
+        uses: actions/upload-artifact@v4
+        with:
+          name: shopware-quality-${{ github.sha }}
+          path: .production/quality/frontend-assets.json
+          if-no-files-found: error
+          retention-days: 14
       - name: Upload versioned assets
         uses: actions/upload-artifact@v4
         with:
