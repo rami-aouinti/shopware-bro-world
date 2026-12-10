@@ -1,0 +1,37 @@
+name: Shopware frontend build
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'custom/plugins/**'
+      - 'Dockerfile*'
+      - 'compose.yaml'
+      - 'scripts/ci-frontend-build.sh'
+      - '.github/workflows/frontend-build.yml'
+permissions:
+  contents: read
+concurrency:
+  group: shopware-frontend-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build Administration and Storefront
+        run: bash scripts/ci-frontend-build.sh
+      - name: Upload versioned assets
+        uses: actions/upload-artifact@v4
+        with:
+          name: shopware-assets-${{ github.sha }}
+          path: .production/ci-release/
+          if-no-files-found: error
+          retention-days: 14
+      - name: Diagnostics
+        if: failure()
+        run: docker compose ps
+      - name: Cleanup ephemeral CI containers
+        if: always()
+        run: docker compose down -v

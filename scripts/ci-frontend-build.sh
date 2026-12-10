@@ -1,0 +1,52 @@
+#!/usr/bin/env bash
+set -Eeuo pipefail
+cd "$(dirname "${BASH_SOURCE[0]}")/.."
+[[ "${GITHUB_ACTIONS:-}" == true ]] || { echo "Run on an ephemeral GitHub Actions runner only." >&2; exit 1; }
+[[ ! -e .env ]] || { echo "Unexpected host environment file" >&2; exit 1; }
+export COMPOSE_PROJECT_NAME=shopware-frontend-ci
+cp .env.example .env
+printf '\nERP_MOCK_TOKEN=%s\n' "$(openssl rand -hex 32)" >> .env
+chmod 600 .env
+# Checkout permissions must allow the container's www-data user to build plugin assets.
+sudo chown -R 33:33 custom/plugins
+docker compose up -d --build --wait --wait-timeout 900 shopware erp-mock
+docker compose exec -T shopware php bin/console plugin:refresh
+plugins=(BroWorldAdvancedPricing BroWorldCustomerLoyalty BroWorldProductRecommendation BroWorldErpConnector BroWorldPimConnector BroWorldImportExport BroWorldOrderAutomation BroWorldCampaignManager BroWorldTracking BroWorldAnalytics BroWorldTheme)
+for plugin in "${plugins[@]}"; do
+  docker compose exec -T shopware php bin/console plugin:install --activate --skip-asset-build "$plugin"
+done
+docker compose exec -T shopware php bin/console cache:clear
+# Avoid login-shell Node 24 and avoid the upstream bin/ci path.
+docker compose exec -T shopware bash -c '
+set -Eeuo pipefail
+cd /var/www/html
+unset CI
+[[ "$(node -v | cut -d. -f1)" == v22 ]]
+node -v
+npm -v
+export NODE_OPTIONS=--max-old-space-size=4096
+bash bin/build-administration.sh
+bash bin/build-storefront.sh
+'
+mkdir -p .production/ci-release
+# Export only compiled public plugin resources and installed public bundles.
+# Never export .env, database, config, theme cache or node_modules.
+docker compose exec -T shopware bash -c '
+set -Eeuo pipefail
+cd /var/www/html
+paths=(public/bundles)
+for plugin in custom/plugins/BroWorld*; do
+  if [[ -d "$plugin/src/Resources/public" ]]; then paths+=("$plugin/src/Resources/public"); fi
+done
+# Ensure the two administration extensions and storefront extension generated output.
+for plugin in BroWorldCampaignManager BroWorldTheme; do
+  test -n "$(find "custom/plugins/$plugin/src/Resources/public" -type f -name "*.js" -print -quit)"
+done
+test -n "$(find custom/plugins/BroWorldCampaignManager/src/Resources/public -path "*/storefront/*" -type f -name "*.js" -print -quit)"
+tar -czf - "${paths[@]}"
+' > .production/ci-release/assets.tar.gz
+tar -tzf .production/ci-release/assets.tar.gz >/dev/null
+git rev-parse HEAD > .production/ci-release/revision
+printf '6.7.2.2\n' > .production/ci-release/shopware-version
+(cd .production/ci-release && sha256sum assets.tar.gz revision shopware-version > SHA256SUMS)
+echo "Versioned frontend artifact prepared."
