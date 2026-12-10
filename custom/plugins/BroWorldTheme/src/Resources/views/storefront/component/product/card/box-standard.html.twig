@@ -28,3 +28,19 @@
         {{ parent() }}
     {% endif %}
 {% endblock %}
+
+{% block component_product_box_info %}
+    <div class="product-info bw-card-info">
+        <div class="bw-card-heading">
+            {{ block('component_product_box_rating') }}
+            {{ block('component_product_box_name') }}
+            {% if not displayParent and product.variation|length %}
+                {{ block('component_product_box_variant_characteristics') }}
+            {% endif %}
+        </div>
+        <div class="bw-card-purchase">
+            {{ block('component_product_box_price') }}
+            {{ block('component_product_box_action') }}
+        </div>
+    </div>
+{% endblock %}
