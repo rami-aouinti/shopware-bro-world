@@ -1,0 +1,3 @@
+# Media-backed campaign hero
+
+Edit the existing BroWorld campaign CMS element in Shopping Experiences. Select desktop and optionally mobile media from the media library; set text alignment and overlay intensity. Existing promotion visibility and relative CTA validation are retained. The native Shopware image slider remains available as a separate CMS element; this change adds a single media-backed hero, not a multi-slide custom carousel. Rebuild Administration assets through CI and deploy the matching runtime release before using the new controls. Verify images, contrast, mobile fallback and promotion visibility. No production build or browser validation performed.

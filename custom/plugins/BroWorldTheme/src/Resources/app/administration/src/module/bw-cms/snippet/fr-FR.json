@@ -7,7 +7,17 @@
     "link": "Lien interne",
     "preview": "Bannière de campagne",
     "promotion": "Promotion associée (facultatif)",
-    "promotionHelp": "Le banner suit les dates, le statut actif et le canal de la promotion. Sans promotion, il reste visible."
+    "promotionHelp": "Le banner suit les dates, le statut actif et le canal de la promotion. Sans promotion, il reste visible.",
+    "heroMedia": "Image ordinateur",
+    "heroMobileMedia": "Image mobile",
+    "heroAlignment": "Alignement du texte",
+    "heroLeft": "Gauche",
+    "heroCenter": "Centre",
+    "heroRight": "Droite",
+    "heroOverlay": "Voile de contraste",
+    "heroLight": "Clair",
+    "heroMedium": "Moyen",
+    "heroDark": "Sombre"
   },
   "bwShowcase": {
     "label": "Sélection de produits BroWorld",

@@ -11,6 +11,8 @@ use Shopware\Core\Content\Cms\DataResolver\Element\AbstractCmsElementResolver;
 use Shopware\Core\Content\Cms\DataResolver\Element\ElementDataCollection;
 use Shopware\Core\Content\Cms\DataResolver\ResolverContext\ResolverContext;
 use Shopware\Core\Framework\DataAbstractionLayer\Search\Criteria;
+use Shopware\Core\Content\Media\MediaDefinition;
+use Shopware\Core\Content\Media\MediaEntity;
 use Shopware\Core\Framework\Struct\ArrayStruct;
 use Shopware\Core\Framework\Uuid\Uuid;
 
@@ -23,14 +25,19 @@ final class CampaignBannerResolver extends AbstractCmsElementResolver
 
     public function collect(CmsSlotEntity $slot, ResolverContext $resolverContext): ?CriteriaCollection
     {
-        $id = $this->promotionId($slot);
-        if (!is_string($id) || !Uuid::isValid($id)) {
-            return null;
-        }
-        $criteria = new Criteria([$id]);
-        $criteria->addAssociation('salesChannels');
         $collection = new CriteriaCollection();
-        $collection->add($this->key($slot), PromotionDefinition::class, $criteria);
+        $id = $this->promotionId($slot);
+        if (is_string($id) && Uuid::isValid($id)) {
+            $criteria = new Criteria([$id]);
+            $criteria->addAssociation('salesChannels');
+            $collection->add($this->key($slot), PromotionDefinition::class, $criteria);
+        }
+        foreach (['mediaId', 'mobileMediaId'] as $field) {
+            $mediaId = $this->mediaId($slot, $field);
+            if ($mediaId !== null) {
+                $collection->add($this->key($slot) . '_' . $field, MediaDefinition::class, new Criteria([$mediaId]));
+            }
+        }
 
         return $collection;
     }
@@ -57,7 +64,23 @@ final class CampaignBannerResolver extends AbstractCmsElementResolver
             }
         }
         // Never expose the promotion entity or its private codes through CMS data.
-        $slot->setData(new ArrayStruct(['visible' => $visible, 'promotionLinked' => $linked], 'bw_campaign'));
+        $data = ['visible' => $visible, 'promotionLinked' => $linked];
+        foreach (['mediaId', 'mobileMediaId'] as $field) {
+            $mediaId = $this->mediaId($slot, $field);
+            $media = $mediaId !== null ? $result->get($this->key($slot) . '_' . $field)?->getEntities()->get($mediaId) : null;
+            if ($media instanceof MediaEntity && str_starts_with((string) $media->getMimeType(), 'image/')) {
+                $data[$field] = $media;
+            }
+        }
+        $slot->setData(new ArrayStruct($data, 'bw_campaign'));
+    }
+
+    private function mediaId(CmsSlotEntity $slot, string $field): ?string
+    {
+        $config = $slot->getFieldConfig()->get($field);
+        $id = $config?->getSource() === 'static' ? $config->getValue() : null;
+
+        return is_string($id) && Uuid::isValid($id) ? $id : null;
     }
 
     private function promotionId(CmsSlotEntity $slot): mixed

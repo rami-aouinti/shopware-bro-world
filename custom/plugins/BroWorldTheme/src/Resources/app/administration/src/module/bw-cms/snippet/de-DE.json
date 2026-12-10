@@ -7,7 +7,17 @@
     "link": "Interner Link",
     "preview": "Kampagnenbanner",
     "promotion": "Verknüpfte Aktion (optional)",
-    "promotionHelp": "Das Banner folgt Zeitraum, Aktivstatus und Verkaufskanal der Aktion. Ohne Aktion bleibt es sichtbar."
+    "promotionHelp": "Das Banner folgt Zeitraum, Aktivstatus und Verkaufskanal der Aktion. Ohne Aktion bleibt es sichtbar.",
+    "heroMedia": "Desktopbild",
+    "heroMobileMedia": "Mobilbild",
+    "heroAlignment": "Textausrichtung",
+    "heroLeft": "Links",
+    "heroCenter": "Mitte",
+    "heroRight": "Rechts",
+    "heroOverlay": "Bildüberlagerung",
+    "heroLight": "Hell",
+    "heroMedium": "Mittel",
+    "heroDark": "Dunkel"
   },
   "bwShowcase": {
     "label": "BroWorld Produktauswahl",

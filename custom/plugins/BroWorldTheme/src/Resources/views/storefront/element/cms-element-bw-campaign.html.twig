@@ -3,9 +3,21 @@
     {% set description = element.config.description.value|default('') %}
     {% set button = element.config.button.value|default('') %}
     {% set link = element.config.link.value|default('')|trim %}
+    {% set media = element.data.mediaId|default(null) %}
+    {% set mobileMedia = element.data.mobileMediaId|default(null) %}
+    {% set alignment = element.config.alignment.value|default('center') %}
+    {% set overlay = element.config.overlay.value|default('medium') %}
+    {% set alignment = alignment in ['left', 'center', 'right'] ? alignment : 'center' %}
+    {% set overlay = overlay in ['light', 'medium', 'dark'] ? overlay : 'medium' %}
     {% if element.data.promotionLinked|default(false) %}<!-- bw-promotion-banner -->{% endif %}
-    {% if (not element.config.promotionId.value|default('') or (element.data and element.data.visible)) and (headline or description) %}
-        <section class="bw-campaign">
+    {% if (not element.config.promotionId.value|default('') or (element.data and element.data.visible)) and (headline or description or media) %}
+        <section class="bw-campaign bw-hero bw-hero--{{ alignment }} bw-hero--{{ overlay }}{% if media %} bw-hero--image{% endif %}">
+            {% if media %}
+                <picture class="bw-hero__picture">
+                    {% if mobileMedia %}<source media="(max-width: 767px)" srcset="{{ mobileMedia.url|sw_encode_url }}">{% endif %}
+                    <img src="{{ media.url|sw_encode_url }}" alt="{{ media.translated.alt|default('') }}" decoding="async">
+                </picture>
+            {% endif %}
             <div class="bw-campaign__content">
             {% if headline %}<h2 class="bw-campaign__headline">{{ headline }}</h2>{% endif %}
             {% if description %}<p class="bw-campaign__description">{{ description }}</p>{% endif %}

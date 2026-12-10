@@ -6,5 +6,9 @@
     <sw-entity-single-select entity="promotion"
         :label="$t('bwCms.promotion')" :value="element.config.promotionId.value"
         @update:value="updateField('promotionId', $event)" />
+    <sw-entity-single-select entity="media" :label="$t('bwCms.heroMedia')" :value="element.config.mediaId.value" @update:value="updateField('mediaId', $event)" />
+    <sw-entity-single-select entity="media" :label="$t('bwCms.heroMobileMedia')" :value="element.config.mobileMediaId.value" @update:value="updateField('mobileMediaId', $event)" />
+    <sw-single-select :label="$t('bwCms.heroAlignment')" :options="[{value:'left',label:$t('bwCms.heroLeft')},{value:'center',label:$t('bwCms.heroCenter')},{value:'right',label:$t('bwCms.heroRight')}]" :value="element.config.alignment.value" @update:value="updateField('alignment', $event)" />
+    <sw-single-select :label="$t('bwCms.heroOverlay')" :options="[{value:'light',label:$t('bwCms.heroLight')},{value:'medium',label:$t('bwCms.heroMedium')},{value:'dark',label:$t('bwCms.heroDark')}]" :value="element.config.overlay.value" @update:value="updateField('overlay', $event)" />
     <p>{{ $t('bwCms.promotionHelp') }}</p>
 </div>

@@ -7,7 +7,17 @@
     "link": "Internal link",
     "preview": "Campaign banner",
     "promotion": "Associated promotion (optional)",
-    "promotionHelp": "The banner follows the promotion dates, active status and sales channel. No promotion means always visible."
+    "promotionHelp": "The banner follows the promotion dates, active status and sales channel. No promotion means always visible.",
+    "heroMedia": "Desktop image",
+    "heroMobileMedia": "Mobile image",
+    "heroAlignment": "Text alignment",
+    "heroLeft": "Left",
+    "heroCenter": "Center",
+    "heroRight": "Right",
+    "heroOverlay": "Image overlay",
+    "heroLight": "Light",
+    "heroMedium": "Medium",
+    "heroDark": "Dark"
   },
   "bwShowcase": {
     "label": "BroWorld product showcase",

@@ -29,6 +29,10 @@ Shopware.Service('cmsService').registerCmsElement({
     previewComponent: 'sw-cms-el-preview-bw-campaign',
     defaultConfig: {
         promotionId: { source: 'static', value: null },
+        mediaId: { source: 'static', value: null },
+        mobileMediaId: { source: 'static', value: null },
+        alignment: { source: 'static', value: 'center' },
+        overlay: { source: 'static', value: 'medium' },
         headline: { source: 'static', value: '' },
         description: { source: 'static', value: '' },
         button: { source: 'static', value: '' },

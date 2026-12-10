@@ -17,7 +17,8 @@
     "app/storefront/src/scss/navigation.scss",
     "app/storefront/src/scss/editorial.scss",
     "app/storefront/src/scss/customizer.scss",
-    "app/storefront/src/scss/usp.scss"
+    "app/storefront/src/scss/usp.scss",
+    "app/storefront/src/scss/hero.scss"
   ],
   "script": [
     "@Storefront"
