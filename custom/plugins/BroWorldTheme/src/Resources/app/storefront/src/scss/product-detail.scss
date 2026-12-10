@@ -56,8 +56,6 @@
 .is-ctl-product .product-detail-tabs .tab-content { padding-block:1.25rem; }
 @media(min-width:992px) { .is-ctl-product .bw-detail-purchase { align-self:start; } }
 
-.is-ctl-product .bw-detail-media .gallery-slider-image-container,.is-ctl-product .bw-detail-media .gallery-slider-single-image { min-height:0!important; max-height:420px; }
-.is-ctl-product .bw-detail-media .gallery-slider-image { max-height:420px; width:100%; object-fit:contain; }
 .is-ctl-product .product-detail-delivery-information:not(:has(.delivery-information)) { display:none; }
 .is-ctl-product .product-detail-delivery-information .delivery-information:empty { display:none; }
 .is-ctl-product .bw-detail-offer { margin-bottom:.75rem; padding-bottom:.75rem; }

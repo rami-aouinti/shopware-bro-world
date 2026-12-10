@@ -7,3 +7,12 @@
         {{ block('page_checkout_finish_product_table') }}
     </div>
 {% endblock %}
+
+{# Keep the normal storefront ESI chrome throughout checkout. #}
+{% block base_esi_header %}
+    {{ render_esi(path('frontend.header', {headerParameters: headerParameters}), {ignore_errors:false}) }}
+{% endblock %}
+
+{% block base_esi_footer %}
+    {{ render_esi(path('frontend.footer', {footerParameters: footerParameters}), {ignore_errors:false}) }}
+{% endblock %}
