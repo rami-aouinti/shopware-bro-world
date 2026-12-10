@@ -15,7 +15,8 @@
     "app/storefront/src/scss/catalog.scss",
     "app/storefront/src/scss/product-detail.scss",
     "app/storefront/src/scss/navigation.scss",
-    "app/storefront/src/scss/editorial.scss"
+    "app/storefront/src/scss/editorial.scss",
+    "app/storefront/src/scss/customizer.scss"
   ],
   "script": [
     "@Storefront"
@@ -92,6 +93,61 @@
         },
         "type": "color",
         "value": "#ffffff",
+        "editable": true,
+        "scss": true
+      },
+      "bw-button-radius": {
+        "label": {
+          "en-GB": "Button corner radius (px)",
+          "de-DE": "Buttonradius (px)",
+          "fr-FR": "Rayon des boutons (px)"
+        },
+        "type": "number",
+        "value": 4,
+        "editable": true,
+        "scss": true
+      },
+      "bw-content-width": {
+        "label": {
+          "en-GB": "Maximum storefront width (px)",
+          "de-DE": "Maximale Shopbreite (px)",
+          "fr-FR": "Largeur maximale (px)"
+        },
+        "type": "number",
+        "value": 1440,
+        "editable": true,
+        "scss": true
+      },
+      "bw-header-layout": {
+        "label": {
+          "en-GB": "Header layout: 1 centered, 2 classic, 3 stacked",
+          "de-DE": "Header: 1 zentriert, 2 klassisch, 3 gestapelt",
+          "fr-FR": "En-tête : 1 centré, 2 classique, 3 superposé"
+        },
+        "type": "number",
+        "value": 1,
+        "editable": true,
+        "scss": true
+      },
+      "bw-card-layout": {
+        "label": {
+          "en-GB": "Product card: 1 framed, 2 minimal, 3 soft",
+          "de-DE": "Produktkarte: 1 Rahmen, 2 minimal, 3 weich",
+          "fr-FR": "Carte : 1 encadrée, 2 minimaliste, 3 douce"
+        },
+        "type": "number",
+        "value": 1,
+        "editable": true,
+        "scss": true
+      },
+      "bw-heading-style": {
+        "label": {
+          "en-GB": "Heading style: 1 editorial, 2 modern",
+          "de-DE": "Überschrift: 1 Editorial, 2 modern",
+          "fr-FR": "Titres : 1 éditorial, 2 moderne"
+        },
+        "type": "number",
+        "value": 1,
         "editable": true,
         "scss": true
       }
