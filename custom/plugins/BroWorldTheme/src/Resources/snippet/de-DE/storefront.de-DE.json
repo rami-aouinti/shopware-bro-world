@@ -2,6 +2,11 @@
   "broWorldTheme": {
     "brand": {
       "tagline": "Handel mit Stil"
+    },
+    "usp": {
+      "discover": "Entdecke unseren Shop",
+      "collections": "Kollektionen entdecken",
+      "account": "Dein Kundenkonto"
     }
   }
 }

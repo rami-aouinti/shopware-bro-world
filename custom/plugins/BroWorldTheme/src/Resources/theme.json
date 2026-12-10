@@ -16,7 +16,8 @@
     "app/storefront/src/scss/product-detail.scss",
     "app/storefront/src/scss/navigation.scss",
     "app/storefront/src/scss/editorial.scss",
-    "app/storefront/src/scss/customizer.scss"
+    "app/storefront/src/scss/customizer.scss",
+    "app/storefront/src/scss/usp.scss"
   ],
   "script": [
     "@Storefront"
@@ -150,6 +151,72 @@
         "value": 1,
         "editable": true,
         "scss": true
+      },
+      "bw-usp-enabled": {
+        "label": {
+          "en-GB": "USP bar: 1 enabled, 0 disabled",
+          "de-DE": "Vorteilsleiste: 1 an, 0 aus",
+          "fr-FR": "Barre avantages : 1 active, 0 inactive"
+        },
+        "type": "number",
+        "value": 1,
+        "editable": true,
+        "scss": false
+      },
+      "bw-usp-background": {
+        "label": {
+          "en-GB": "USP background",
+          "de-DE": "Vorteilsleiste Hintergrund",
+          "fr-FR": "Fond de la barre avantages"
+        },
+        "type": "color",
+        "value": "#dedbd2",
+        "editable": true,
+        "scss": true
+      },
+      "bw-usp-text-color": {
+        "label": {
+          "en-GB": "USP text color",
+          "de-DE": "Vorteilsleiste Textfarbe",
+          "fr-FR": "Couleur du texte avantages"
+        },
+        "type": "color",
+        "value": "#292d2a",
+        "editable": true,
+        "scss": true
+      },
+      "bw-usp-item-1": {
+        "label": {
+          "en-GB": "USP 1 (optional custom text)",
+          "de-DE": "Vorteil 1 (optionaler Text)",
+          "fr-FR": "Avantage 1 (texte facultatif)"
+        },
+        "type": "text",
+        "value": "",
+        "editable": true,
+        "scss": false
+      },
+      "bw-usp-item-2": {
+        "label": {
+          "en-GB": "USP 2 (optional custom text)",
+          "de-DE": "Vorteil 2 (optionaler Text)",
+          "fr-FR": "Avantage 2 (texte facultatif)"
+        },
+        "type": "text",
+        "value": "",
+        "editable": true,
+        "scss": false
+      },
+      "bw-usp-item-3": {
+        "label": {
+          "en-GB": "USP 3 (optional custom text)",
+          "de-DE": "Vorteil 3 (optionaler Text)",
+          "fr-FR": "Avantage 3 (texte facultatif)"
+        },
+        "type": "text",
+        "value": "",
+        "editable": true,
+        "scss": false
       }
     }
   }

@@ -1,5 +1,12 @@
 {% sw_extends '@Storefront/storefront/layout/header/header.html.twig' %}
 
+{% block layout_top_bar %}
+    {% if theme_config('bw-usp-enabled') == 1 %}
+        {% sw_include '@BroWorldTheme/storefront/layout/header/usp-bar.html.twig' %}
+    {% endif %}
+    {{ parent() }}
+{% endblock %}
+
 {% block layout_header_navigation %}
     <div class="bw-header-shell bw-editorial-header">
         {{ parent() }}

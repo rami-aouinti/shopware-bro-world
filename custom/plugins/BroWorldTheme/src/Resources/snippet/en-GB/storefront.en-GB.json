@@ -2,6 +2,11 @@
   "broWorldTheme": {
     "brand": {
       "tagline": "Commerce, curated"
+    },
+    "usp": {
+      "discover": "Discover our shop",
+      "collections": "Explore collections",
+      "account": "Your customer account"
     }
   }
 }
