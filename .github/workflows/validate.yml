@@ -7,3 +7,4 @@ jobs:
       - uses: actions/checkout@v4
       - run: for file in scripts/*.sh; do bash -n "$file"; done
       - run: docker compose config --quiet
+      - run: php custom/plugins/BroWorldTheme/tests/logo-palette.php
