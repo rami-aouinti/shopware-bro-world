@@ -1,0 +1,10 @@
+[Unit]
+Description=BroWorld Shopware bounded Messenger consumer
+After=docker.service
+Requires=docker.service
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/projects/shopware-bro-world
+ExecStart=/bin/bash scripts/production-worker.sh consumer
+TimeoutStartSec=240

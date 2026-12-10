@@ -1,0 +1,10 @@
+[Unit]
+Description=Run Shopware scheduled task dispatch
+
+[Timer]
+OnBootSec=45s
+OnUnitInactiveSec=30s
+Unit=shopware-scheduler.service
+
+[Install]
+WantedBy=timers.target

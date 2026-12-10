@@ -1,0 +1,10 @@
+[Unit]
+Description=Run bounded Shopware Messenger consumer
+
+[Timer]
+OnBootSec=30s
+OnUnitInactiveSec=15s
+Unit=shopware-messenger.service
+
+[Install]
+WantedBy=timers.target

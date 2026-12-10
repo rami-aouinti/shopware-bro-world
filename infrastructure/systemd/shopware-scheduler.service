@@ -1,0 +1,10 @@
+[Unit]
+Description=BroWorld Shopware scheduled task dispatch
+After=docker.service
+Requires=docker.service
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/projects/shopware-bro-world
+ExecStart=/bin/bash scripts/production-worker.sh scheduler
+TimeoutStartSec=60
