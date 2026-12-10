@@ -1,0 +1,3 @@
+# Phase 2.4 — Product detail refinement
+
+Consolidates previous detail-specific visual corrections into product-detail.scss. Native gallery and purchase slots retain IDs, inner blocks and slider options; offer data is grouped visually without altering price, stock, tax, configurator or checkout logic. Desktop 54/46 layout, compact offer spacing, neutral imagery and restrained borders. Existing CMS layout is preserved; product title stays in its configured CMS slot. No browser validation or production deployment performed. Validate gallery zoom/video, variants, prices, taxes, reviews, wishlist, cart and mobile with actual products before release.

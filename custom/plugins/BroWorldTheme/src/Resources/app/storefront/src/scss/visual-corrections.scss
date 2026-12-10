@@ -7,35 +7,3 @@
 .content-main .breadcrumb-link { text-decoration: none; color: #64748b; }
 .content-main .breadcrumb-link.is-active { color: var(--bw-ink); font-weight: 600; }
 .content-main .breadcrumb-placeholder { padding-inline: .35rem; }
-:is(.is-ctl-product,.is-act-detail) .cms-page {
-    max-width: min(var(--bw-content-width,1440px), 1280px);
-    margin-inline: auto;
-    background: #fff;
-    padding: clamp(1rem,2.4vw,2rem);
-}
-:is(.is-ctl-product,.is-act-detail) .cms-block-product-heading .cms-block-container { padding-block: 0 1rem !important; }
-:is(.is-ctl-product,.is-act-detail) .cms-block-gallery-buybox .cms-block-container { padding-block: 0 1.5rem !important; }
-:is(.is-ctl-product,.is-act-detail) .product-detail-name {
-    font-size: clamp(1.45rem,2.2vw,2rem);
-    line-height: 1.25;
-    letter-spacing: -.025em;
-    margin: 0 0 .75rem;
-    overflow-wrap: anywhere;
-}
-:is(.is-ctl-product,.is-act-detail) .cms-element-manufacturer-logo { font-size: .875rem; color: #64748b; }
-:is(.is-ctl-product,.is-act-detail) .product-detail-media { min-width: 0; }
-:is(.is-ctl-product,.is-act-detail) .gallery-slider-image-container,
-:is(.is-ctl-product,.is-act-detail) .gallery-slider-single-image { background: #f7f7f5; border-radius: 8px; }
-:is(.is-ctl-product,.is-act-detail) .gallery-slider-image { object-fit: contain; }
-:is(.is-ctl-product,.is-act-detail) .product-detail-buy { min-width: 0; }
-:is(.is-ctl-product,.is-act-detail) .product-detail-price { font-size: clamp(1.6rem,2.5vw,2.15rem); }
-:is(.is-ctl-product,.is-act-detail) .product-detail-tax-container { font-size: .8rem; }
-:is(.is-ctl-product,.is-act-detail) .product-detail-delivery-information { border-radius: 6px; padding: .65rem .85rem; margin-block: 1rem; }
-@media (min-width: 992px) {
-    :is(.is-ctl-product,.is-act-detail) .cms-block-gallery-buybox .product-detail-media { flex: 0 0 56%; max-width: 56%; }
-    :is(.is-ctl-product,.is-act-detail) .cms-block-gallery-buybox .product-detail-buy { flex: 0 0 44%; max-width: 44%; padding-inline-start: clamp(1rem,3vw,2.5rem); }
-}
-@media (max-width: 575.98px) {
-    :is(.is-ctl-product,.is-act-detail) .cms-page { padding: .75rem; }
-    :is(.is-ctl-product,.is-act-detail) .product-detail-buy { padding-top: 1rem; }
-}
