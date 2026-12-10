@@ -1,23 +1,27 @@
-// Listing toolbar and sidebar use Shopware's native listing AJAX and filter plugins.
-.cms-element-product-listing { padding: clamp(.85rem,2vw,1.5rem); }
-.bw-listing-toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .75rem; padding-bottom: .85rem; border-bottom: 1px solid var(--bw-line); margin-bottom: 1rem; }
-.bw-listing-count { font-size: .9rem; font-weight: 600; color: var(--bw-ink); }
-.bw-listing-sort { min-width: min(100%, 200px); }
-.bw-listing-sort .sorting { margin: 0; }
-.bw-listing-sort .sorting-select { width: 100%; }
-.bw-listing-pagination-top { margin-bottom: 1rem; }
-.bw-listing-pagination-top .pagination { margin-bottom: 0; }
-.bw-filter-heading { font-size: 1rem; font-weight: 650; color: var(--bw-ink); padding: .8rem 1rem; margin: 0; border-bottom: 1px solid var(--bw-line); }
-.cms-section-sidebar .cms-section-sidebar-sidebar-content { background: transparent; }
-.filter-panel.is--sidebar { background: #fff; border: 1px solid var(--bw-line); }
-.filter-panel.is--sidebar .filter-panel-item { margin: 0; }
-.filter-panel.is--sidebar .filter-panel-item-toggle { border: 0; border-bottom: 1px solid var(--bw-line); border-radius: 0; width: 100%; text-align: left; padding: .75rem 1rem; font-weight: 500; }
-.filter-panel.is--sidebar .filter-panel-item-dropdown { box-shadow: none; border-radius: 0; }
-.filter-panel.is--sidebar .filter-panel-active-container:not(:empty) { padding: .75rem; }
-.cms-element-product-listing .cms-listing-row { --bs-gutter-x: clamp(.75rem,1.5vw,1.25rem); --bs-gutter-y: clamp(.75rem,1.5vw,1.25rem); }
-.cms-element-product-listing .cms-listing-col { min-width: 0; }
-@media (max-width: 575.98px) {
-    .cms-element-product-listing { padding: .5rem; }
-    .bw-listing-toolbar { gap: .5rem; }
-    .bw-listing-sort { flex: 1 1 100%; }
+// Compact catalogue. Native listing pagination, filter state and AJAX remain intact.
+.cms-element-product-listing { padding:0; background:var(--bw-header,#fff); }
+.bw-listing-toolbar { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:.75rem; padding:0 0 .85rem; border-bottom:1px solid var(--bw-line); margin-bottom:1rem; }
+.bw-listing-count { font-size:.875rem; font-weight:550; color:var(--bw-card-muted,#64748b); }
+.bw-listing-sort { min-width:min(100%,190px); }
+.bw-listing-sort .sorting { margin:0; }
+.bw-listing-sort .sorting-select { width:100%; min-height:40px; border-radius:4px; background-color:var(--bw-header,#fff); color:var(--bw-ink); }
+.bw-filter-heading { font-size:1.05rem; font-weight:650; color:var(--bw-ink); padding:.75rem 0; margin:0; border-bottom:1px solid var(--bw-line); }
+.cms-section-sidebar .cms-section-sidebar-sidebar-content { background:transparent; min-width:0; }
+.cms-section-sidebar .cms-section-sidebar-main-content { min-width:0; }
+.filter-panel.is--sidebar { background:transparent; border:0; }
+.filter-panel.is--sidebar .filter-panel-item { margin:0; border-bottom:1px solid var(--bw-line); }
+.filter-panel.is--sidebar .filter-panel-item-toggle { border:0; border-radius:0; width:100%; text-align:left; padding:.7rem 0; font-size:.875rem; font-weight:600; background:transparent; color:var(--bw-ink); }
+.filter-panel.is--sidebar .filter-panel-item-dropdown { box-shadow:none; border-radius:0; padding:.5rem 0 .75rem; }
+.filter-panel.is--sidebar .filter-panel-active-container:not(:empty) { padding:.75rem 0; }
+.filter-panel .filter-multi-select-list-item { font-size:.85rem; }
+.filter-panel .filter-active { font-size:.75rem; border-radius:4px; }
+.cms-element-product-listing .cms-listing-row { --bs-gutter-x:clamp(.65rem,1.3vw,1.2rem); --bs-gutter-y:clamp(1rem,2vw,1.5rem); }
+.cms-element-product-listing .cms-listing-col { min-width:0; }
+.cms-element-product-listing .pagination { justify-content:center; flex-wrap:wrap; margin:1.5rem 0 .5rem; gap:.25rem; }
+.cms-element-product-listing .pagination .page-link { border-radius:4px; margin:0; min-width:36px; }
+@media(min-width:992px) {
+    .cms-section-sidebar:has(.cms-element-product-listing) > .row { --bs-gutter-x:clamp(1.25rem,3vw,2.5rem); }
+    .cms-section-sidebar:has(.cms-element-product-listing) > .row > .cms-section-sidebar-sidebar-content { flex:0 0 23%; max-width:23%; }
+    .cms-section-sidebar:has(.cms-element-product-listing) > .row > .cms-section-sidebar-main-content { flex:0 0 77%; max-width:77%; }
 }
+@media(max-width:575.98px) { .cms-element-product-listing { padding:.25rem 0; } .bw-listing-toolbar { gap:.5rem; } .bw-listing-sort { min-width:0; flex:1 1 150px; } }

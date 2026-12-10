@@ -7,15 +7,13 @@
             {{ block('element_product_listing_sorting') }}
         </div>
     </div>
-    <div class="bw-listing-pagination-top">
-        {{ block('element_product_listing_pagination_nav_top') }}
-    </div>
+
 {% endblock %}
 
 {% block element_product_listing_row %}
     {% set desktop = theme_config('bw-listing-columns') %}
     {% set mobile = theme_config('bw-listing-mobile-columns') %}
-    {% set desktopClass = desktop == 2 ? 'col-lg-6' : (desktop == 4 ? 'col-lg-3' : 'col-lg-4') %}
+    {% set desktopClass = desktop == 2 ? 'col-lg-6' : (desktop == 4 ? 'col-lg-4 col-xl-3' : 'col-lg-4') %}
     {% set mobileClass = mobile == 1 ? 'col-12' : 'col-6' %}
     {% set listingColumns = mobileClass ~ ' col-md-6 ' ~ desktopClass %}
     {{ parent() }}
