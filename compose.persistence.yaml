@@ -1,7 +1,15 @@
-# Candidate overlay: validate only until isolated runtime startup is tested.
+# Protected Strato runtime overlay; activate only via the documented cutover.
 services:
   shopware:
+    image: shopware-bro-world-persistence:${SHOPWARE_VERSION:-6.7.2.2}
+    environment:
+      SHOP_DOMAIN: localhost
     volumes:
+      - type: bind
+        source: ./.production/storage/.env
+        target: /var/www/html/.env
+        bind:
+          create_host_path: false
       - type: bind
         source: ./.production/storage/.env.local
         target: /var/www/html/.env.local
