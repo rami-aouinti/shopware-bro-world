@@ -9,7 +9,8 @@
   "style": [
     "app/storefront/src/scss/overrides.scss",
     "@Storefront",
-    "app/storefront/src/scss/base.scss"
+    "app/storefront/src/scss/base.scss",
+    "app/storefront/src/scss/premium.scss"
   ],
   "script": [
     "@Storefront"
@@ -23,7 +24,7 @@
   "config": {
     "fields": {
       "sw-color-brand-primary": {
-        "value": "#183e46"
+        "value": "#4f46e5"
       },
       "bw-card-radius": {
         "label": {
@@ -41,7 +42,18 @@
           "de-DE": "Akzentfarbe"
         },
         "type": "color",
-        "value": "#176b60",
+        "value": "#0d9488",
+        "editable": true,
+        "scss": true
+      },
+      "bw-ink-color": {
+        "label": {
+          "en-GB": "Text color",
+          "de-DE": "Textfarbe",
+          "fr-FR": "Couleur du texte"
+        },
+        "type": "color",
+        "value": "#111827",
         "editable": true,
         "scss": true
       }
