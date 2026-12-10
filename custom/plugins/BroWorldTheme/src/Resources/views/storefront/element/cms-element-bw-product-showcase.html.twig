@@ -1,15 +1,32 @@
 {% block element_bw_product_showcase %}
     {% if element.data.products.elements is not empty %}
-        <section class="bw-showcase">
+        <section class="bw-showcase cms-element-product-slider">
             {% if element.config.title.value %}
                 <div class="bw-showcase__heading">
                     <h2 class="bw-showcase__title">{{ element.config.title.value }}</h2>
                 </div>
             {% endif %}
-            <div class="bw-showcase__grid">
-                {% for product in element.data.products.elements %}
-                    {% sw_include '@Storefront/storefront/component/product/card/box.html.twig' with {product: product, layout: 'standard', displayMode: 'standard'} %}
-                {% endfor %}
+            {% set sliderOptions = {
+                productboxMinWidth: '210px',
+                slider: {controls: true, nav: false, mouseDrag: true, autoplay: false, speed: 300, ariaLive: true, gutter: 16, loop: false, rewind: false}
+            } %}
+            <div class="base-slider product-slider has-nav has-nav-inside bw-showcase-slider"
+                 data-product-slider="true"
+                 data-product-slider-options="{{ sliderOptions|json_encode|escape('html_attr') }}"
+                 role="region" aria-label="{{ 'component.cms.productGallery.ariaLabel'|trans({'%total%': element.data.products.elements|length})|striptags }}" tabindex="0">
+                <div class="product-slider-container" data-product-slider-container="true">
+                    {% for product in element.data.products.elements %}
+                        <div class="product-slider-item">
+                            {% sw_include '@Storefront/storefront/component/product/card/box.html.twig' with {product: product, layout: 'standard', displayMode: 'standard'} %}
+                        </div>
+                    {% endfor %}
+                </div>
+                <div class="product-slider-controls-container">
+                    <div class="base-slider-controls" data-product-slider-controls="true">
+                        <button type="button" class="base-slider-controls-prev product-slider-controls-prev is-nav-prev-inside" aria-label="{{ 'general.previous'|trans|striptags }}">{% sw_icon 'arrow-head-left' %}</button>
+                        <button type="button" class="base-slider-controls-next product-slider-controls-next is-nav-next-inside" aria-label="{{ 'general.next'|trans|striptags }}">{% sw_icon 'arrow-head-right' %}</button>
+                    </div>
+                </div>
             </div>
         </section>
     {% endif %}

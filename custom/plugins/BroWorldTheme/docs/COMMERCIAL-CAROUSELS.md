@@ -1,0 +1,3 @@
+# Phase 2.6 — Commercial carousels
+
+The existing configurable CMS showcase uses Shopware's native ProductSlider plugin, with real selected products, previous/next controls, drag interaction, no autoplay and no extra JS dependency. Fallback horizontal scrolling is provided before slider initialization. Existing CMS title and product selection remain unchanged. Other native product sliders are not replaced. Validate actual initialization, item widths, keyboard controls, disabled arrows, wishlist/cart and multiple independent showcases on desktop/mobile. No production deployment or browser tests performed.
