@@ -1,6 +1,6 @@
 // Homepage composition using the shared Material tokens.
 .bw-home-commerce { padding-block:1rem 2rem; }
-.bw-commerce-hero-panel { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.15fr); gap:2rem; align-items:center; background:var(--bw-surface); border:1px solid var(--bw-line); border-radius:var(--bw-material-radius-large); padding:clamp(1.25rem,3vw,2.5rem); }
+.bw-commerce-hero-panel { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.15fr); gap:2rem; align-items:center; background:var(--bw-surface); border:1px solid var(--bw-line); border-radius:var(--bw-panel-radius); padding:clamp(1.25rem,3vw,2.5rem); }
 .bw-commerce-hero-copy { max-width:32rem; min-width:0; }
 .bw-commerce-eyebrow { font-size:var(--bw-material-text-xs); font-weight:var(--bw-material-weight); letter-spacing:.08em; text-transform:uppercase; color:var(--bw-primary); }
 .bw-commerce-hero h1 { font-size:clamp(1.8rem,3vw,3rem); color:var(--bw-ink); line-height:1.13; letter-spacing:-.035em; margin:.65rem 0 .85rem; font-weight:700; }
@@ -15,7 +15,7 @@
 .bw-home-products { padding-block:1rem 2rem; }
 .bw-home-product-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:1rem; }
 .bw-home-product { min-width:0; }
-.bw-home-product .product-box { @include bw-material-panel; height:100%; }
-.bw-home-product .product-box .card-body { padding:.75rem; height:auto; }
+.bw-home-product .product-box { height:100%; }
+
 @media(max-width:991.98px) { .bw-commerce-hero-panel { grid-template-columns:1fr; gap:1rem; } .bw-home-product-grid { grid-template-columns:repeat(3,minmax(0,1fr)); } }
-@media(max-width:575.98px) { .bw-home-product-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:.6rem; } .bw-commerce-hero-products { gap:.4rem; } .bw-commerce-hero-product { padding:.35rem; } .bw-home-product .product-box .card-body { padding:.45rem; } }
+@media(max-width:575.98px) { .bw-home-product-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:.6rem; } .bw-commerce-hero-products { gap:.4rem; } .bw-commerce-hero-product { padding:.35rem; } }

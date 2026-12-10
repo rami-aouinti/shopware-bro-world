@@ -21,7 +21,7 @@
 .footer-main .footer-link, .footer-main .footer-contact { font-size: .875rem; line-height: 1.6; }
 .bw-footer-methods { border-top: 1px solid var(--bw-line); padding-block: 1rem; }
 .bw-footer-methods .footer-logos { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .75rem; margin: 0; }
-.bw-footer-methods .footer-logo { margin: 0; padding: .35rem .65rem; background: #fff; border: 1px solid var(--bw-line); border-radius: 6px; }
+.bw-footer-methods .footer-logo { margin: 0; padding: .35rem .65rem; background: var(--bw-media-bg); border: 1px solid var(--bw-line); border-radius: var(--bw-panel-radius); }
 .bw-footer-methods .footer-logo-image { max-width: 72px; max-height: 30px; object-fit: contain; }
 .footer-main .footer-bottom { background: var(--bw-footer-bg); border-top: 1px solid var(--bw-line); color: var(--bw-footer-ink); padding-block: 1rem; }
 .footer-main .footer-vat, .footer-main .footer-copyright { font-size: .75rem; }
