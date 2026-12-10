@@ -1,0 +1,3 @@
+# Phase 2.5 — Visual mega menu
+
+Uses existing native navigation hierarchy and native link behavior. First-level page categories display their actual associated media when loaded and available; categories without media remain text-only. Native parent-category teaser, folder and external links, recursion, close control and mobile offcanvas remain intact. No additional queries, placeholder imagery or JS. Responsive desktop grid and keyboard focus styles. Verify actual category media association, dropdown sizing, keyboard navigation, links and mobile on the next release. Browser validation not performed.
