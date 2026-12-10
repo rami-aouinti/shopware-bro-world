@@ -74,7 +74,9 @@ html[data-bw-appearance="dark"]:has(body.bw-appearance-enabled) { @include bw-da
     --bw-buy-hover: #{darken($sw-color-brand-primary, 8%)};
     --bw-buy-ink: #{color-contrast($sw-color-brand-primary)};
 }
-body :is(.btn-buy,.bw-card-purchase .btn-primary,form[data-add-to-cart] button[type="submit"]) {
+body .btn-buy,
+body .bw-card-purchase .btn-primary,
+body form[data-add-to-cart] button[type="submit"] {
     --bs-btn-bg:var(--bw-buy-bg);
     --bs-btn-border-color:var(--bw-buy-bg);
     --bs-btn-color:var(--bw-buy-ink);
@@ -91,7 +93,12 @@ body :is(.btn-buy,.bw-card-purchase .btn-primary,form[data-add-to-cart] button[t
     border-color:var(--bw-buy-bg);
     color:var(--bw-buy-ink);
 }
-body :is(.btn-buy,.bw-card-purchase .btn-primary,form[data-add-to-cart] button[type="submit"]):is(:hover,:active):not(:disabled):not(.disabled) {
+body .btn-buy:hover:not(:disabled):not(.disabled),
+body .btn-buy:active:not(:disabled):not(.disabled),
+body .bw-card-purchase .btn-primary:hover:not(:disabled):not(.disabled),
+body .bw-card-purchase .btn-primary:active:not(:disabled):not(.disabled),
+body form[data-add-to-cart] button[type="submit"]:hover:not(:disabled):not(.disabled),
+body form[data-add-to-cart] button[type="submit"]:active:not(:disabled):not(.disabled) {
     background-color:var(--bw-buy-hover);
     border-color:var(--bw-buy-hover);
     color:var(--bw-buy-ink);
