@@ -1,0 +1,26 @@
+ARG SHOPWARE_VERSION=6.7.2.2
+FROM dockware/shopware:${SHOPWARE_VERSION}
+
+# Preserve the upstream image's configured user and entrypoint.
+# Dockware already uses sudo for the same extraction at startup.
+RUN set -eux; \
+    cd /var/www/html; \
+    if [ -f shopware.tar.zst ]; then \
+        sudo zstd -d shopware.tar.zst -o /tmp/broworld-shopware.tar; \
+        sudo tar -xf /tmp/broworld-shopware.tar -C /var/www/html; \
+        sudo rm /tmp/broworld-shopware.tar shopware.tar.zst; \
+        sudo chown -R 33:33 /var/www/html; \
+    fi; \
+    test -f vendor/autoload.php; \
+    test -f public/index.php; \
+    test ! -e shopware.tar.zst
+
+# Build context is generated exclusively from tracked plugin sources and validated CI assets.
+COPY --chown=33:33 runtime/ /var/www/html/
+ARG RELEASE_SHA
+LABEL org.opencontainers.image.revision=$RELEASE_SHA
+LABEL org.opencontainers.image.source="https://github.com/rami-aouinti/shopware-bro-world"
+RUN set -eu; cd /var/www/html; \
+    test -f custom/plugins/BroWorldErpConnector/composer.json; \
+    test -n "$(find public/bundles -type f -name '*.js' -print -quit)"; \
+    test -n "$(find vendor/shopware/storefront/Resources/app/storefront/dist/storefront -type f -name '*.js' -print -quit)"
