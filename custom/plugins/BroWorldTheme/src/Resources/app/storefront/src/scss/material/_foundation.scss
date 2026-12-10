@@ -2,7 +2,6 @@
     --bw-material-elevation: #{$bw-md-card-box-shadow};
     --bw-material-button-shadow: #{$bw-md-btn-shadow};
     --bw-material-button-hover-shadow: #{$bw-md-btn-shadow-hover};
-    --bw-material-radius: #{$bw-md-border-radius-lg};
     --bw-material-radius-large: #{$bw-md-border-radius-xl};
     --bw-material-text-sm: #{$bw-md-font-size-sm};
     --bw-material-text-xs: #{$bw-md-font-size-xs};
@@ -10,9 +9,5 @@
 }
 body { line-height:$bw-md-line-height-base; }
 
-:root {
-    --bw-control-radius: #{$bw-md-border-radius-md};
-    --bw-panel-radius: #{$bw-md-border-radius-lg};
-}
 .bw-home-section-heading h2,.bw-account-section-heading h1,.bw-checkout-heading h1 { line-height:1.25; letter-spacing:-.02em; }
 .bw-home-section-heading p,.bw-auth .form-label,.bw-account-shell .form-label { line-height:$bw-md-line-height-md; }

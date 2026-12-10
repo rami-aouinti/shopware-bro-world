@@ -1,7 +1,7 @@
 // Address forms and asynchronously loaded order details; native IDs and handlers remain.
 .account .bw-address-editor { max-width:860px; }
-.account .bw-address-editor > .card { @include bw-material-panel; box-shadow:0 2px 6px rgba(0,0,0,.045); }
-.account .bw-address-editor > .card > .card-body { padding:clamp(1rem,2.5vw,1.5rem); }
+.account .bw-address-editor > .card { @include bw-material-panel; }
+.account .bw-address-editor > .card > .card-body { padding:var(--bw-material-panel-padding-responsive); }
 .bw-address-editor .bw-address-editor-personal,.bw-address-editor .bw-address-editor-location { min-width:0; }
 .bw-address-editor .bw-address-editor-location { border-top:1px solid var(--bw-line); padding-top:1rem; margin-top:.75rem; }
 .bw-address-editor .form-label { margin-bottom:.35rem; font-size:.85rem; }

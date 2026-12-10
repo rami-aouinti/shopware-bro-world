@@ -12,7 +12,9 @@
     --bw-header: #171e29;
     --bw-surface: #202936;
     --bw-line: #394554;
-    --bw-material-elevation: 0 4px 12px rgba(0,0,0,.24);
+    @if $bw-material-elevation == 0 { --bw-material-elevation: none; }
+    @else if $bw-material-elevation == 2 { --bw-material-elevation: 0 6px 16px rgba(0,0,0,.36); }
+    @else { --bw-material-elevation: 0 4px 12px rgba(0,0,0,.24); }
     --bw-material-button-shadow: 0 2px 5px rgba(0,0,0,.2);
     --bw-material-button-hover-shadow: 0 3px 8px rgba(0,0,0,.3);
     --bw-shadow: 0 8px 28px rgba(0,0,0,.3);
@@ -54,6 +56,10 @@
     .bw-commerce-hero-image { background:#f5f6f8; border-radius:var(--bw-material-radius); }
     .bw-material-drawer-header .offcanvas-close { color:var(--bw-ink); background:var(--bw-surface); }
     .pagination .page-item.active .page-link { background:#174a85; color:#fff; border-color:#174a85; }
+    .bw-account-shell .bw-account-avatar { background:#174a85; color:#fff; }
+    .bw-auth-recovery > .card,.bw-checkout-existing,.bw-account-shortcut,.bw-saved-addresses,.bw-profile-danger {
+        background:var(--bw-card-bg); color:var(--bw-ink); border-color:var(--bw-line);
+    }
     .bw-campaign__cta {background:#fff;color:#17231d;border-color:#fff;}
     :where(a,button,input,select):focus-visible {outline-color:#93c5fd;}
 }

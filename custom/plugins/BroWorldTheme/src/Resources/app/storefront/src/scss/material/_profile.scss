@@ -2,12 +2,11 @@
 .account.bw-account-shell { grid-template-columns:minmax(210px,250px) minmax(0,1fr); gap:clamp(1rem,2vw,1.5rem); }
 .bw-account-shell > .bw-account-main { min-width:0; }
 .bw-account-shell .bw-account-identity { padding:1rem; }
-.bw-account-shell .bw-account-avatar { background:#174a85; color:#fff; }
 .bw-profile-heading { margin-bottom:1rem; padding-bottom:.85rem; }
 .bw-profile-settings { display:grid; gap:1rem; max-width:860px; }
 .bw-profile-settings > section { min-width:0; }
-.account .bw-profile-settings .card { @include bw-material-panel; box-shadow:0 2px 6px rgba(0,0,0,.045); margin:0!important; }
-.account .bw-profile-settings .card-body { padding:clamp(1rem,2vw,1.5rem); min-width:0; }
+.account .bw-profile-settings .card { @include bw-material-panel; margin:0!important; }
+.account .bw-profile-settings .card-body { padding:var(--bw-material-panel-padding-responsive); min-width:0; }
 .account .bw-profile-settings .card-title { font-size:1.05rem; font-weight:var(--bw-material-weight); padding-bottom:.75rem; border-bottom:1px solid var(--bw-line); margin:0 0 1rem; }
 .bw-profile-settings .form-label { font-size:.85rem; margin-bottom:.35rem; }
 .bw-profile-settings .form-control,.bw-profile-settings .form-select { width:100%; min-height:44px; }

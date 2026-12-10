@@ -1,12 +1,12 @@
 // Customer surfaces use the Material foundation, not Vuetify markup.
 .bw-material-checkout-summary,.checkout .checkout-product-table,.checkout .checkout-card,
 .checkout .confirm-address .card,.checkout .confirm-payment-shipping .card,
-.bw-empty-cart,.bw-auth .login-card,.bw-auth .register-card,
+.bw-empty-cart,
 .bw-account-shell .account-menu-inner,.bw-account-dashboard-grid .account-overview-card .card,
 .bw-address-book-manager .card,.bw-order-list > .order-table {
     @include bw-material-panel;
 }
-.bw-material-checkout-summary { padding:clamp(1rem,2vw,1.5rem); }
+.bw-material-checkout-summary { padding:var(--bw-material-panel-padding-responsive); }
 .bw-material-checkout-summary .checkout-aside-summary { background:transparent; }
 .bw-checkout-progress { padding:.85rem 1rem; border:1px solid var(--bw-line); border-radius:var(--bw-material-radius); background:var(--bw-card-bg); }
 .bw-checkout-progress li[aria-current=step] .bw-step-number { background:var(--bw-surface); font-weight:700; }
@@ -30,8 +30,8 @@
 .checkout .bw-checkout-layout > :is(.checkout-main,.checkout-aside,.checkout-additional) { width:auto; max-width:none; min-width:0; margin:0; padding:0; flex:none; }
 .checkout .bw-checkout-layout > .checkout-additional { grid-column:1; }
 .checkout .bw-checkout-layout > .checkout-aside { grid-column:1; }
-.checkout .checkout-card,.checkout .checkout-product-table,.checkout .bw-material-checkout-summary { box-shadow:0 2px 6px rgba(0,0,0,.045); background:var(--bw-card-bg); }
-.checkout .checkout-card > .card-body { padding:1rem 1.15rem; min-width:0; font-size:.875rem; line-height:1.55; }
+.checkout .checkout-card,.checkout .checkout-product-table,.checkout .bw-material-checkout-summary { box-shadow:var(--bw-material-elevation); background:var(--bw-card-bg); }
+.checkout .checkout-card > .card-body { padding:var(--bw-material-panel-padding-responsive); min-width:0; font-size:.875rem; line-height:1.55; }
 .checkout .checkout-card .card-title { font-size:1rem; line-height:1.35; margin:0 0 .75rem; padding:0 0 .65rem; border-bottom:1px solid var(--bw-line); }
 .checkout .checkout-card .card-body p { margin-bottom:.65rem; }
 .checkout .checkout-card .card-body p:last-child { margin-bottom:0; }
@@ -47,7 +47,6 @@
 .checkout .confirm-tos .revocation-notice { margin-bottom:.75rem; }
 .checkout .checkout-product-table { margin-bottom:0; }
 .checkout .checkout-product-table .line-item { margin-bottom:0; padding-block:.8rem; }
-.checkout .bw-material-order-finish { gap:1rem; }
 .checkout .bw-material-order-finish .checkout-card { margin-bottom:0; }
 .checkout .bw-material-order-finish .finish-info { --bs-gutter-x:1rem; --bs-gutter-y:1rem; margin-bottom:0; }
 .checkout .bw-material-order-finish .finish-content { padding:0; margin:0; }
@@ -60,4 +59,4 @@
     .checkout .bw-checkout-layout > .checkout-aside { grid-column:2; grid-row:1; align-self:start; position:sticky; top:1rem; }
     .checkout .bw-checkout-layout > .checkout-additional { grid-column:1; }
 }
-@media(max-width:575.98px) { .checkout .checkout-card > .card-body { padding:.85rem; } .checkout .bw-checkout-layout { gap:.85rem; } }
+@media(max-width:575.98px) { .checkout .bw-checkout-layout { gap:.85rem; } }

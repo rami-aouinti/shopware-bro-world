@@ -1,5 +1,5 @@
 // Unified account navigation, dashboard, address book and order history.
-.bw-account-shell .account-menu-inner { box-shadow:0 2px 6px rgba(0,0,0,.045); }
+.bw-account-shell .account-menu-inner { box-shadow:var(--bw-material-elevation); }
 .bw-account-shell .bw-account-navigation { padding:.5rem; gap:.2rem; }
 .bw-account-shell .bw-account-navigation .account-aside-item { border:0; border-radius:var(--bw-material-radius); padding:.75rem; min-height:44px; display:flex; align-items:center; font-weight:500; text-decoration:none; }
 .bw-account-shell .bw-account-navigation .account-aside-item.is-active { box-shadow:none; background:var(--bw-surface); color:var(--bw-primary); font-weight:700; border-inline-start:3px solid var(--bw-primary); }
@@ -10,8 +10,8 @@
 .bw-account-shortcut { @include bw-material-panel; display:flex; align-items:center; justify-content:space-between; gap:.5rem; padding:.9rem; color:var(--bw-ink); text-decoration:none; font-size:.875rem; font-weight:600; box-shadow:none; }
 .bw-account-shortcut:hover { border-color:var(--bw-primary); color:var(--bw-primary); }
 .bw-account-dashboard-grid { gap:1rem; grid-template-columns:minmax(0,1fr); }
-.bw-account-dashboard-grid .account-overview-card .card { box-shadow:0 2px 6px rgba(0,0,0,.045); margin:0; }
-.bw-account-dashboard-grid .card-body { padding:1.1rem 1.25rem; min-width:0; }
+.bw-account-dashboard-grid .account-overview-card .card { box-shadow:var(--bw-material-elevation); margin:0; }
+.bw-account-dashboard-grid .card-body { padding:var(--bw-material-panel-padding-responsive); min-width:0; }
 .bw-account-dashboard-grid .card-body p { font-size:.875rem; overflow-wrap:anywhere; margin-bottom:.6rem; }
 .bw-account-dashboard-grid .card-title { font-size:1.05rem; margin-bottom:.85rem; }
 .bw-account-dashboard-grid .card-actions { display:flex; flex-wrap:wrap; gap:.5rem; }
@@ -25,7 +25,7 @@
 .bw-address-book-manager .address-manager-select-address { border-radius:var(--bw-material-radius); background:var(--bw-card-bg); border-color:var(--bw-line)!important; font-size:.875rem; }
 .bw-address-book-manager .address-manager-select-address .dropdown > button { min-width:36px; min-height:36px; color:var(--bw-ink); }
 .bw-address-book-manager .address-item-default-badge { font-size:.72rem!important; padding:.3rem .6rem!important; background:var(--bw-surface)!important; color:var(--bw-ink)!important; white-space:normal; text-align:center; }
-.bw-order-list > .order-table { box-shadow:0 2px 6px rgba(0,0,0,.045); }
+.bw-order-list > .order-table { box-shadow:var(--bw-material-elevation); }
 .bw-order-list .order-item-header,.bw-account-dashboard-order .order-item-header { padding:1rem; background:var(--bw-surface); border-radius:var(--bw-material-radius) var(--bw-material-radius) 0 0; }
 .bw-account-shell .bw-order-heading { display:grid; gap:.35rem; min-width:0; }
 .bw-account-shell .bw-order-heading h3 { font-size:.9rem; line-height:1.4; }
@@ -40,4 +40,4 @@
 .bw-account-shell .order-table .line-item-label { font-size:.875rem; overflow-wrap:anywhere; }
 @media(min-width:1200px) { .bw-account-dashboard-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .bw-account-dashboard-profile,.bw-account-dashboard-newsletter { grid-column:1 / -1; } }
 @media(max-width:991.98px) { .bw-account-shell .bw-account-navigation { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); } .bw-account-shell .bw-account-navigation .account-aside-item { width:100%; } }
-@media(max-width:575.98px) { .bw-account-shortcuts { grid-template-columns:minmax(0,1fr); gap:.5rem; } .bw-address-book-manager .address-manager-list-base > .d-flex { flex-wrap:wrap; } .bw-address-book-manager .address-manager-list-base > .d-flex > * { width:100%; } .bw-account-dashboard-grid .card-body { padding:1rem; } }
+@media(max-width:575.98px) { .bw-account-shortcuts { grid-template-columns:minmax(0,1fr); gap:.5rem; } .bw-address-book-manager .address-manager-list-base > .d-flex { flex-wrap:wrap; } .bw-address-book-manager .address-manager-list-base > .d-flex > * { width:100%; } }
