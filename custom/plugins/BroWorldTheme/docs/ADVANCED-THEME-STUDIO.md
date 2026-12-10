@@ -1,0 +1,3 @@
+# Advanced Theme Studio
+
+Editable palette colors, native layout settings and explicit target selection. Save uses Shopware 6.7 themeService.updateTheme with reset=false and validate=true, only whitelisted studio fields, no assignment changes. Theme viewer/editor ACL checked. Presets compile as before; editing a color switches to custom mode. Export includes layout. Preview remains schematic and layout options are not visually simulated. Native API integration and compilation require CI and browser validation. Test with an unassigned theme before using production; save may trigger compilation. UI currently English.
