@@ -1,0 +1,3 @@
+# Homepage refinement
+
+Home route only: hides redundant breadcrumb, preserves assigned CMS page and adds up to six active visible first-level page categories after CMS content. NavigationLoader uses sales-channel navigation rather than direct database queries. Uses existing category media with native thumbnails and letter placeholders when absent. Set category images in Shopware and configure campaigns/showcases in Shopping Experiences; no demo images, CMS assignments or invented product rankings are introduced. Category section may be disabled in theme configuration. Validate PHP DI, Twig, theme compilation and desktop/mobile rendering. No production deployment or browser tests performed.

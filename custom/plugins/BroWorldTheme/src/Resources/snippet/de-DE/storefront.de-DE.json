@@ -22,6 +22,10 @@
       "system": "System",
       "light": "Hell",
       "dark": "Dunkel"
+    },
+    "home": {
+      "categories": "Nach Kategorie einkaufen",
+      "discover": "Entdecke unsere Kollektionen"
     }
   }
 }

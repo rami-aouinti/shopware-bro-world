@@ -22,6 +22,10 @@
       "system": "System",
       "light": "Light",
       "dark": "Dark"
+    },
+    "home": {
+      "categories": "Shop by category",
+      "discover": "Explore our collections"
     }
   }
 }

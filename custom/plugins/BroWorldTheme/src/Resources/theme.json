@@ -24,6 +24,7 @@
     "app/storefront/src/scss/footer.scss",
     "app/storefront/src/scss/checkout.scss",
     "app/storefront/src/scss/account.scss",
+    "app/storefront/src/scss/homepage.scss",
     "app/storefront/src/scss/dark-mode.scss"
   ],
   "script": [
@@ -340,6 +341,17 @@
           "en-GB": "Appearance switch (1 enabled, 0 disabled)",
           "de-DE": "Darstellungswechsel (1 an, 0 aus)",
           "fr-FR": "Choix de l’apparence (1 actif, 0 inactif)"
+        },
+        "type": "number",
+        "value": 1,
+        "editable": true,
+        "scss": false
+      },
+      "bw-home-categories": {
+        "label": {
+          "en-GB": "Homepage category discovery (1 enabled, 0 disabled)",
+          "de-DE": "Kategorieübersicht Startseite (1 an, 0 aus)",
+          "fr-FR": "Catégories sur l’accueil (1 actif, 0 inactif)"
         },
         "type": "number",
         "value": 1,

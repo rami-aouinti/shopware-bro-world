@@ -9,5 +9,6 @@
             <tag name="shopware.cms.data_resolver"/>
         </service>
         <service id="BroWorldTheme\Subscriber\CampaignCacheSubscriber"/>
+        <service id="BroWorldTheme\Subscriber\HomepageCategoriesSubscriber"/>
     </services>
 </container>

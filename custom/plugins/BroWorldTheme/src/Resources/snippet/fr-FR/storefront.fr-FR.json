@@ -22,6 +22,10 @@
       "system": "Système",
       "light": "Clair",
       "dark": "Sombre"
+    },
+    "home": {
+      "categories": "Acheter par catégorie",
+      "discover": "Explorez nos collections"
     }
   }
 }

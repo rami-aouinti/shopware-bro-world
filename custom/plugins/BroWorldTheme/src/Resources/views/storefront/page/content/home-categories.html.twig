@@ -1,0 +1,24 @@
+<section class="bw-home-categories container" aria-labelledby="bw-home-category-title">
+    <div class="bw-home-section-heading">
+        <h2 id="bw-home-category-title">{{ 'broWorldTheme.home.categories'|trans }}</h2>
+        <p>{{ 'broWorldTheme.home.discover'|trans }}</p>
+    </div>
+    <div class="bw-home-category-grid">
+        {% for category in categories %}
+            <a class="bw-home-category" href="{{ seoUrl('frontend.navigation.page', {navigationId: category.id}) }}">
+                <div class="bw-home-category-media">
+                    {% if category.media %}
+                        {% sw_thumbnails 'bw-home-category-image' with {
+                            media: category.media,
+                            sizes: {default: '320px', xs: '180px'},
+                            attributes: {class: 'bw-home-category-image', alt: '', loading: 'lazy', decoding: 'async'}
+                        } %}
+                    {% else %}
+                        <span class="bw-home-category-placeholder" aria-hidden="true">{{ category.translated.name|first|upper }}</span>
+                    {% endif %}
+                </div>
+                <span class="bw-home-category-label">{{ category.translated.name }} <span aria-hidden="true">→</span></span>
+            </a>
+        {% endfor %}
+    </div>
+</section>
