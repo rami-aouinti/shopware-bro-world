@@ -8,8 +8,19 @@
 
 {% block cms_content %}
     {% if app.request.attributes.get('_route') == 'frontend.home.page' %}
-        <div class="bw-home">
-            {{ parent() }}
+        <div class="bw-home{% if theme_config('bw-home-commerce') == 1 %} bw-home-commerce{% endif %}">
+            {% if theme_config('bw-home-commerce') == 1 %}
+                {% sw_include '@BroWorldTheme/storefront/page/content/home-hero.html.twig' %}
+                {% if theme_config('bw-home-categories') == 1 and page.extensions.bwHomeCategories.items|default([])|length %}
+                    {% sw_include '@BroWorldTheme/storefront/page/content/home-categories.html.twig' with {categories: page.extensions.bwHomeCategories.items} %}
+                {% endif %}
+                {% if page.extensions.bwHomeProducts.items|default([])|length %}
+                    {% sw_include '@BroWorldTheme/storefront/page/content/home-products.html.twig' with {products: page.extensions.bwHomeProducts.items} %}
+                {% endif %}
+            {% endif %}
+            {% if theme_config('bw-home-commerce') != 1 or theme_config('bw-home-keep-cms') == 1 %}
+                {{ parent() }}
+            {% endif %}
         </div>
     {% else %}
         {{ parent() }}

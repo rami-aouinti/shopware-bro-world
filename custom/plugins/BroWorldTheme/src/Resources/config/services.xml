@@ -11,6 +11,7 @@
         <service id="BroWorldTheme\Subscriber\CampaignCacheSubscriber"/>
         <service id="BroWorldTheme\Subscriber\HomepageCategoriesSubscriber">
             <argument type="service" id="Shopware\Core\Content\Category\Service\NavigationLoader"/>
+            <argument type="service" id="sales_channel.product.repository"/>
         </service>
     </services>
 </container>

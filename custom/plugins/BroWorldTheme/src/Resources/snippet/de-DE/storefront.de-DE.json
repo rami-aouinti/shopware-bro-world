@@ -28,7 +28,12 @@
     },
     "home": {
       "categories": "Nach Kategorie einkaufen",
-      "discover": "Entdecke unsere Kollektionen"
+      "discover": "Entdecke unsere Kollektionen",
+      "heroTitle": "Entdecke dein neues Lieblingsprodukt",
+      "heroDescription": "Entdecke unsere Kollektionen und Produkte aus unserem Sortiment.",
+      "shopNow": "Zum Shop",
+      "recentTitle": "Neu im Sortiment",
+      "recentDescription": "Entdecke die neuesten Produkte in unserem Sortiment."
     },
     "checkout": {
       "progress": "Bestellfortschritt",
