@@ -1,0 +1,3 @@
+# Appearance mode
+
+Enable/disable `bw-dark-mode-enabled` in native theme settings. The header select supports light, dark and system, stores the choice locally, and synchronizes tabs and system changes. CSS uses :has (modern browsers); system CSS fallback applies before JS. Inline script requires the storefront CSP to permit it; if blocked, only system CSS fallback works. Product images keep light neutral backgrounds. The dark palette is fixed and independent of named light palettes. Native checkout and account functionality is unchanged. Check compiled SCSS, CSP, header action sizing, mobile, minimal checkout header, dropdowns, alerts, third-party payment widgets and contrast. No live validation performed.

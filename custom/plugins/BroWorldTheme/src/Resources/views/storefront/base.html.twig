@@ -1,0 +1,35 @@
+{% sw_extends '@Storefront/storefront/base.html.twig' %}
+
+{% block base_body_classes %}{{ parent() }}{% if theme_config('bw-dark-mode-enabled') == 1 %} bw-appearance-enabled{% endif %}{% endblock %}
+
+{% block base_body_script %}
+    {{ parent() }}
+    {% if theme_config('bw-dark-mode-enabled') == 1 %}
+        <script>
+        (() => {
+            const key = 'broworld-appearance-v1';
+            const root = document.documentElement;
+            const media = window.matchMedia('(prefers-color-scheme: dark)');
+            const valid = value => ['light', 'dark', 'system'].includes(value);
+            let mode = 'system';
+            try { const saved = localStorage.getItem(key); if (valid(saved)) mode = saved; } catch (_) {}
+            const apply = () => {
+                const dark = mode === 'dark' || (mode === 'system' && media.matches);
+                root.dataset.bwAppearance = dark ? 'dark' : 'light';
+                document.querySelectorAll('[data-bw-appearance-select]').forEach(select => { select.value = mode; });
+            };
+            document.addEventListener('change', event => {
+                const select = event.target;
+                if (!select.matches('[data-bw-appearance-select]') || !valid(select.value)) return;
+                mode = select.value;
+                try { localStorage.setItem(key, mode); } catch (_) {}
+                apply();
+            });
+            if (media.addEventListener) media.addEventListener('change', apply);
+            else if (media.addListener) media.addListener(apply);
+            window.addEventListener('storage', event => { if (event.key === key || event.key === null) { mode = valid(event.newValue) ? event.newValue : 'system'; apply(); } });
+            apply();
+        })();
+        </script>
+    {% endif %}
+{% endblock %}

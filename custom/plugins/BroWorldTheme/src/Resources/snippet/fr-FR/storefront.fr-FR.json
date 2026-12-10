@@ -16,6 +16,12 @@
       "newsletter": "Newsletter",
       "subscribe": "Découvrir la newsletter",
       "follow": "Suivez-nous"
+    },
+    "appearance": {
+      "label": "Apparence",
+      "system": "Système",
+      "light": "Clair",
+      "dark": "Sombre"
     }
   }
 }

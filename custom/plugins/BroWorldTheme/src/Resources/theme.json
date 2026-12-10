@@ -23,7 +23,8 @@
     "app/storefront/src/scss/listing-layout.scss",
     "app/storefront/src/scss/footer.scss",
     "app/storefront/src/scss/checkout.scss",
-    "app/storefront/src/scss/account.scss"
+    "app/storefront/src/scss/account.scss",
+    "app/storefront/src/scss/dark-mode.scss"
   ],
   "script": [
     "@Storefront"
@@ -333,6 +334,17 @@
         "value": 0,
         "editable": true,
         "scss": true
+      },
+      "bw-dark-mode-enabled": {
+        "label": {
+          "en-GB": "Appearance switch (1 enabled, 0 disabled)",
+          "de-DE": "Darstellungswechsel (1 an, 0 aus)",
+          "fr-FR": "Choix de l’apparence (1 actif, 0 inactif)"
+        },
+        "type": "number",
+        "value": 1,
+        "editable": true,
+        "scss": false
       }
     }
   }

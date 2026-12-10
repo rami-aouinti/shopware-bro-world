@@ -12,3 +12,17 @@
         {{ parent() }}
     </div>
 {% endblock %}
+
+{% block layout_header_actions_cart %}
+    {% if theme_config('bw-dark-mode-enabled') == 1 %}
+        <div class="col-auto bw-appearance-control">
+            <label class="visually-hidden" for="bw-appearance-select">{{ 'broWorldTheme.appearance.label'|trans }}</label>
+            <select id="bw-appearance-select" class="form-select form-select-sm" data-bw-appearance-select>
+                <option value="system">{{ 'broWorldTheme.appearance.system'|trans }}</option>
+                <option value="light">{{ 'broWorldTheme.appearance.light'|trans }}</option>
+                <option value="dark">{{ 'broWorldTheme.appearance.dark'|trans }}</option>
+            </select>
+        </div>
+    {% endif %}
+    {{ parent() }}
+{% endblock %}
