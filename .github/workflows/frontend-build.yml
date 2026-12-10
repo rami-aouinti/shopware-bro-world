@@ -11,6 +11,7 @@ on:
       - 'scripts/ci-runtime-image.sh'
       - 'scripts/validate-frontend-release.py'
       - 'scripts/report-frontend-assets.py'
+      - 'scripts/ci-browser-domain.php'
       - 'tests/browser/**'
       - '.github/workflows/frontend-build.yml'
 permissions:
@@ -20,7 +21,8 @@ concurrency:
   cancel-in-progress: true
 jobs:
   build:
-    runs-on: ubuntu-latest
+    # Playwright 1.51 supports Ubuntu 24.04; avoid runner image drift.
+    runs-on: ubuntu-24.04
     timeout-minutes: 45
     env:
       COMPOSE_PROJECT_NAME: shopware-frontend-ci
@@ -28,6 +30,11 @@ jobs:
       - uses: actions/checkout@v4
       - name: Build Administration and Storefront
         run: bash scripts/ci-frontend-build.sh
+      - name: Register themes and compile active sales channel themes
+        run: |
+          docker compose exec -T shopware php bin/console theme:refresh
+          docker compose exec -T shopware php bin/console theme:change BroWorldTheme --all --sync --no-interaction
+          docker compose exec -T shopware php bin/console theme:compile --active-only --no-interaction
       - name: Measure frontend assets
         run: python3 scripts/report-frontend-assets.py .production/ci-release/assets.tar.gz --revision "${GITHUB_SHA}" --output .production/quality/frontend-assets.json
       - name: Upload frontend quality report
@@ -48,8 +55,15 @@ jobs:
       - name: Prepare isolated storefront for browser tests
         if: github.ref == 'refs/heads/staging'
         run: |
-          docker compose exec -T shopware php bin/console theme:change BroWorldTheme --all --sync --no-interaction
+          docker compose exec -T -e BW_EPHEMERAL_BROWSER_CI=1 shopware php < scripts/ci-browser-domain.php
           docker compose exec -T shopware php bin/console cache:clear
+          status=$(curl -sS --max-time 60 -o /tmp/bw-ci-home.html -w '%{http_code}' http://127.0.0.1:8080/)
+          echo "Storefront preflight HTTP $status"
+          if [[ "$status" != 200 ]]; then
+            head -c 2000 /tmp/bw-ci-home.html
+            exit 1
+          fi
+          grep -q 'bw-header-grid' /tmp/bw-ci-home.html
       - name: Install browser test dependencies
         if: github.ref == 'refs/heads/staging'
         working-directory: tests/browser
