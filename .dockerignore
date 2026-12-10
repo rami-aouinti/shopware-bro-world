@@ -1,4 +1,10 @@
 .git
 .env
+.env.*
+!.env.example
 custom
- docs
+docs
+backups
+.production
+**/node_modules
+**/vendor
