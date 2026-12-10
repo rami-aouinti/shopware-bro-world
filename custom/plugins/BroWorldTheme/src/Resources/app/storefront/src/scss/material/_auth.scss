@@ -1,0 +1,29 @@
+// Authentication: native form actions, validation, captcha and field toggles.
+.bw-auth .bw-auth-grid { gap:1.25rem; }
+.bw-auth .login-card,.bw-auth .register-card,.bw-checkout-auth .login-card,.bw-checkout-auth .register-card,.bw-auth-recovery > .card { @include bw-material-panel; box-shadow:0 2px 6px rgba(0,0,0,.045); }
+.bw-auth .card-body,.bw-checkout-auth .card-body { padding:clamp(1rem,2vw,1.5rem); }
+.bw-auth .card-title,.bw-checkout-auth .card-title { font-size:1.1rem; margin-bottom:1rem; }
+.bw-auth .bw-auth-benefits { border-radius:var(--bw-material-radius); padding:1rem; }
+.bw-auth .register-personal,.bw-checkout-auth .register-personal { margin-bottom:1.25rem!important; }
+.bw-auth .register-address,.bw-checkout-auth .register-address { margin-bottom:1rem!important; }
+.bw-auth .bw-auth-section-title,.bw-checkout-auth .bw-auth-section-title { display:block; float:none; width:100%; font-size:1rem; font-weight:600; padding:.65rem 0; border-bottom:1px solid var(--bw-line); margin:0 0 .85rem; }
+.bw-auth .register-different-shipping,.bw-checkout-auth .register-different-shipping,.bw-checkout-auth .register-guest-control { padding-block:.65rem; }
+.bw-auth .register-submit,.bw-checkout-auth .register-submit { width:100%; margin:1rem 0 0; }
+.bw-auth .register-required-info,.bw-checkout-auth .register-required-info { color:var(--bw-card-muted); font-size:.8rem; }
+.bw-auth .login-submit .btn,.bw-checkout-auth .login-submit .btn,.bw-checkout-auth .register-submit .btn { min-height:44px; }
+.bw-checkout-existing { @include bw-material-panel; padding:1rem; margin-bottom:1rem; box-shadow:none; }
+.bw-checkout-existing .register-login-collapse-toogle { margin:0!important; }
+.bw-checkout-existing .login-card { margin:1rem 0 0!important; }
+.bw-checkout-auth .register-card { margin:0; }
+.bw-auth-recovery { max-width:540px; margin:clamp(1rem,4vw,3rem) auto; }
+.bw-auth-recovery > .card { margin:0; }
+.bw-auth-recovery-heading { padding:1.25rem 1.5rem .85rem; border-bottom:1px solid var(--bw-line); }
+.bw-auth-recovery-heading .card-title { font-size:clamp(1.25rem,2vw,1.6rem); font-weight:650; margin:0; }
+.bw-auth-recovery .card-body { padding:1.25rem 1.5rem; }
+.bw-auth-recovery .card-text { color:var(--bw-card-muted); font-size:.875rem; line-height:1.6; }
+.bw-auth-recovery .form-label { font-weight:600; }
+.bw-auth-recovery .form-control { min-height:44px; }
+.bw-auth-recovery :is(.account-recover-password-form-actions,.account-reset-password-form-actions) { display:flex; flex-wrap:wrap; justify-content:space-between; gap:.75rem; margin-top:1rem; padding-top:1rem; border-top:1px solid var(--bw-line); }
+.bw-auth-recovery .account-reset-password-submit { width:100%; }
+.bw-auth-recovery .btn { min-height:44px; }
+@media(max-width:575.98px) { .bw-auth-recovery-heading,.bw-auth-recovery .card-body { padding:1rem; } .bw-auth-recovery .btn { flex:1 1 auto; } }
