@@ -1,0 +1,27 @@
+{% sw_extends '@Storefront/storefront/component/account/register.html.twig' %}
+
+{% block component_account_register_personal_legend %}
+    {% if app.request.attributes.get('_route') == 'frontend.account.register.page' %}
+        <legend class="register-personal-title bw-auth-section-title">{{ 'account.registerPersonalLegend'|trans|sw_sanitize }}</legend>
+    {% else %}
+        {{ parent() }}
+    {% endif %}
+{% endblock %}
+
+{% block component_account_register_address_billing_header %}
+    {% if app.request.attributes.get('_route') == 'frontend.account.register.page' %}
+        <legend class="card-title bw-auth-section-title">{{ 'account.registerAddressBillingHeader'|trans|sw_sanitize }}</legend>
+    {% else %}
+        {{ parent() }}
+    {% endif %}
+{% endblock %}
+
+{% block component_account_register_submit %}
+    {% if app.request.attributes.get('_route') == 'frontend.account.register.page' %}
+        <div class="register-submit bw-auth-register-submit d-grid">
+            <button type="submit" class="btn btn-primary">{{ 'account.registerSubmit'|trans|sw_sanitize }}</button>
+        </div>
+    {% else %}
+        {{ parent() }}
+    {% endif %}
+{% endblock %}
