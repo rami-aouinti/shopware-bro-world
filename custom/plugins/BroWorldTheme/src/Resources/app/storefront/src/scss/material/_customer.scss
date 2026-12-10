@@ -25,10 +25,42 @@
 @media(max-width:767.98px) { .bw-checkout-progress { padding:.65rem; } .bw-material-checkout-summary { margin-top:.75rem; } }
 
 // Checkout visual regression fixes: native blocks, responsive columns, consistent insets.
-.checkout .bw-checkout-layout { display:grid; grid-template-columns:minmax(0,1fr); align-items:start; gap:1.25rem; }
-.checkout .bw-checkout-layout > :is(.checkout-main,.checkout-aside,.checkout-additional) { width:auto; max-width:none; min-width:0; margin:0; padding:0; flex:none; }
-.checkout .bw-checkout-layout > .checkout-additional { grid-column:1; }
-.checkout .bw-checkout-layout > .checkout-aside { grid-column:1; }
+// Native checkout-container is the stable contract across Shopware checkout routes.
+// Reset native Bootstrap row gutters, column offsets and width constraints.
+:is(.is-act-cartpage,.is-act-confirmpage,.is-act-finishpage,.is-act-checkoutregisterpage,.is-act-addresspage) .checkout {
+    width:100%;
+    max-width:1280px;
+    margin-inline:auto;
+    padding:clamp(1rem,2vw,1.75rem) clamp(.75rem,2vw,1.5rem);
+}
+.checkout.checkout > .checkout-container {
+    display:grid;
+    grid-template-columns:minmax(0,1fr);
+    align-items:start;
+    gap:1rem;
+    width:100%;
+    margin:0;
+    --bs-gutter-x:0;
+    --bs-gutter-y:0;
+}
+.checkout.checkout > .checkout-container > :is(.checkout-main,.checkout-aside,.checkout-additional) {
+    box-sizing:border-box;
+    width:100%;
+    max-width:none;
+    min-width:0;
+    margin:0;
+    padding:0;
+    flex:none;
+    grid-column:1;
+}
+.checkout.checkout > .checkout-container > .checkout-main > .flashbags:empty { display:none; }
+.checkout .confirm-product { margin-bottom:0; }
+.checkout .confirm-product > .card { border-radius:var(--bw-panel-radius); background:var(--bw-card-bg); }
+.checkout .confirm-product > .card > .card-body { margin:0; padding:var(--bw-material-panel-padding-responsive); }
+.checkout .confirm-payment,.checkout .confirm-shipping { margin-bottom:0; }
+.checkout .confirm-payment-shipping > .row { --bs-gutter-x:1rem; --bs-gutter-y:1rem; }
+.checkout .confirm-payment-current,.checkout .confirm-shipping-current { margin-bottom:.75rem; }
+.checkout .checkout-aside-container { margin:0; }
 .checkout .checkout-card,.checkout .checkout-product-table,.checkout .bw-material-checkout-summary { box-shadow:var(--bw-material-elevation); background:var(--bw-card-bg); }
 .checkout .checkout-card > .card-body { padding:var(--bw-material-panel-padding-responsive); min-width:0; font-size:.875rem; line-height:1.55; }
 .checkout .checkout-card .card-title { font-size:1rem; line-height:1.35; margin:0 0 .75rem; padding:0 0 .65rem; border-bottom:1px solid var(--bw-line); }
@@ -53,9 +85,19 @@
 .checkout .bw-material-order-finish .finish-teaser { margin:0; }
 .checkout .bw-material-checkout-summary { margin:0; }
 @media(min-width:1200px) {
-    .checkout .bw-checkout-layout { grid-template-columns:minmax(0,1fr) minmax(280px,32%); gap:1.5rem; }
-    .checkout .bw-checkout-layout > .checkout-main { grid-column:1; grid-row:1; }
-    .checkout .bw-checkout-layout > .checkout-aside { grid-column:2; grid-row:1; align-self:start; position:sticky; top:1rem; }
-    .checkout .bw-checkout-layout > .checkout-additional { grid-column:1; }
+    .checkout.checkout > .checkout-container {
+        grid-template-columns:minmax(0,1fr) minmax(300px,32%);
+        grid-template-areas:"main summary" "additional summary";
+        grid-template-rows:auto auto;
+        column-gap:1.5rem;
+    }
+    .checkout.checkout > .checkout-container > .checkout-main { grid-area:main; }
+    .checkout.checkout > .checkout-container > .checkout-aside {
+        grid-area:summary;
+        align-self:start;
+        position:sticky;
+        top:1rem;
+    }
+    .checkout.checkout > .checkout-container > .checkout-additional { grid-area:additional; }
 }
-@media(max-width:575.98px) { .checkout .bw-checkout-layout { gap:.85rem; } }
+@media(max-width:575.98px) { .checkout.checkout > .checkout-container { gap:.85rem; } }
