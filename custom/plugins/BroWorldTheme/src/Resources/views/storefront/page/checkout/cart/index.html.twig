@@ -1,6 +1,7 @@
 {% sw_extends '@Storefront/storefront/page/checkout/cart/index.html.twig' %}
 
 {% block page_checkout_cart_header %}
+    {% sw_include '@BroWorldTheme/storefront/page/checkout/progress.html.twig' with {active: 'cart'} %}
     <div class="bw-checkout-heading">
         <div>{{ parent() }}</div>
         <a class="bw-continue-shopping" href="{{ path('frontend.home.page') }}">
@@ -12,6 +13,7 @@
 {% block page_checkout_container %}
     {% if page.cart.lineItems.count is same as(0) %}
         <div class="bw-empty-cart">
+            <span class="bw-empty-cart-icon" aria-hidden="true">{% sw_icon 'bag' %}</span>
             {{ parent() }}
             <a class="btn btn-primary" href="{{ path('frontend.home.page') }}">{{ 'checkout.continueShopping'|trans|sw_sanitize }}</a>
         </div>

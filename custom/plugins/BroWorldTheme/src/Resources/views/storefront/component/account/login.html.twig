@@ -1,0 +1,22 @@
+{% sw_extends '@Storefront/storefront/component/account/login.html.twig' %}
+
+{% block component_account_login_form_fields %}
+    {% if app.request.attributes.get('_route') == 'frontend.account.register.page' %}
+        <div class="bw-auth-login-fields row g-3">
+            {{ block('component_account_login_form_mail') }}
+            {{ block('component_account_login_form_password') }}
+        </div>
+    {% else %}
+        {{ parent() }}
+    {% endif %}
+{% endblock %}
+
+{% block component_account_login_submit %}
+    {% if app.request.attributes.get('_route') == 'frontend.account.register.page' %}
+        <div class="login-submit d-grid">
+            <button type="submit" class="btn btn-primary">{{ 'account.loginSubmit'|trans|sw_sanitize }}</button>
+        </div>
+    {% else %}
+        {{ parent() }}
+    {% endif %}
+{% endblock %}

@@ -1,0 +1,3 @@
+# Staging workflow
+
+Work on staging, not main. The frontend build runs on staging but production GHCR publishing remains restricted to main. No production deployment or automatic merge. Product card changes preserve native purchase forms, pricing, wishlist, badges and video rendering. Images and placeholders link to product detail; product name remains keyboard accessible. Empty manufacturer/rating slots are hidden. Validate build and browser interaction (including videos, variant details, wishlist and add-to-cart) before merging. A separately hosted staging storefront has not yet been provisioned.

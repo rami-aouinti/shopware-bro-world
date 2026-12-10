@@ -1,0 +1,3 @@
+# Staging authentication composition
+
+Rebuild the account registration page's Twig structure into a header, returning-customer panel, account-benefits panel and registration panel. Override actual login field layout and submit blocks and registration legends/submit blocks only on the native account registration route. Preserve native form handlers, error messages, redirect inputs, guest checkout, CAPTCHA, address toggles and privacy notices. Benefits use native snippets; no fabricated claims. Verify standalone register, login, invalid credentials, reset password, account type, alternate shipping, mobile and checkout before merging. Browser verification pending.

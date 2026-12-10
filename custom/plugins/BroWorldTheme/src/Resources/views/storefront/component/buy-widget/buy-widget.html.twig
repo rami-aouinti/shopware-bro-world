@@ -1,6 +1,13 @@
 {% sw_extends '@Storefront/storefront/component/buy-widget/buy-widget.html.twig' %}
 
 {% block buy_widget_data %}
+    {% if app.request.attributes.get('_route') == 'frontend.detail.page' %}
+        {% if product.manufacturer and product.manufacturer.translated.name %}
+            <div class="bw-detail-product-meta">
+                <span class="bw-detail-manufacturer">{{ product.manufacturer.translated.name }}</span>
+            </div>
+        {% endif %}
+    {% endif %}
     <div class="bw-detail-offer">
         {{ parent() }}
     </div>
