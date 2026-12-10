@@ -1,16 +1,16 @@
 // Product card design owner. Native Shopware price, tax, badge and purchase blocks remain intact.
 .product-box { position:relative; height:100%; min-width:0; border:1px solid var(--bw-line); border-radius:8px; background:var(--bw-card-bg,#fff); box-shadow:none; overflow:hidden; transition:box-shadow .15s ease; }
 .product-box .card-body { padding:.65rem; display:flex; flex-direction:column; min-width:0; height:100%; }
-.product-box .product-image-wrapper { position:relative; aspect-ratio:1/1; height:auto; min-height:0; margin-bottom:.75rem; background:#f7f7f5; border-radius:5px; overflow:hidden; display:grid; place-items:center; }
+.product-box .product-image-wrapper { position:relative; aspect-ratio:1/1; height:auto; min-height:0; margin-bottom:.75rem; background:#f5f6f8; border-radius:6px; overflow:hidden; display:grid; place-items:center; }
 .product-box .product-image-link { width:100%; height:100%; padding:.65rem; }
-.product-box .product-image { width:100%; height:100%; max-width:100%; max-height:100%; object-fit:contain; padding:.65rem; transition:transform .2s ease; }
+.product-box .product-image { width:100%; height:100%; max-width:100%; max-height:100%; object-fit:contain; padding:.85rem; transition:transform .2s ease; }
 .product-box .product-image.is-cover { object-fit:cover; padding:0; }
 .product-box .product-image-placeholder { max-width:60%; max-height:60%; }
 .product-box .product-info { display:flex; flex-direction:column; flex:1; min-width:0; padding:.15rem .15rem 0; }
-.product-box .bw-product-brand { min-height:1.2em; color:var(--bw-card-muted,#64748b); font-size:.68rem; font-weight:650; letter-spacing:.045em; text-transform:uppercase; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; margin-bottom:.25rem; }
-.product-box .product-name { display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; min-height:2.7em; height:auto; font-size:.93rem; line-height:1.35; font-weight:650; color:var(--bw-ink); text-decoration:none; overflow-wrap:anywhere; }
+.product-box .bw-product-brand { color:var(--bw-card-muted,#64748b); font-size:.68rem; font-weight:650; letter-spacing:.045em; text-transform:uppercase; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; margin-bottom:.25rem; }
+.product-box .product-name { display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; min-height:2.8em; height:auto; font-size:.95rem; line-height:1.4; font-weight:600; color:var(--bw-ink); text-decoration:none; overflow-wrap:anywhere; }
 .product-box .product-name:hover { color:var(--bw-primary); }
-.product-box .product-rating { margin:.3rem 0; min-height:1rem; height:auto; }
+.product-box .product-rating { margin:.3rem 0; height:auto; }
 .product-box .product-rating .icon { width:13px; height:13px; }
 .product-box .product-description { display:none; }
 .product-box .product-variant-characteristics { height:auto; min-height:0; margin-bottom:.25rem; }
@@ -21,7 +21,7 @@
 .product-box .product-cheapest-price { min-height:0; height:auto; font-size:.75rem; }
 .product-box .product-cheapest-price:empty { display:none; }
 .product-box .product-price-wrapper { min-height:0; height:auto; line-height:1.4; }
-.product-box .product-price { font-size:clamp(1rem,1.5vw,1.3rem); font-weight:750; letter-spacing:-.02em; color:var(--bw-ink); overflow-wrap:anywhere; }
+.product-box .product-price { font-size:clamp(1.05rem,1.6vw,1.35rem); font-weight:700; letter-spacing:-.02em; color:var(--bw-ink); overflow-wrap:anywhere; }
 .product-box .product-price.with-list-price { color:var(--bw-card-sale,#b91c1c); }
 .product-box .list-price,.product-box .regulation-price { color:var(--bw-card-muted,#64748b); font-size:.75rem; font-weight:400; letter-spacing:normal; }
 .product-box .product-price-tax-link { font-size:.72rem !important; color:var(--bw-card-muted,#64748b); text-align:left; }
@@ -47,3 +47,17 @@
 @media (hover:hover) and (prefers-reduced-motion:no-preference) { .product-box:hover { transform:none; box-shadow:var(--bw-shadow); } .product-box:hover .product-image { transform:scale(1.025); } }
 @media (max-width:767.98px) { .product-box .card-body { padding:.45rem; } .product-box .product-image { padding:.4rem; } .product-box .product-name { font-size:.85rem; } .product-box .product-action .btn { min-height:44px; } }
 @media (prefers-reduced-motion:reduce) { .product-box .product-image { transition:none; } }
+
+/* Staging commercial card: direct image link, native actions and transparent metadata. */
+.product-box .bw-product-image-link { display:block; width:100%; height:100%; min-width:0; }
+.product-box .bw-product-image-link .product-image { display:block; }
+.product-box .bw-product-image-link:focus-visible { outline-offset:-3px; }
+.product-box .product-name.stretched-link::after { pointer-events:none; }
+.product-box .product-image-wrapper:has(.bw-product-image-link) { display:block; }
+.product-box .product-image-wrapper .product-wishlist { position:absolute; top:.5rem; right:.5rem; }
+.product-box .product-action .btn-buy { background:var(--bs-primary,#174a85); border-color:var(--bs-primary,#174a85); color:#fff; }
+.product-box .product-action .btn-buy:hover { filter:brightness(.92); }
+.product-box .product-action .btn-detail { border-color:var(--bw-line); }
+.product-box .product-action .btn-detail:hover { border-color:var(--bw-primary); }
+.product-box .bw-product-brand:empty,.product-box .bw-product-rating:empty { display:none; }
+.product-box .product-price-tax-link { padding-inline:0; }

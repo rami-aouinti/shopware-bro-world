@@ -10,11 +10,21 @@
 
 {% block component_product_box_name %}
     {{ parent() }}
-    {% if config('core.listing.showReview') %}
+    {% if config('core.listing.showReview') and product.ratingAverage > 0 %}
         <div class="product-rating bw-product-rating">
             {% if product.ratingAverage %}
                 {% sw_include '@Storefront/storefront/component/review/rating.html.twig' with {points: product.ratingAverage, style: 'text-primary'} %}
             {% endif %}
         </div>
+    {% endif %}
+{% endblock %}
+
+{% block component_product_box_image_inner %}
+    {% if not cover.url or (cover.getMediaType().getName() != 'VIDEO' and not cover.isSpatialObject()) %}
+        <a class="bw-product-image-link" href="{{ seoUrl('frontend.detail.page', routeArguments) }}" aria-label="{{ name }}" tabindex="-1">
+            {{ parent() }}
+        </a>
+    {% else %}
+        {{ parent() }}
     {% endif %}
 {% endblock %}
