@@ -1,0 +1,9 @@
+{% sw_extends '@Storefront/storefront/page/account/addressbook/address-manager.html.twig' %}
+
+{% block address_base_list_create_address %}
+    <a href="{{ path('frontend.account.address.create.page') }}"
+       class="address-manager-modal-address-form btn btn-primary flex-shrink-0 bw-address-create">
+        {% sw_icon 'plus' style {size: 'sm', pack: 'solid'} %}
+        {{ 'account.addressCreateBtn'|trans|sw_sanitize }}
+    </a>
+{% endblock %}

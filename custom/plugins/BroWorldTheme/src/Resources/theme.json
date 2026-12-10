@@ -27,6 +27,7 @@
     "app/storefront/src/scss/homepage.scss",
     "app/storefront/src/scss/mobile.scss",
     "app/storefront/src/scss/interactions.scss",
+    "app/storefront/src/scss/discovery-pages.scss",
     "app/storefront/src/scss/dark-mode.scss"
   ],
   "script": [

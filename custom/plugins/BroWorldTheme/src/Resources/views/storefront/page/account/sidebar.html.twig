@@ -1,0 +1,15 @@
+{% sw_extends '@Storefront/storefront/page/account/sidebar.html.twig' %}
+
+{% block page_account_sidebar_header %}
+    {% if not headerWidget %}
+        <div class="card-header account-aside-header bw-account-identity">
+            <span class="bw-account-avatar" aria-hidden="true">{{ context.customer.firstName|first|upper }}{{ context.customer.lastName|first|upper }}</span>
+            <div class="bw-account-identity-text">
+                <strong>{{ context.customer.firstName }} {{ context.customer.lastName }}</strong>
+                <span>{{ context.customer.email|decodeIdnEmail }}</span>
+            </div>
+        </div>
+    {% else %}
+        {{ parent() }}
+    {% endif %}
+{% endblock %}

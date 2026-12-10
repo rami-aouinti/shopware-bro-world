@@ -1,0 +1,3 @@
+# Staging wishlist and search rewrite
+
+Search results use a dedicated desktop sidebar and native mobile filter behavior; original data and filter endpoints, search parameters, accessibility updates and listing plugin remain. Wishlist pagelet preserves guest and signed-in loading and native wishlist card layout, replaces empty state and redundant sorting slot. Search suggestion row retains native result IDs, price calculation, variant labels, and image/video blocks; all-results URL uses route encoding. No backend changes. Test native AJAX replacement, keyboard suggestions, empty results, signed-in and guest wishlist on actual browser before merge. Production unchanged.

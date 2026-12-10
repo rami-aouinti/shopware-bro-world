@@ -1,0 +1,16 @@
+{% sw_extends '@Storefront/storefront/component/wishlist/listing.html.twig' %}
+
+{% block element_product_listing_col_empty_wishlist %}
+    <div class="bw-wishlist-empty">
+        <span class="bw-wishlist-empty-icon" aria-hidden="true">{% sw_icon 'heart' %}</span>
+        <h1 class="wishlist-listing-header">{{ 'wishlist.wishlistEmptyHeader'|trans }}</h1>
+        <p class="wishlist-listing-description">{{ 'wishlist.wishlistEmptyDescription'|trans }}</p>
+        <a class="btn btn-primary" href="{{ path('frontend.home.page') }}">{{ 'checkout.continueShopping'|trans|sw_sanitize }}</a>
+    </div>
+{% endblock %}
+
+{% block element_product_listing_pagination_nav_actions %}
+    <div class="bw-listing-toolbar">
+        <p class="bw-listing-count mb-0">{{ 'broWorldTheme.listing.count'|trans({'%count%': searchResult.total}) }}</p>
+    </div>
+{% endblock %}

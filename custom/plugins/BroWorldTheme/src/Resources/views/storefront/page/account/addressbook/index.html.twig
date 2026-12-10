@@ -1,0 +1,12 @@
+{% sw_extends '@Storefront/storefront/page/account/addressbook/index.html.twig' %}
+
+{% block page_account_main_content %}
+    <div class="bw-address-book">
+        <header class="bw-account-section-heading">
+            {{ block('page_account_main_content_header') }}
+        </header>
+        <section class="bw-address-book-manager">
+            {{ block('page_account_main_content_address_manager') }}
+        </section>
+    </div>
+{% endblock %}

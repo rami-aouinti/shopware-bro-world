@@ -1,19 +1,18 @@
 {% sw_extends '@Storefront/storefront/page/account/_page.html.twig' %}
 
-{% block page_account_main %}
-    <div class="account-content-main col-lg-9 col-xl-10 bw-account-main">
-        {% if context.customer and not context.customer.guest %}
-            <nav class="bw-account-mobile-nav d-lg-none" aria-label="{{ 'account.myAccount'|trans|striptags }}">
-                {% for item in [
-                    {route: 'frontend.account.home.page', label: 'account.overviewLink'},
-                    {route: 'frontend.account.profile.page', label: 'account.profileLink'},
-                    {route: 'frontend.account.address.page', label: 'account.addressLink'},
-                    {route: 'frontend.account.order.page', label: 'account.ordersLink'}
-                ] %}
-                    <a href="{{ path(item.route) }}"{% if activeRoute == item.route %} aria-current="page"{% endif %}>{{ item.label|trans|sw_sanitize }}</a>
-                {% endfor %}
-            </nav>
-        {% endif %}
-        {% block page_account_main_content %}{% endblock %}
+{% block page_account %}
+    <div class="account account-content bw-account-shell{% if not context.customer or context.customer.guest %} bw-account-shell-guest{% endif %}">
+        {% block page_account_sidebar %}
+            {% if context.customer and not context.customer.guest %}
+                <aside class="account-content-aside bw-account-sidebar">
+                    {% sw_include '@Storefront/storefront/page/account/sidebar.html.twig' %}
+                </aside>
+            {% endif %}
+        {% endblock %}
+        {% block page_account_main %}
+            <div class="account-content-main bw-account-main">
+                {% block page_account_main_content %}{% endblock %}
+            </div>
+        {% endblock %}
     </div>
 {% endblock %}

@@ -1,0 +1,3 @@
+# Staging account subpages
+
+Profile split into personal information and credential management; native forms, collapse IDs, validation and deletion confirmation retained. Address book gets semantic page composition and native create action. Order history uses native AJAX pagination and order detail loaders, with compact order cards and total in original currency. Empty history includes a real home link. No changes to order/payment logic or backend. Address editor and expanded order detail internals remain native, not rewritten. Build and authenticated browser verification pending. No production changes.

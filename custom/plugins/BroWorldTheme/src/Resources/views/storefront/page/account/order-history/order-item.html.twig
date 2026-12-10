@@ -1,0 +1,8 @@
+{% sw_extends '@Storefront/storefront/page/account/order-history/order-item.html.twig' %}
+
+{% block page_account_order_item_heading %}
+    <div class="col-auto order-table-header-heading bw-order-heading">
+        <h3>{{ 'account.orderHeadline'|trans|sw_sanitize }} {{ order.orderDateTime|format_date('medium', locale=app.request.locale) }}</h3>
+        <span class="bw-order-amount">{{ order.amountTotal|currency(order.currency.isoCode) }}</span>
+    </div>
+{% endblock %}
