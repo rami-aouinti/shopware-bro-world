@@ -16,8 +16,9 @@ image=$(cat "$release/image")
 [[ "$image" =~ ^ghcr\.io/rami-aouinti/shopware-bro-world@sha256:[a-f0-9]{64}$ ]]
 [[ "$(cat "$release/revision")" == "$sha" && "$(cat "$release/drill-ok")" == "$image" ]]
 [[ "$(docker image inspect -f '{{index .Config.Labels "org.opencontainers.image.revision"}}' "$image")" == "$sha" ]]
-# Reject stale candidates when tracked application sources differ from the current checkout.
-git diff --quiet "$sha" HEAD -- custom/plugins Dockerfile Dockerfile.runtime Dockerfile.persistence compose.yaml
+# Stable release code is isolated in versioned mounts; only host infrastructure must match.
+git merge-base --is-ancestor "$sha" HEAD
+git diff --quiet "$sha" HEAD -- compose.yaml compose.persistence.yaml compose.runtime-assets.yaml infrastructure/mock-api/erp
 git diff --quiet HEAD -- custom/plugins Dockerfile Dockerfile.runtime Dockerfile.persistence compose.yaml
 [[ "$(grep -c '^COMPOSE_FILE=' .env)" == 1 ]]
 old=$(sed -n 's/^COMPOSE_FILE=//p' .env)

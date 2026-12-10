@@ -24,9 +24,9 @@ sha=$(jq -r '.[0].headSha // empty' <<< "$result")
 run=$(jq -r '.[0].databaseId // empty' <<< "$result")
 [[ "$sha" =~ ^[a-f0-9]{40}$ && "$run" =~ ^[0-9]+$ ]] || { echo "No successful release found."; exit 0; }
 git merge-base --is-ancestor "$sha" "$head"
-paths=(custom/plugins Dockerfile Dockerfile.runtime Dockerfile.persistence compose.yaml scripts/ci-frontend-build.sh scripts/ci-runtime-image.sh .github/workflows/frontend-build.yml)
+paths=(compose.yaml compose.persistence.yaml compose.runtime-assets.yaml infrastructure/mock-api/erp)
 if ! git diff --quiet "$sha" "$head" -- "${paths[@]}"; then
-  echo "Latest successful image does not match current main application sources; no deployment."
+  echo "Host infrastructure differs from validated release; no deployment."
   exit 0
 fi
 id=$(docker compose ps -q shopware)
@@ -63,11 +63,11 @@ else
 fi
 rm -f "$release/drill-ok"
 bash scripts/production-ghcr-release-drill.sh "$sha"
-# A newer application commit arriving during the rehearsal must not be deployed stale.
+# New application commits do not invalidate a tested immutable candidate. Host infrastructure changes still block activation.
 git fetch origin main
 latest=$(git rev-parse refs/remotes/origin/main)
 if ! git diff --quiet "$sha" "$latest" -- "${paths[@]}"; then
-  echo "New application changes arrived during rehearsal; skip activation."
+  echo "Host infrastructure changes arrived during rehearsal; skip activation."
   exit 0
 fi
 # Persist a hold before any live change; never retry activation blindly after failure or interruption.

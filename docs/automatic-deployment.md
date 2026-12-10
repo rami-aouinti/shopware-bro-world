@@ -18,3 +18,7 @@ systemctl start --no-block shopware-deploy.service
 ```
 
 Check journalctl -u shopware-deploy.service -n 80 --no-pager and systemctl list-timers shopware-deploy.timer. Disable with systemctl disable --now shopware-deploy.timer and remove .production/deploy-agent/enabled; do not interrupt a running deployment. An activation-hold file persists across failure or interruption and must not be removed until a human verifies the runtime, database, gate and workers. Automatic database rollback is deliberately not implemented. Retain prior images and backups. No automatic pruning of release directories yet; disk headroom guard prevents new deployments when space is low. This agent is not yet validated end-to-end. The first manifest-enabled CI run is required before automatic deployment can occur. The runtime remains Dockware-derived and private.
+
+## Stable release policy
+
+Deploy the newest successful immutable runtime even if later plugin commits are pending or failing. The agent still checks ancestry, prevents downgrades, requires successful validation of the release and operational checkout, verifies the manifest/digest, rehearses the candidate, and refuses changes to host Compose or ERP mock infrastructure. New plugin commits during rehearsal no longer cancel activation. The active runtime uses release-specific mounts, not the checkout. Install the updated agent explicitly after ensuring no deployment is running. This policy does not bypass migration, resource or maintenance gates.
