@@ -28,7 +28,7 @@
    <tag name="messenger.message_handler" handles="BroWorldCampaignManager\Infrastructure\ScheduledTask\CampaignMaintenanceTask"/>
   </service>
   <service id="BroWorldCampaignManager\Command\CampaignStatisticsCommand"><tag name="console.command"/></service>
-  <service id="BroWorldCampaignManager\Infrastructure\Consent\CampaignCookieProvider" decorates="Shopware\Storefront\Framework\Cookie\CookieProvider">
+  <service id="BroWorldCampaignManager\Infrastructure\Consent\CampaignCookieProvider" decorates="Shopware\Storefront\Framework\Cookie\CookieProviderInterface">
    <argument type="service" id="BroWorldCampaignManager\Infrastructure\Consent\CampaignCookieProvider.inner"/>
   </service>
   <service id="BroWorldCampaignManager\Infrastructure\Consent\AnalyticsConsent"/>
