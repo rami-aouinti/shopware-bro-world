@@ -9,3 +9,9 @@
 /custom/plugins/.gitignore
 /custom/plugins/DockwareSamplePlugin/
 /custom/plugins/SwagPlatformDemoData/
+
+# Locally generated, versioned CI release assets
+/custom/plugins/BroWorldCampaignManager/src/Resources/app/storefront/dist/
+/custom/plugins/BroWorldCampaignManager/src/Resources/public/
+/custom/plugins/BroWorldTheme/src/Resources/public/
+/scripts/__pycache__/
