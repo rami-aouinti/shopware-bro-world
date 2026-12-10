@@ -1,0 +1,16 @@
+{% sw_extends '@Storefront/storefront/layout/navbar/navbar.html.twig' %}
+
+{% block layout_navbar_menu_item_link_content %}
+    {{ parent() }}
+{% endblock %}
+
+{% block layout_navbar_menu_item_children %}
+    <div class="dropdown-menu w-100 bw-mega-menu">
+        {% sw_include '@Storefront/storefront/layout/navbar/content.html.twig' with {
+            themeIconConfig: themeIconConfig,
+            navigationTree: treeItem,
+            level: level+1,
+            page: page
+        } only %}
+    </div>
+{% endblock %}

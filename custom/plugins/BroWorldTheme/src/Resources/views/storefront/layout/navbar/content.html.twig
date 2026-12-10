@@ -1,0 +1,10 @@
+{% sw_extends '@Storefront/storefront/layout/navbar/content.html.twig' %}
+
+{% block layout_navbar_content_row_category %}
+    <div class="col bw-mega-heading">
+        <h2 class="bw-mega-title">{{ name }}</h2>
+        <div class="navigation-flyout-category-link">
+            {{ block('layout_navbar_content_row_category_link') }}
+        </div>
+    </div>
+{% endblock %}

@@ -1,6 +1,9 @@
 {% sw_extends '@Storefront/storefront/layout/header/logo.html.twig' %}
 
 {% block layout_header_logo_image %}
+    {% if theme_config('sw-logo-desktop') %}
+        {{ parent() }}
+    {% else %}
     <span class="bw-wordmark">
         <svg class="bw-brand-mark" viewBox="0 0 48 48" fill="none" aria-hidden="true" focusable="false">
             <rect width="48" height="48" rx="13" fill="currentColor"/>
@@ -9,4 +12,5 @@
         </svg>
         <span>BroWorld <small>{{ 'broWorldTheme.brand.tagline'|trans }}</small></span>
     </span>
+    {% endif %}
 {% endblock %}

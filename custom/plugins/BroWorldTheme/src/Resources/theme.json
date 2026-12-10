@@ -13,7 +13,8 @@
     "app/storefront/src/scss/premium.scss",
     "app/storefront/src/scss/discovery.scss",
     "app/storefront/src/scss/catalog.scss",
-    "app/storefront/src/scss/product-detail.scss"
+    "app/storefront/src/scss/product-detail.scss",
+    "app/storefront/src/scss/navigation.scss"
   ],
   "script": [
     "@Storefront"

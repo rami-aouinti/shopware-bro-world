@@ -1,0 +1,41 @@
+// Shopware 6.7 navbar uses Bootstrap dropdowns rather than the legacy flyout wrapper.
+.bw-header-shell .header-row { --bs-gutter-x: clamp(.75rem,2vw,1.75rem); }
+.bw-header-shell .header-logo-main-link { display: inline-flex; align-items: center; text-decoration: none; }
+.bw-header-shell .header-logo-main-img { max-height: 52px; width: auto; }
+.bw-header-shell .header-search-form { width: 100%; }
+.bw-header-shell .header-search-input { border-right: 0; min-height: 48px; }
+.bw-header-shell .header-search-btn { border-left: 0; min-height: 48px; }
+.bw-header-shell .header-actions-col .row { align-items: center; }
+.bw-header-shell .header-actions-btn { color: var(--bw-ink); }
+.bw-header-shell .header-actions-btn:hover { color: var(--bw-primary); }
+.main-navigation-menu { padding-block: 0; }
+.main-navigation-menu-list { column-gap: clamp(.35rem,1.2vw,1.25rem); }
+.main-navigation-menu .nav-link.main-navigation-link { display: flex; align-items: center; gap: .45rem; min-height: 48px; font-size: .9rem; font-weight: 650; }
+.main-navigation-menu .nav-link.show { color: var(--bw-primary); }
+.main-navigation-menu .bw-mega-menu {
+    border: 1px solid var(--bw-line);
+    border-radius: 0 0 18px 18px;
+    padding: clamp(1.25rem,3vw,2.5rem);
+    box-shadow: 0 22px 48px rgba(15,23,42,.12);
+    max-height: min(65vh, 640px);
+    overflow-y: auto;
+}
+.bw-mega-heading { padding-bottom: 1.25rem; }
+.bw-mega-title { font-size: clamp(1.3rem,2vw,1.8rem); font-weight: 750; letter-spacing: -.03em; margin-bottom: .35rem; }
+.bw-mega-menu .navigation-flyout-category-link a { font-size: .875rem; font-weight: 650; color: var(--bw-primary); }
+.bw-mega-menu .navigation-flyout-content { border-top: 1px solid var(--bw-line); padding-top: 1.25rem; }
+.bw-mega-menu .navigation-flyout-link { color: var(--bw-ink); }
+.bw-mega-menu .navigation-flyout-link:hover { color: var(--bw-primary); text-decoration: underline; }
+.bw-mega-menu .navigation-flyout-teaser-image-container { display: block; border-radius: 12px; overflow: hidden; background: var(--bw-surface); }
+.bw-mega-menu .navigation-flyout-close { padding: .75rem; }
+@media (min-width: 992px) {
+    .bw-header-shell { padding-block: .5rem; }
+    .bw-header-shell .header-logo-col { flex: 0 0 auto; }
+    .bw-header-shell .header-search-col { min-width: 0; }
+}
+@media (max-width: 575.98px) {
+    .bw-header-shell .header-logo-col { margin-block: .5rem !important; }
+    .bw-header-shell .header-actions-col { padding-block: .25rem; }
+    .bw-header-shell .header-logo-main-img { max-height: 40px; }
+    .bw-header-shell .header-search-input, .bw-header-shell .header-search-btn { min-height: 44px; }
+}
