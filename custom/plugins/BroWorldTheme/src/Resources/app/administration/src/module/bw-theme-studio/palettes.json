@@ -1,0 +1,114 @@
+[
+  {
+    "name": "Signature",
+    "id": 1,
+    "colors": {
+      "sw-color-brand-primary": "#174a85",
+      "bw-accent-color": "#b45309",
+      "bw-ink-color": "#14263b",
+      "bw-paper-color": "#f3f6fa",
+      "bw-hero-color": "#183e69",
+      "bw-header-color": "#ffffff",
+      "bw-usp-background": "#e5edf7",
+      "bw-usp-text-color": "#213d60",
+      "bw-footer-background": "#edf2f8",
+      "bw-footer-text": "#14263b"
+    }
+  },
+  {
+    "name": "Midnight",
+    "id": 2,
+    "colors": {
+      "sw-color-brand-primary": "#334155",
+      "bw-accent-color": "#475569",
+      "bw-ink-color": "#111827",
+      "bw-paper-color": "#f1f5f9",
+      "bw-hero-color": "#172033",
+      "bw-header-color": "#ffffff",
+      "bw-usp-background": "#e2e8f0",
+      "bw-usp-text-color": "#1e293b",
+      "bw-footer-background": "#e2e8f0",
+      "bw-footer-text": "#1e293b"
+    }
+  },
+  {
+    "name": "Ocean",
+    "id": 3,
+    "colors": {
+      "sw-color-brand-primary": "#075985",
+      "bw-accent-color": "#0e7490",
+      "bw-ink-color": "#123044",
+      "bw-paper-color": "#f0f9fc",
+      "bw-hero-color": "#164e63",
+      "bw-header-color": "#ffffff",
+      "bw-usp-background": "#d9eff5",
+      "bw-usp-text-color": "#164e63",
+      "bw-footer-background": "#e6f4f8",
+      "bw-footer-text": "#123044"
+    }
+  },
+  {
+    "name": "Nature",
+    "id": 4,
+    "colors": {
+      "sw-color-brand-primary": "#365b46",
+      "bw-accent-color": "#426b51",
+      "bw-ink-color": "#25382b",
+      "bw-paper-color": "#f4f5ef",
+      "bw-hero-color": "#34483f",
+      "bw-header-color": "#ffffff",
+      "bw-usp-background": "#e2e8d9",
+      "bw-usp-text-color": "#34483f",
+      "bw-footer-background": "#e9ede3",
+      "bw-footer-text": "#25382b"
+    }
+  },
+  {
+    "name": "Luxury",
+    "id": 5,
+    "colors": {
+      "sw-color-brand-primary": "#49382c",
+      "bw-accent-color": "#85602f",
+      "bw-ink-color": "#2b2420",
+      "bw-paper-color": "#f8f5ef",
+      "bw-hero-color": "#352a25",
+      "bw-header-color": "#ffffff",
+      "bw-usp-background": "#e8dfd1",
+      "bw-usp-text-color": "#49382c",
+      "bw-footer-background": "#eee8df",
+      "bw-footer-text": "#352a25"
+    }
+  },
+  {
+    "name": "Sand",
+    "id": 6,
+    "colors": {
+      "sw-color-brand-primary": "#78533b",
+      "bw-accent-color": "#8a603e",
+      "bw-ink-color": "#382c24",
+      "bw-paper-color": "#f5f0e8",
+      "bw-hero-color": "#634b3b",
+      "bw-header-color": "#fffdf9",
+      "bw-usp-background": "#e9dfd0",
+      "bw-usp-text-color": "#49382c",
+      "bw-footer-background": "#eee6da",
+      "bw-footer-text": "#382c24"
+    }
+  },
+  {
+    "name": "Modern",
+    "id": 7,
+    "colors": {
+      "sw-color-brand-primary": "#4338ca",
+      "bw-accent-color": "#0f766e",
+      "bw-ink-color": "#111827",
+      "bw-paper-color": "#f5f7fa",
+      "bw-hero-color": "#312e81",
+      "bw-header-color": "#ffffff",
+      "bw-usp-background": "#e8e7fb",
+      "bw-usp-text-color": "#312e81",
+      "bw-footer-background": "#eef0f6",
+      "bw-footer-text": "#111827"
+    }
+  }
+]

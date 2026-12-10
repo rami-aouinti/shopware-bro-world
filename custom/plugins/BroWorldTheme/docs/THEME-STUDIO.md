@@ -1,0 +1,3 @@
+# Theme Studio
+
+An Administration module for browsing the seven existing presets, previewing a simplified storefront, analyzing a local raster logo and exporting JSON. No backend endpoint, automatic persistence, sales-channel mutation or logo upload is implemented. Apply settings manually in the native theme manager. Preview is schematic, not live storefront rendering. Browser palette algorithm mirrors the PHP heuristic; image pixel dimensions are checked after browser decoding. English UI only in this first version. Rebuild and deploy Administration assets using the existing CI release process. Verify menu registration, browser image decoding, export and actual theme compilation before acceptance.

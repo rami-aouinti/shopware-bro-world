@@ -1,0 +1,36 @@
+<sw-page class="bw-theme-studio">
+    <template #smart-bar-header><h2>BroWorld Theme Studio</h2></template>
+    <template #content>
+        <div class="bw-studio">
+            <section class="bw-studio-panel">
+                <h2>Color presets</h2>
+                <div class="bw-studio-presets">
+                    <button v-for="palette in palettes" :key="palette.id" type="button" :aria-pressed="selected === palette.id" @click="selected = palette.id">
+                        <strong>{{ palette.name }}</strong>
+                        <span class="bw-studio-swatches"><span v-for="(color, key) in palette.colors" :key="key" :style="{backgroundColor: color}"></span></span>
+                    </button>
+                </div>
+                <h2>Analyze a logo</h2>
+                <label for="bw-logo-input">PNG, JPEG or WebP — max. 8 MiB / 4 MP</label>
+                <input id="bw-logo-input" type="file" accept="image/png,image/jpeg,image/webp" @change="analyze">
+                <p v-if="busy" role="status">Analyzing…</p>
+                <p v-if="error" role="alert">{{ error }}</p>
+                <button v-if="custom" type="button" @click="selected = 0">Show logo palette</button>
+                <p>Images are processed locally. Nothing is uploaded or saved.</p>
+            </section>
+            <section class="bw-studio-panel">
+                <h2>Storefront color preview</h2>
+                <div class="bw-studio-preview" :style="{backgroundColor: colors['bw-paper-color'], color: colors['bw-ink-color']}">
+                    <div class="bw-studio-bar" :style="{backgroundColor:colors['bw-usp-background'],color:colors['bw-usp-text-color']}">Discover our collections</div>
+                    <div class="bw-studio-brand" :style="{backgroundColor:colors['bw-header-color']}">BroWorld Shop</div>
+                    <div class="bw-studio-hero" :style="{backgroundColor:colors['bw-hero-color']}">New collection</div>
+                    <div class="bw-studio-products"><div v-for="n in 3" :key="n"><div class="bw-studio-image"></div><strong>Product {{ n }}</strong><span>99,99 €</span><span class="bw-studio-cta" :style="{backgroundColor:colors['sw-color-brand-primary']}">Add to cart</span></div></div>
+                    <div class="bw-studio-bar" :style="{backgroundColor:colors['bw-footer-background'],color:colors['bw-footer-text']}">BroWorld Shop</div>
+                </div>
+                <dl class="bw-studio-values"><template v-for="(color,key) in colors" :key="key"><dt>{{ key }}</dt><dd><span :style="{backgroundColor:color}"></span>{{ color }}</dd></template></dl>
+                <button type="button" @click="download">Export palette JSON</button>
+                <p>Apply the preset or individual colors in the native theme configuration, then save and compile. This preview does not change the active theme.</p>
+            </section>
+        </div>
+    </template>
+</sw-page>
