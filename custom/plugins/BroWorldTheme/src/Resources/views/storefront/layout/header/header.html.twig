@@ -4,25 +4,21 @@
     {% if theme_config('bw-usp-enabled') == 1 %}
         {% sw_include '@BroWorldTheme/storefront/layout/header/usp-bar.html.twig' %}
     {% endif %}
-    {{ parent() }}
-{% endblock %}
-
-{% block layout_header_navigation %}
-    <div class="bw-header-shell bw-editorial-header">
+    <div class="bw-header-utilities">
         {{ parent() }}
+        {% if theme_config('bw-dark-mode-enabled') == 1 %}
+            {% sw_include '@BroWorldTheme/storefront/layout/header/appearance.html.twig' %}
+        {% endif %}
     </div>
 {% endblock %}
 
-{% block layout_header_actions_cart %}
-    {% if theme_config('bw-dark-mode-enabled') == 1 %}
-        <div class="col-auto bw-appearance-control">
-            <label class="visually-hidden" for="bw-appearance-select">{{ 'broWorldTheme.appearance.label'|trans }}</label>
-            <select id="bw-appearance-select" class="form-select form-select-sm" data-bw-appearance-select>
-                <option value="system">{{ 'broWorldTheme.appearance.system'|trans }}</option>
-                <option value="light">{{ 'broWorldTheme.appearance.light'|trans }}</option>
-                <option value="dark">{{ 'broWorldTheme.appearance.dark'|trans }}</option>
-            </select>
+{% block layout_header_navigation %}
+    {% set layout = theme_config('bw-header-layout') %}
+    <div class="bw-header-shell bw-header-layout-{{ layout in [2,3] ? layout : 1 }}">
+        <div class="row align-items-center header-row bw-header-grid">
+            {{ block('layout_header_logo') }}
+            {{ block('layout_header_search') }}
+            {{ block('layout_header_actions') }}
         </div>
-    {% endif %}
-    {{ parent() }}
+    </div>
 {% endblock %}

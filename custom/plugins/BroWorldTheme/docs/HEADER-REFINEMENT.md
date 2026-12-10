@@ -1,0 +1,3 @@
+# Phase 2 — Header refinement
+
+The header now assembles native logo/search/actions Twig blocks into one responsive grid. Appearance selection moves to utilities; search, account, wishlist, cart and mobile menu retain their native blocks. Header grid rules are consolidated into navigation.scss instead of overlapping editorial/customizer/visual-corrections rules. Three desktop variants remain; mobile shares a compact two-row structure. Test at 320, 390, 768, 1024 and 1440 px, including mobile search collapse, menu, long cart totals, ESI and dark mode. No browser validation or production deployment performed.
