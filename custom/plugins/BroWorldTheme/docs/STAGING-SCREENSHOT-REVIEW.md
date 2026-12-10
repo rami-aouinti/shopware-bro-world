@@ -1,0 +1,3 @@
+# Production screenshot corrections
+
+Reviewed six user screenshots. Minimal checkout header now has a constrained logo and configured contact link instead of demo hotline. Product cards group heading and purchase separately without native description/variant placeholders. Product gallery capped and empty delivery panel removed; duplicate manufacturer label removed from buy widget. Homepage image height constrained and category grid uses available width. Offcanvas density improved. Demo CMS building image and DummyJSON category names are database content, not replaced by this code. Actual screenshots and deployment verification pending. No changes to main or production.

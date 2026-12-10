@@ -1,0 +1,26 @@
+{% sw_extends '@Storefront/storefront/layout/header/header-minimal.html.twig' %}
+
+{% block layout_header_minimal_row %}
+    <div class="header-minimal-row bw-checkout-header">
+        {% block layout_header_minimal_logo %}
+            <div class="header-minimal-logo bw-checkout-logo">
+                {% sw_include '@Storefront/storefront/layout/header/logo.html.twig' %}
+            </div>
+        {% endblock %}
+        {% block layout_header_minimal_contact %}
+            {% if config('core.basicInformation.contactPage') %}
+                <div class="header-minimal-contact bw-checkout-support">
+                    <a href="{{ path('frontend.cms.page.full', {id: config('core.basicInformation.contactPage')}) }}">{{ 'broWorldTheme.footer.contact'|trans }}</a>
+                </div>
+            {% endif %}
+        {% endblock %}
+        {% block layout_header_minimal_button %}
+            <div class="header-minimal-back-to-shop">
+                <a class="btn btn-outline-primary header-minimal-back-to-shop-button" href="{{ path('frontend.home.page') }}">{{ 'checkout.finishButtonBackToShop'|trans|striptags }}</a>
+            </div>
+        {% endblock %}
+        {% if config('core.cart.wishlistEnabled') %}
+            {{ block('layout_header_minimal_wishlist') }}
+        {% endif %}
+    </div>
+{% endblock %}

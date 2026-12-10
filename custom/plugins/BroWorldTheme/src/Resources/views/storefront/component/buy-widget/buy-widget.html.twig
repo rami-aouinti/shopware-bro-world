@@ -1,14 +1,12 @@
 {% sw_extends '@Storefront/storefront/component/buy-widget/buy-widget.html.twig' %}
 
 {% block buy_widget_data %}
-    {% if app.request.attributes.get('_route') == 'frontend.detail.page' %}
-        {% if product.manufacturer and product.manufacturer.translated.name %}
-            <div class="bw-detail-product-meta">
-                <span class="bw-detail-manufacturer">{{ product.manufacturer.translated.name }}</span>
-            </div>
-        {% endif %}
+    <div class="bw-detail-offer">{{ parent() }}</div>
+{% endblock %}
+
+{% block buy_widget_delivery_informations %}
+    {% set deliveryContent %}{% sw_include '@Storefront/storefront/component/delivery-information.html.twig' %}{% endset %}
+    {% if deliveryContent|striptags|trim %}
+        <div class="product-detail-delivery-information">{{ deliveryContent|raw }}</div>
     {% endif %}
-    <div class="bw-detail-offer">
-        {{ parent() }}
-    </div>
 {% endblock %}

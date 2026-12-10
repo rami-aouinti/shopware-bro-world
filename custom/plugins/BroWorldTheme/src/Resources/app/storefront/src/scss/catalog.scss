@@ -1,9 +1,9 @@
 // Product card design owner. Native Shopware price, tax, badge and purchase blocks remain intact.
-.product-box { position:relative; height:100%; min-width:0; border:1px solid var(--bw-line); border-radius:8px; background:var(--bw-card-bg,#fff); box-shadow:none; overflow:hidden; transition:box-shadow .15s ease; }
-.product-box .card-body { padding:.65rem; display:flex; flex-direction:column; min-width:0; height:100%; }
-.product-box .product-image-wrapper { position:relative; aspect-ratio:1/1; height:auto; min-height:0; margin-bottom:.75rem; background:#f5f6f8; border-radius:6px; overflow:hidden; display:grid; place-items:center; }
+.product-box { position:relative; height:auto; min-width:0; border:1px solid var(--bw-line); border-radius:8px; background:var(--bw-card-bg,#fff); box-shadow:none; overflow:hidden; transition:box-shadow .15s ease; }
+.product-box .card-body { padding:.65rem; display:flex; flex-direction:column; min-width:0; height:auto; }
+.product-box .product-image-wrapper { position:relative; aspect-ratio:4/3; height:auto; min-height:0; margin-bottom:.75rem; background:#f5f6f8; border-radius:6px; overflow:hidden; display:grid; place-items:center; }
 .product-box .product-image-link { width:100%; height:100%; padding:.65rem; }
-.product-box .product-image { width:100%; height:100%; max-width:100%; max-height:100%; object-fit:contain; padding:.85rem; transition:transform .2s ease; }
+.product-box .product-image { width:100%; height:100%; max-width:100%; max-height:100%; object-fit:contain; padding:0; transition:transform .2s ease; }
 .product-box .product-image.is-cover { object-fit:cover; padding:0; }
 .product-box .product-image-placeholder { max-width:60%; max-height:60%; }
 .product-box .product-info { display:flex; flex-direction:column; flex:1; min-width:0; padding:.15rem .15rem 0; }
@@ -15,7 +15,7 @@
 .product-box .product-description { display:none; }
 .product-box .product-variant-characteristics { height:auto; min-height:0; margin-bottom:.25rem; }
 .product-box .product-variant-characteristics-text { font-size:.75rem; color:var(--bw-card-muted,#64748b); }
-.product-box .product-price-info { margin-top:auto; padding-top:.35rem; }
+.product-box .product-price-info { margin-top:0; padding-top:.35rem; }
 .product-box .product-price-unit { min-height:0; height:auto; margin:0; font-size:.72rem; }
 .product-box .product-price-unit:empty { display:none; }
 .product-box .product-cheapest-price { min-height:0; height:auto; font-size:.75rem; }
@@ -61,3 +61,20 @@
 .product-box .product-action .btn-detail:hover { border-color:var(--bw-primary); }
 .product-box .bw-product-brand:empty,.product-box .bw-product-rating:empty { display:none; }
 .product-box .product-price-tax-link { padding-inline:0; }
+
+/* Compact commerce cards: no native fixed-height content reservation. */
+.product-box .bw-card-info { flex:0 0 auto; display:grid; gap:.65rem; }
+.product-box .bw-card-heading,.product-box .bw-card-purchase { min-width:0; }
+.product-box .bw-card-heading { min-height:3.75rem; }
+.product-box .bw-card-purchase { display:grid; gap:.35rem; }
+.product-box .bw-card-purchase .product-price-info,.product-box .bw-card-purchase .product-action { margin:0; }
+.product-box .bw-card-purchase .product-price-info { padding:0; }
+.product-box .bw-card-purchase .product-price-tax-link { line-height:1.35; }
+.product-box .bw-card-info .product-name { min-height:0; margin-bottom:0; }
+.product-box .bw-card-info .product-name-headline { margin:0; }
+.product-box .product-image-wrapper:has(.bw-product-image-link) { height:clamp(170px,19vw,250px); aspect-ratio:auto; }
+.product-box .bw-product-image-link { display:grid; place-items:center; }
+.product-box .bw-product-image-link .product-image { width:100%; height:100%; max-height:100%; object-fit:contain; padding:0; }
+.cms-listing-col .product-box { height:100%; border:1px solid var(--bw-line); border-radius:6px; background:var(--bw-card-bg,#fff); }
+.cms-listing-col .product-box .card-body { padding:.75rem; height:auto; }
+@media(max-width:575.98px) { .product-box .product-image-wrapper:has(.bw-product-image-link) { height:155px; } .cms-listing-col .product-box .card-body { padding:.45rem; } }
