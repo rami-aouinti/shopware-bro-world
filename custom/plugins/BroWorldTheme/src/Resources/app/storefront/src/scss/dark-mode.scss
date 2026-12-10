@@ -51,9 +51,9 @@
     .btn-outline-primary,.btn-outline-secondary {color:#bfdbfe;border-color:#60a5fa;}
     .product-box .bw-product-brand,.content-main .breadcrumb-link,.account .account-welcome p,.product-detail-tax-container {color:#b6c2d2;}
     .product-box .product-image-wrapper,.cms-element-product-listing .product-box .product-image-wrapper,.bw-showcase .product-box .product-image-wrapper,
-    .gallery-slider-image-container,.gallery-slider-single-image {background:#f7f7f5;}
+    .gallery-slider-image-container,.gallery-slider-single-image {background:var(--bw-media-bg);}
     .bw-commerce-hero-product,.bw-home-category,.bw-material-drawer-header,.bw-material-drawer-body,.bw-listing-toolbar { background:var(--bw-card-bg); color:var(--bw-ink); border-color:var(--bw-line); }
-    .bw-commerce-hero-image { background:#f5f6f8; border-radius:var(--bw-material-radius); }
+    .bw-commerce-hero-image { background:var(--bw-media-bg); border-radius:var(--bw-material-radius); }
     .bw-material-drawer-header .offcanvas-close { color:var(--bw-ink); background:var(--bw-surface); }
     .pagination .page-item.active .page-link { background:#174a85; color:#fff; border-color:#174a85; }
     .bw-account-shell .bw-account-avatar { background:#174a85; color:#fff; }

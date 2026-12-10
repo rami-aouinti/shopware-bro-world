@@ -1,10 +1,10 @@
 // Compact catalogue. Native listing pagination, filter state and AJAX remain intact.
-.cms-element-product-listing { padding:0; background:var(--bw-header,#fff); }
-.bw-listing-toolbar { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:.75rem; padding:0 0 .85rem; border-bottom:1px solid var(--bw-line); margin-bottom:1rem; }
+.cms-element-product-listing { padding:0; background:transparent; }
+.bw-listing-toolbar { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:.75rem; padding:.65rem .85rem; border:1px solid var(--bw-line); border-radius:var(--bw-panel-radius); background:var(--bw-card-bg); margin-bottom:1rem; }
 .bw-listing-count { font-size:.875rem; font-weight:550; color:var(--bw-card-muted,#64748b); }
 .bw-listing-sort { min-width:min(100%,190px); }
 .bw-listing-sort .sorting { margin:0; }
-.bw-listing-sort .sorting-select { width:100%; min-height:40px; border-radius:4px; background-color:var(--bw-header,#fff); color:var(--bw-ink); }
+.bw-listing-sort .sorting-select { width:100%; min-height:40px; border-radius:var(--bw-control-radius); background-color:var(--bw-card-bg); color:var(--bw-ink); }
 .bw-filter-heading { font-size:1.05rem; font-weight:650; color:var(--bw-ink); padding:.75rem 0; margin:0; border-bottom:1px solid var(--bw-line); }
 .cms-section-sidebar .cms-section-sidebar-sidebar-content { background:transparent; min-width:0; }
 .cms-section-sidebar .cms-section-sidebar-main-content { min-width:0; }
@@ -14,11 +14,11 @@
 .filter-panel.is--sidebar .filter-panel-item-dropdown { box-shadow:none; border-radius:0; padding:.5rem 0 .75rem; }
 .filter-panel.is--sidebar .filter-panel-active-container:not(:empty) { padding:.75rem 0; }
 .filter-panel .filter-multi-select-list-item { font-size:.85rem; }
-.filter-panel .filter-active { font-size:.75rem; border-radius:4px; }
+.filter-panel .filter-active { font-size:.75rem; border-radius:var(--bw-control-radius); }
 .cms-element-product-listing .cms-listing-row { --bs-gutter-x:clamp(.65rem,1.3vw,1.2rem); --bs-gutter-y:clamp(1rem,2vw,1.5rem); }
 .cms-element-product-listing .cms-listing-col { min-width:0; }
 .cms-element-product-listing .pagination { justify-content:center; flex-wrap:wrap; margin:1.5rem 0 .5rem; gap:.25rem; }
-.cms-element-product-listing .pagination .page-link { border-radius:4px; margin:0; min-width:36px; }
+.cms-element-product-listing .pagination .page-link { border-radius:var(--bw-control-radius); margin:0; min-width:36px; }
 @media(min-width:992px) {
     .cms-section-sidebar:has(.cms-element-product-listing) > .row { --bs-gutter-x:clamp(1.25rem,3vw,2.5rem); }
     .cms-section-sidebar:has(.cms-element-product-listing) > .row > .cms-section-sidebar-sidebar-content { flex:0 0 23%; max-width:23%; }

@@ -42,3 +42,9 @@
         </div>
     </div>
 {% endblock %}
+
+{# Preserve native responsive thumbnail sizes and lazy loading; only add decode hint. #}
+{% block component_product_box_image_thumbnail %}
+    {% set attributes = attributes|merge({decoding:'async'}) %}
+    {{ parent() }}
+{% endblock %}

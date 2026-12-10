@@ -1,0 +1,17 @@
+{% sw_extends '@Storefront/storefront/component/form/form-input.html.twig' %}
+
+{% block component_form_input_input %}
+    {% if type == 'password' %}
+        <div class="bw-password-field">
+            {{ parent() }}
+            <button type="button" class="btn btn-outline-secondary bw-password-toggle" hidden
+                    data-bw-password-toggle aria-controls="{{ id }}" aria-pressed="false"
+                    data-show-label="{{ 'broWorldTheme.password.show'|trans|striptags }}"
+                    data-hide-label="{{ 'broWorldTheme.password.hide'|trans|striptags }}">
+                {{ 'broWorldTheme.password.show'|trans|sw_sanitize }}
+            </button>
+        </div>
+    {% else %}
+        {{ parent() }}
+    {% endif %}
+{% endblock %}

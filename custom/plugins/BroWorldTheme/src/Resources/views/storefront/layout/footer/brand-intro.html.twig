@@ -5,7 +5,7 @@
     <div class="bw-footer-brand">
         <a href="{{ path('frontend.home.page') }}" class="bw-footer-brand-link">
             {% if theme_config('sw-logo-desktop') %}
-                <img src="{{ theme_config('sw-logo-desktop')|sw_encode_url }}" alt="BroWorld Shop" loading="lazy" decoding="async">
+                <img src="{{ theme_config('sw-logo-desktop')|sw_encode_url }}" alt="BroWorld Shop" loading="lazy" decoding="async" fetchpriority="low">
             {% else %}
                 <span>BroWorld Shop</span>
             {% endif %}
