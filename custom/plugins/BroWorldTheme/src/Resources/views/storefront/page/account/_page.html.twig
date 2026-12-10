@@ -10,9 +10,9 @@
             {% endif %}
         {% endblock %}
         {% block page_account_main %}
-            <div class="account-content-main bw-account-main">
+            <section class="account-content-main bw-account-main" aria-label="{{ 'account.myAccount'|trans|striptags }}">
                 {% block page_account_main_content %}{% endblock %}
-            </div>
+            </section>
         {% endblock %}
     </div>
 {% endblock %}

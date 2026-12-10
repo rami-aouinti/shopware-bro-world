@@ -1,0 +1,26 @@
+// Customer surfaces use the Material foundation, not Vuetify markup.
+.bw-material-checkout-summary,.checkout .checkout-product-table,.checkout .checkout-card,
+.checkout .confirm-address .card,.checkout .confirm-payment-shipping .card,
+.bw-empty-cart,.bw-auth .login-card,.bw-auth .register-card,
+.bw-account-shell .account-menu-inner,.bw-account-dashboard-grid .account-overview-card .card,
+.bw-profile-grid .card,.bw-address-book-manager .card,.bw-order-list > .order-table {
+    @include bw-material-panel;
+}
+.bw-material-checkout-summary { padding:clamp(1rem,2vw,1.5rem); }
+.bw-material-checkout-summary .checkout-aside-summary { background:transparent; }
+.bw-checkout-progress { padding:.85rem 1rem; border:1px solid var(--bw-line); border-radius:var(--bw-material-radius); background:var(--bw-card-bg); }
+.bw-checkout-progress li[aria-current=step] .bw-step-number { background:var(--bw-surface); font-weight:700; }
+.bw-material-checkout-main .checkout-product-table .card-body { padding:clamp(.65rem,1.5vw,1.25rem); }
+.bw-material-order-finish { display:grid; gap:1rem; }
+.bw-material-order-finish .checkout-product-table { margin:0; }
+.bw-auth .form-label,.bw-account-shell .form-label,.checkout .form-label { font-weight:var(--bw-material-weight); }
+.bw-auth .form-control,.bw-auth .form-select,.bw-account-shell .form-control,.bw-account-shell .form-select,.checkout .form-control,.checkout .form-select { border-radius:var(--bw-material-radius); }
+.bw-account-shell .bw-account-identity { border-radius:var(--bw-material-radius) var(--bw-material-radius) 0 0; }
+.bw-account-shell .account-aside-item.is-active { background:var(--bw-surface); color:var(--bw-primary); }
+.bw-account-dashboard-grid .card-title,.bw-profile-grid .card-title { font-weight:var(--bw-material-weight); }
+.bw-footer-layout .bw-footer-intro { min-width:0; }
+.footer-main .bw-footer-service-links { margin:0; padding:0; display:grid; gap:.45rem; }
+.footer-main .footer-column-headline { font-weight:var(--bw-material-weight); }
+.footer-main .footer-logo { border-radius:var(--bw-material-radius); }
+.footer-main .footer-column-content-inner,.footer-main .footer-link { overflow-wrap:anywhere; }
+@media(max-width:767.98px) { .bw-checkout-progress { padding:.65rem; } .bw-material-checkout-summary { margin-top:.75rem; } }

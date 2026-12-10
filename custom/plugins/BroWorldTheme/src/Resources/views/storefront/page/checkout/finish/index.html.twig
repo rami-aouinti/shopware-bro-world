@@ -1,0 +1,9 @@
+{% sw_extends '@Storefront/storefront/page/checkout/finish/index.html.twig' %}
+
+{% block page_checkout_finish %}
+    {% sw_include '@BroWorldTheme/storefront/page/checkout/progress.html.twig' with {active:'finish'} %}
+    <div class="bw-material-order-finish">
+        {{ block('page_checkout_finish_details') }}
+        {{ block('page_checkout_finish_product_table') }}
+    </div>
+{% endblock %}

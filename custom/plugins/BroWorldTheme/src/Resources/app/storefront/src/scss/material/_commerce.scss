@@ -15,12 +15,6 @@
     .checkout #confirmFormSubmit:hover,
     .bw-auth .btn-primary:hover { box-shadow:var(--bw-material-button-hover-shadow); }
 }
-.bw-auth .login-card,.bw-auth .register-card,
-.bw-account-dashboard-grid .account-overview-card .card,
-.bw-profile-grid .card,
-.checkout .checkout-aside-container {
-    @include bw-material-panel;
-}
 .bw-card-purchase .product-price { font-weight:$bw-md-font-weight-bolder; }
 .bw-card-heading .bw-product-brand { font-size:var(--bw-material-text-xs); }
 .bw-header-grid .header-search-form .form-control,
