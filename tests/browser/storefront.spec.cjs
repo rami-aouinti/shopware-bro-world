@@ -63,3 +63,31 @@ test('search and account login', async ({ page }, testInfo) => {
   await input.clear();
   expect(errors).toEqual([]);
 });
+
+
+test('checkout cart layout keeps summary alongside products on desktop', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(base, { waitUntil: 'load' });
+  const product = page.locator('a.bw-commerce-hero-product').first();
+  // Demo data is available in the disposable Dockware storefront.
+  await expect(product).toBeVisible();
+  await product.click();
+  const buy = page.locator('form[data-add-to-cart] button[type="submit"]').first();
+  await expect(buy).toBeVisible();
+  await buy.click();
+  await expect(page.locator('.offcanvas-cart')).toBeVisible();
+  await page.goto(base + '/checkout/cart', { waitUntil: 'load' });
+  const main = page.locator('.checkout > .checkout-container > .checkout-main');
+  const aside = page.locator('.checkout > .checkout-container > .checkout-aside');
+  await expect(main).toBeVisible();
+  await expect(aside).toBeVisible();
+  const m = await main.boundingBox();
+  const a = await aside.boundingBox();
+  expect(a.x).toBeGreaterThanOrEqual(m.x + m.width - 1);
+  expect(Math.abs(a.y - m.y)).toBeLessThan(12);
+  await page.setViewportSize({ width: 375, height: 900 });
+  const mobileMain = await main.boundingBox();
+  const mobileAside = await aside.boundingBox();
+  expect(mobileAside.y).toBeGreaterThanOrEqual(mobileMain.y + mobileMain.height - 1);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1)).toBe(true);
+});
