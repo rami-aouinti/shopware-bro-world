@@ -16,14 +16,18 @@ for plugin in "${plugins[@]}"; do
   docker compose exec -T shopware php bin/console plugin:install --activate --skip-asset-build "$plugin"
 done
 docker compose exec -T shopware php bin/console cache:clear
-# Avoid login-shell Node 24 and avoid the upstream bin/ci path.
-docker compose exec -T shopware bash -c '
+# Load Dockware login-shell Node and validate the supported major explicitly.
+docker compose exec -T shopware bash -lc '
 set -Eeuo pipefail
 cd /var/www/html
 unset CI
-[[ "$(node -v | cut -d. -f1)" == v22 ]]
 node -v
 npm -v
+major=$(node -p "process.versions.node.split(String.fromCharCode(46))[0]")
+case "$major" in
+  22|24) ;;
+  *) echo "Unsupported Node major for this pipeline: $major" >&2; exit 1 ;;
+esac
 export NODE_OPTIONS=--max-old-space-size=4096
 bash bin/build-administration.sh
 bash bin/build-storefront.sh

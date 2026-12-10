@@ -18,6 +18,8 @@ jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    env:
+      COMPOSE_PROJECT_NAME: shopware-frontend-ci
     steps:
       - uses: actions/checkout@v4
       - name: Build Administration and Storefront
@@ -29,6 +31,7 @@ jobs:
           path: .production/ci-release/
           if-no-files-found: error
           retention-days: 14
+          include-hidden-files: true
       - name: Diagnostics
         if: failure()
         run: docker compose ps
