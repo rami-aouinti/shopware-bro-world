@@ -1,0 +1,11 @@
+:root {
+    --bw-material-elevation: #{$bw-md-card-box-shadow};
+    --bw-material-button-shadow: #{$bw-md-btn-shadow};
+    --bw-material-button-hover-shadow: #{$bw-md-btn-shadow-hover};
+    --bw-material-radius: #{$bw-md-border-radius-lg};
+    --bw-material-radius-large: #{$bw-md-border-radius-xl};
+    --bw-material-text-sm: #{$bw-md-font-size-sm};
+    --bw-material-text-xs: #{$bw-md-font-size-xs};
+    --bw-material-weight: #{$bw-md-font-weight-bold};
+}
+body { line-height:$bw-md-line-height-base; }

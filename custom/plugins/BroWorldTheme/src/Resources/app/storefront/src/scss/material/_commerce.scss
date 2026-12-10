@@ -1,0 +1,48 @@
+// Native Shopware selectors; no Vuetify runtime or utility-class overrides.
+.bw-card-purchase .btn-primary,
+.bw-detail-purchase .btn-buy,
+.checkout .begin-checkout-btn,
+.checkout #confirmFormSubmit,
+.bw-auth .btn-primary {
+    box-shadow:var(--bw-material-button-shadow);
+    font-weight:var(--bw-material-weight);
+    border-radius:var(--bw-material-radius);
+}
+@media (hover:hover) {
+    .bw-card-purchase .btn-primary:hover,
+    .bw-detail-purchase .btn-buy:hover,
+    .checkout .begin-checkout-btn:hover,
+    .checkout #confirmFormSubmit:hover,
+    .bw-auth .btn-primary:hover { box-shadow:var(--bw-material-button-hover-shadow); }
+}
+.cms-listing-col .product-box,
+.bw-auth .login-card,.bw-auth .register-card,
+.bw-account-dashboard-grid .account-overview-card .card,
+.bw-profile-grid .card,
+.checkout .checkout-aside-container {
+    @include bw-material-panel;
+}
+.bw-card-purchase .product-price { font-weight:$bw-md-font-weight-bolder; }
+.bw-card-heading .bw-product-brand { font-size:var(--bw-material-text-xs); }
+.bw-header-grid .header-search-form .form-control,
+.bw-auth .form-control,.bw-auth .form-select,
+.bw-account-shell .form-control,.bw-account-shell .form-select,
+.checkout .form-control,.checkout .form-select {
+    padding:$bw-md-input-padding-y $bw-md-input-padding-x;
+}
+.bw-auth .form-control:focus-visible,.bw-auth .form-select:focus-visible,
+.bw-account-shell .form-control:focus-visible,.bw-account-shell .form-select:focus-visible,
+.checkout .form-control:focus-visible,.checkout .form-select:focus-visible { @include bw-material-focus; }
+.bw-pagination .page-item.active .page-link { box-shadow:var(--bw-material-button-hover-shadow); }
+.bw-pagination .page-item:not(.active) .page-link { border:1px solid var(--bw-line); }
+.bw-account-shell .table thead th,
+.checkout .cart-table-header {
+    font-size:var(--bw-material-text-xs);
+    font-weight:var(--bw-material-weight);
+    letter-spacing:.025em;
+}
+.bw-account-shell .table thead th { padding-block:$bw-md-thead-th-p; }
+.bw-account-shell .account-aside-item.is-active {
+    border-radius:var(--bw-material-radius);
+    box-shadow:0 2px 6px rgba(0,0,0,.06);
+}
