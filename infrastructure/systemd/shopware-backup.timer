@@ -1,0 +1,9 @@
+[Unit]
+Description=Daily BroWorld Shopware backup
+[Timer]
+OnCalendar=*-*-* 04:15:00 UTC
+Persistent=true
+RandomizedDelaySec=300
+Unit=shopware-backup.service
+[Install]
+WantedBy=timers.target

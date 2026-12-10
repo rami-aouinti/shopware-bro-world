@@ -1,0 +1,15 @@
+[Unit]
+Description=BroWorld Shopware backup and retention
+Requires=docker.service
+After=docker.service
+[Service]
+Type=oneshot
+User=root
+WorkingDirectory=/opt/projects/shopware-bro-world
+Environment=RETENTION_DAYS=14
+UMask=0077
+Nice=10
+IOSchedulingClass=best-effort
+IOSchedulingPriority=7
+ExecStart=/bin/bash scripts/production-backup-daily.sh
+TimeoutStartSec=1800

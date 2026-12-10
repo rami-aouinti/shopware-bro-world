@@ -6,3 +6,6 @@
 **/.phpunit.cache/
 /backups/
 /.production/
+/custom/plugins/.gitignore
+/custom/plugins/DockwareSamplePlugin/
+/custom/plugins/SwagPlatformDemoData/
