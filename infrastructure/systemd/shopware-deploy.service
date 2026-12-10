@@ -1,0 +1,16 @@
+[Unit]
+Description=BroWorld Shopware continuous deployment
+Requires=docker.service
+After=docker.service network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=root
+WorkingDirectory=/opt/projects/shopware-bro-world
+UMask=0077
+Nice=5
+IOSchedulingClass=best-effort
+IOSchedulingPriority=6
+ExecStart=/bin/bash /usr/local/lib/broworld-shopware/auto-deploy.sh
+TimeoutStartSec=45min

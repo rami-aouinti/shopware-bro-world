@@ -31,6 +31,7 @@ if [[ -n "$plan" ]]; then
   done <<< "$plan"
 fi
 php bin/console cache:clear --no-interaction
+php bin/console theme:refresh --no-interaction
 php bin/console theme:compile --active-only --no-interaction
 php bin/console cache:clear --no-interaction
 php bin/console plugin:list

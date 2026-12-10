@@ -30,3 +30,7 @@ docker push "$image"
 digest=$(docker image inspect "$image" --format '{{range .RepoDigests}}{{println .}}{{end}}' | grep -F 'ghcr.io/rami-aouinti/shopware-bro-world@sha256:' | head -1)
 test -n "$digest"
 printf '### Runtime image\n\n`%s`\n\n`%s`\n' "$image" "$digest" >> "${GITHUB_STEP_SUMMARY:?}"
+
+# Publish an exact digest contract for the pull-based deployment agent.
+mkdir -p .production/runtime-release
+printf '%s\n%s\n' "$sha" "$digest" > .production/runtime-release/release.txt
