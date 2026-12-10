@@ -67,3 +67,32 @@ html[data-bw-appearance="dark"]:has(body.bw-appearance-enabled) { @include bw-da
 @media (prefers-color-scheme: dark) {
     html:not([data-bw-appearance]):has(body.bw-appearance-enabled) { @include bw-dark-surfaces; }
 }
+
+/* Purchase buttons use the configured palette, including dark appearance. */
+:root {
+    --bw-buy-bg: #{$sw-color-brand-primary};
+    --bw-buy-hover: #{darken($sw-color-brand-primary, 8%)};
+    --bw-buy-ink: #{color-contrast($sw-color-brand-primary)};
+}
+body :is(.btn-buy,.bw-card-purchase .btn-primary,form[data-add-to-cart] button[type="submit"]) {
+    --bs-btn-bg:var(--bw-buy-bg);
+    --bs-btn-border-color:var(--bw-buy-bg);
+    --bs-btn-color:var(--bw-buy-ink);
+    --bs-btn-hover-bg:var(--bw-buy-hover);
+    --bs-btn-hover-border-color:var(--bw-buy-hover);
+    --bs-btn-hover-color:var(--bw-buy-ink);
+    --bs-btn-active-bg:var(--bw-buy-hover);
+    --bs-btn-active-border-color:var(--bw-buy-hover);
+    --bs-btn-active-color:var(--bw-buy-ink);
+    --bs-btn-disabled-bg:var(--bw-buy-bg);
+    --bs-btn-disabled-border-color:var(--bw-buy-bg);
+    --bs-btn-disabled-color:var(--bw-buy-ink);
+    background-color:var(--bw-buy-bg);
+    border-color:var(--bw-buy-bg);
+    color:var(--bw-buy-ink);
+}
+body :is(.btn-buy,.bw-card-purchase .btn-primary,form[data-add-to-cart] button[type="submit"]):is(:hover,:active):not(:disabled):not(.disabled) {
+    background-color:var(--bw-buy-hover);
+    border-color:var(--bw-buy-hover);
+    color:var(--bw-buy-ink);
+}

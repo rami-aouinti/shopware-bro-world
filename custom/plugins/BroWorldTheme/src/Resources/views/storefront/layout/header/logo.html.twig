@@ -2,7 +2,8 @@
 
 {% block layout_header_logo_image %}
     {% if theme_config('sw-logo-desktop') %}
-        {{ parent() }}
+        <span class="bw-logo-tile">{{ parent() }}</span>
+        <span class="bw-brand-name" aria-hidden="true">Bro World <strong>Shop</strong></span>
     {% else %}
     <span class="bw-wordmark">
         <svg class="bw-brand-mark" viewBox="0 0 48 48" fill="none" aria-hidden="true" focusable="false">
@@ -10,7 +11,7 @@
             <path d="M12 14h10a6 6 0 0 1 4 10 6 6 0 0 1-4 10H12V14Zm5 5v4h5a2 2 0 0 0 0-4h-5Zm0 9v1h5a2 2 0 0 0 0-4h-5v3Z" fill="white"/>
             <path d="m28 15 3 17 4-9 4 9 3-17" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
-        <span>BroWorld <small>{{ 'broWorldTheme.brand.tagline'|trans }}</small></span>
+        <span class="bw-brand-name">Bro World <strong>Shop</strong></span>
     </span>
     {% endif %}
 {% endblock %}

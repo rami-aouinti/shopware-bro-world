@@ -44,12 +44,12 @@
             const apply = () => {
                 const dark = mode === 'dark' || (mode === 'system' && media.matches);
                 root.dataset.bwAppearance = dark ? 'dark' : 'light';
-                document.querySelectorAll('[data-bw-appearance-select]').forEach(select => { select.value = mode; });
+                document.querySelectorAll('[data-bw-appearance-mode]').forEach(button => { button.setAttribute('aria-pressed', String(button.dataset.bwAppearanceMode === mode)); });
             };
-            document.addEventListener('change', event => {
-                const select = event.target;
-                if (!(select instanceof Element) || !select.matches('[data-bw-appearance-select]') || !valid(select.value)) return;
-                mode = select.value;
+            document.addEventListener('click', event => {
+                const button = event.target instanceof Element ? event.target.closest('[data-bw-appearance-mode]') : null;
+                if (!button || !valid(button.dataset.bwAppearanceMode)) return;
+                mode = button.dataset.bwAppearanceMode;
                 try { localStorage.setItem(key, mode); } catch (_) {}
                 apply();
             });

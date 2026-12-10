@@ -1,8 +1,11 @@
-<div class="bw-appearance-control">
-            <label class="visually-hidden" for="bw-appearance-select">{{ 'broWorldTheme.appearance.label'|trans }}</label>
-            <select id="bw-appearance-select" class="form-select form-select-sm" data-bw-appearance-select>
-                <option value="system">{{ 'broWorldTheme.appearance.system'|trans }}</option>
-                <option value="light">{{ 'broWorldTheme.appearance.light'|trans }}</option>
-                <option value="dark">{{ 'broWorldTheme.appearance.dark'|trans }}</option>
-            </select>
-        </div>
+<div class="bw-appearance-control" role="group" aria-label="{{ 'broWorldTheme.appearance.label'|trans|striptags }}">
+    {% for mode in ['system', 'light', 'dark'] %}
+        <button type="button" class="bw-appearance-button" data-bw-appearance-mode="{{ mode }}" aria-pressed="{{ mode == 'system' ? 'true' : 'false' }}" aria-label="{{ ('broWorldTheme.appearance.' ~ mode)|trans|striptags }}" title="{{ ('broWorldTheme.appearance.' ~ mode)|trans|striptags }}">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                {% if mode == 'system' %}<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M12 17v4m-4 0h8"/>
+                {% elseif mode == 'light' %}<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>
+                {% else %}<path d="M20.5 14.5A9 9 0 0 1 9.5 3.5a9 9 0 1 0 11 11Z"/>{% endif %}
+            </svg>
+        </button>
+    {% endfor %}
+</div>
