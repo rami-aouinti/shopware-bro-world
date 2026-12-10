@@ -29,6 +29,11 @@
     "home": {
       "categories": "Nach Kategorie einkaufen",
       "discover": "Entdecke unsere Kollektionen"
+    },
+    "checkout": {
+      "progress": "Bestellfortschritt",
+      "review": "Bestellung prüfen",
+      "complete": "Bestätigung"
     }
   }
 }

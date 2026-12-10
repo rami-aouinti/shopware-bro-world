@@ -29,6 +29,11 @@
     "home": {
       "categories": "Shop by category",
       "discover": "Explore our collections"
+    },
+    "checkout": {
+      "progress": "Checkout progress",
+      "review": "Review order",
+      "complete": "Confirmation"
     }
   }
 }
