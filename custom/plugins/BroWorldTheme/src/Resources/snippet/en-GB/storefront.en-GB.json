@@ -15,7 +15,10 @@
       "description": "Discover products and collections at BroWorld Shop.",
       "newsletter": "Newsletter",
       "subscribe": "Discover the newsletter",
-      "follow": "Follow us"
+      "follow": "Follow us",
+      "contact": "Customer service",
+      "contactForm": "Contact form",
+      "account": "My account"
     },
     "appearance": {
       "label": "Appearance",

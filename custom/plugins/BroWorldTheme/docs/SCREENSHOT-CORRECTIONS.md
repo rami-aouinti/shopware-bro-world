@@ -1,0 +1,3 @@
+# Screenshot-driven corrections
+
+The supplied screenshot shows a sparse flat mega menu with native column separators and large vertical gaps, a small logo, and an almost empty footer with demo hotline. Replace native category column wrappers with compact grid items while retaining native links and recursion. Footer brand and navigation share one grid, default demo hotline removed in favor of configured contact form and real account/cart routes. No fabricated legal or contact data. Actual legal pages and navigation must be configured in Shopware. Existing saved colors are not overwritten. Browser validation pending; production not changed by this commit.

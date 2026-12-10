@@ -32,3 +32,17 @@
     .footer-main .footer-columns { padding-block: .75rem; }
     .footer-main .footer-column-headline { padding-block: .75rem; }
 }
+
+/* Compact footer layout, including when navigation data is sparse. */
+.footer-main .bw-footer-layout { display:grid; grid-template-columns:minmax(180px,1fr) minmax(0,2fr); gap:2rem; padding:1.5rem 0; align-items:start; }
+.footer-main .bw-footer-intro { padding:0; border:0; display:grid; gap:1rem; }
+.footer-main .footer-columns { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr)); gap:1rem; margin:0; padding:0; border:0; }
+.footer-main .footer-columns > .footer-column { width:auto; padding:0; margin:0; border:0; min-width:0; }
+.footer-main .footer-column-headline { margin:0 0 .65rem; padding:0; }
+.footer-main .footer-column-content-inner { padding:0; }
+.footer-main .footer-column-content-inner ul { margin:0; }
+.footer-main .bw-footer-contact-column .footer-link { display:block; margin-bottom:.45rem; }
+.footer-main .footer-bottom { padding:.85rem 1rem; }
+.footer-main .footer-vat,.footer-main .footer-copyright,.footer-main .footer-service-menu-list { margin:0; padding:.3rem 0; }
+.footer-main .footer-vat p { margin:0; }
+@media(max-width:767.98px) { .footer-main .bw-footer-layout { grid-template-columns:1fr; gap:1rem; padding:1rem 0; } .footer-main .footer-columns { grid-template-columns:1fr; } }
