@@ -1,0 +1,18 @@
+{% sw_extends '@Storefront/storefront/utilities/offcanvas.html.twig' %}
+
+{% block utilities_offcanvas_header %}
+    <div class="offcanvas-header bw-material-drawer-header">
+        {% block utilities_offcanvas_close %}
+            <button type="button" class="btn btn-secondary offcanvas-close js-offcanvas-close">
+                <span class="bw-drawer-close-symbol" aria-hidden="true">{{ block('utilities_offcanvas_close_icon') }}</span>
+                <span>{{ block('utilities_offcanvas_close_text') }}</span>
+            </button>
+        {% endblock %}
+    </div>
+{% endblock %}
+
+{% block utilities_offcanvas_content_container %}
+    <div class="offcanvas-body bw-material-drawer-body">
+        {% block utilities_offcanvas_content %}{% endblock %}
+    </div>
+{% endblock %}

@@ -1,0 +1,15 @@
+// Material elevation for native Bootstrap overlays. No changes to overlay JS.
+.dropdown-menu,.modal-content { background:var(--bw-card-bg); color:var(--bw-ink); border:1px solid var(--bw-line); border-radius:var(--bw-material-radius-large); box-shadow:var(--bw-material-elevation); }
+.dropdown-menu .dropdown-item { color:var(--bw-ink); font-size:var(--bw-material-text-sm); }
+.dropdown-menu .dropdown-item:hover,.dropdown-menu .dropdown-item:focus-visible { background:var(--bw-surface); color:var(--bw-primary); }
+.modal-header,.modal-footer { padding:1rem 1.25rem; border-color:var(--bw-line); }
+.modal-body { padding:1.25rem; }
+.modal-title,.offcanvas-title { font-weight:var(--bw-material-weight); }
+.bw-material-drawer-header { border-bottom:1px solid var(--bw-line); background:var(--bw-card-bg); padding:.75rem 1rem; }
+.bw-material-drawer-header .offcanvas-close { display:flex; align-items:center; justify-content:flex-start; gap:.6rem; width:100%; min-height:44px; border:0; color:var(--bw-ink); background:var(--bw-surface); border-radius:var(--bw-material-radius); }
+.bw-drawer-close-symbol { display:inline-flex; align-items:center; }
+.bw-material-drawer-body { padding:1rem; color:var(--bw-ink); background:var(--bw-card-bg); }
+.bw-alert { border-radius:var(--bw-material-radius); }
+.bw-alert .btn-close { flex:none; }
+.bw-pagination .page-link:focus-visible { @include bw-material-focus; }
+@media(max-width:575.98px) { .modal-header,.modal-footer,.modal-body { padding:1rem; } .bw-material-drawer-body { padding:.75rem; } }
