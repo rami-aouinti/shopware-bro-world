@@ -1,0 +1,3 @@
+# Staging mobile composition
+
+Mobile navigation shell and category tree, cart drawer heading/empty state/actions, search input group, filter trigger and account dropdown are composed via native Twig blocks. Keep Shopware AJAX selectors, navigation links, promotion forms, checkout actions and accessibility attributes. No duplicate JS, no backend changes. Mobile product cards retain their previous responsive rules. Validate at 360, 390, 768 and desktop widths with actual browser, guest/customer and empty/populated cart before merging. Previous static validation passed; full frontend build is still pending. Production unchanged.

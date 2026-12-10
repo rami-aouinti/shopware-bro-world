@@ -1,0 +1,26 @@
+{% sw_extends '@Storefront/storefront/component/checkout/offcanvas-cart.html.twig' %}
+
+{% block component_offcanvas_cart_header %}
+    <header class="offcanvas-cart-header bw-drawer-cart-heading">
+        <h4 data-id="off-canvas-headline">{{ 'checkout.cartHeader'|trans|sw_sanitize }}</h4>
+        {% set checkoutItemCounter = page.cart.lineItems|length %}
+        {{ block('component_offcanvas_cart_header_item_counter') }}
+    </header>
+{% endblock %}
+
+{% block component_offcanvas_cart_empty %}
+    <div class="bw-drawer-empty">
+        <span class="bw-drawer-empty-icon" aria-hidden="true">{% sw_icon 'bag' %}</span>
+        {{ parent() }}
+    </div>
+{% endblock %}
+
+{% block component_offcanvas_cart_actions %}
+    <div class="offcanvas-cart-actions bw-drawer-cart-actions">
+        <div class="bw-drawer-promotion">{{ block('component_offcanvas_cart_actions_promotion') }}</div>
+        <div class="bw-drawer-checkout-actions">
+            {{ block('component_offcanvas_cart_actions_checkout') }}
+            {{ block('component_offcanvas_cart_actions_cart') }}
+        </div>
+    </div>
+{% endblock %}

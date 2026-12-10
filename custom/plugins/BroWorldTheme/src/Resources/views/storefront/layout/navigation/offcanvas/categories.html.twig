@@ -1,0 +1,23 @@
+{% sw_extends '@Storefront/storefront/layout/navigation/offcanvas/categories.html.twig' %}
+
+{% block layout_navigation_offcanvas_navigation_categories %}
+    <div class="navigation-offcanvas-content bw-mobile-category-tree{% if isRoot %} navigation-offcanvas-root{% endif %}">
+        <div class="bw-mobile-category-heading">
+            {% if not isRoot %}
+                {% sw_include '@Storefront/storefront/layout/navigation/offcanvas/show-all-link.html.twig' %}
+                {% sw_include '@Storefront/storefront/layout/navigation/offcanvas/active-item-link.html.twig' with {item: active} %}
+                {% sw_include '@Storefront/storefront/layout/navigation/offcanvas/back-link.html.twig' with {item: active} %}
+            {% else %}
+                {% sw_include '@Storefront/storefront/layout/navigation/offcanvas/general-headline.html.twig' %}
+            {% endif %}
+        </div>
+        <ul class="list-unstyled navigation-offcanvas-list bw-mobile-category-list">
+            {% if not isRoot and active.type != 'folder' %}
+                {% sw_include '@Storefront/storefront/layout/navigation/offcanvas/show-active-link.html.twig' with {item: active} %}
+            {% endif %}
+            {% for item in children.tree %}
+                {% sw_include '@Storefront/storefront/layout/navigation/offcanvas/item-link.html.twig' with {item: item, activeId: activeId} %}
+            {% endfor %}
+        </ul>
+    </div>
+{% endblock %}
