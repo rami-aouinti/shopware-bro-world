@@ -13,3 +13,11 @@
         {{ block('page_checkout_aside_actions') }}
     </div>
 {% endblock %}
+
+{% block page_checkout_container %}
+    <div class="checkout-container bw-checkout-layout">
+        {{ block('page_checkout_main') }}
+        {{ block('page_checkout_additional') }}
+        {{ block('page_checkout_aside') }}
+    </div>
+{% endblock %}
