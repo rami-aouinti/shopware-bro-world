@@ -4,6 +4,34 @@
 
 {% block base_body_script %}
     {{ parent() }}
+    <script>
+    (() => {
+        const selector = '[data-bw-password-toggle]';
+        const enable = root => {
+            root.querySelectorAll(selector).forEach(button => { button.hidden = false; });
+        };
+        enable(document);
+        document.addEventListener('click', event => {
+            const button = event.target instanceof Element ? event.target.closest(selector) : null;
+            if (!button) return;
+            const input = button.closest('.bw-password-field')?.querySelector('input');
+            if (!input || input.id !== button.getAttribute('aria-controls') || input.disabled) return;
+            const visible = input.type === 'password';
+            input.type = visible ? 'text' : 'password';
+            button.setAttribute('aria-pressed', String(visible));
+            button.textContent = visible ? button.dataset.hideLabel : button.dataset.showLabel;
+        });
+        // Native AJAX forms may insert new fields after the initial render.
+        const observer = new MutationObserver(records => {
+            for (const record of records) for (const node of record.addedNodes) {
+                if (!(node instanceof Element)) continue;
+                if (node.matches(selector)) node.hidden = false;
+                enable(node);
+            }
+        });
+        observer.observe(document.body, {childList:true, subtree:true});
+    })();
+    </script>
     {% if theme_config('bw-dark-mode-enabled') == 1 %}
         <script>
         (() => {

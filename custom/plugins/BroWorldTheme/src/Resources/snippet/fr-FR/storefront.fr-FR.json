@@ -1,47 +1,51 @@
 {
-  "broWorldTheme": {
-    "brand": {
-      "tagline": "Le commerce avec style"
-    },
-    "usp": {
-      "discover": "Découvrez notre boutique",
-      "collections": "Explorez les collections",
-      "account": "Votre espace client"
-    },
-    "listing": {
-      "count": "%count% produits"
-    },
-    "footer": {
-      "description": "Découvrez les produits et collections de BroWorld Shop.",
-      "newsletter": "Newsletter",
-      "subscribe": "Découvrir la newsletter",
-      "follow": "Suivez-nous",
-      "contact": "Service client",
-      "contactForm": "Formulaire de contact",
-      "account": "Mon compte"
-    },
-    "appearance": {
-      "label": "Apparence",
-      "system": "Système",
-      "light": "Clair",
-      "dark": "Sombre"
-    },
-    "home": {
-      "categories": "Acheter par catégorie",
-      "discover": "Explorez nos collections",
-      "heroTitle": "Trouvez votre prochain coup de cœur",
-      "heroDescription": "Explorez nos collections et découvrez les produits de notre catalogue.",
-      "shopNow": "Explorer la boutique",
-      "recentTitle": "Nouveautés",
-      "recentDescription": "Découvrez les derniers produits ajoutés à notre catalogue."
-    },
-    "checkout": {
-      "progress": "Étapes de commande",
-      "review": "Vérifier la commande",
-      "complete": "Confirmation"
-    },
-    "pagination": {
-      "position": "Page %current% sur %total%"
+    "broWorldTheme": {
+        "brand": {
+            "tagline": "Le commerce avec style"
+        },
+        "usp": {
+            "discover": "Découvrez notre boutique",
+            "collections": "Explorez les collections",
+            "account": "Votre espace client"
+        },
+        "listing": {
+            "count": "%count% produits"
+        },
+        "footer": {
+            "description": "Découvrez les produits et collections de BroWorld Shop.",
+            "newsletter": "Newsletter",
+            "subscribe": "Découvrir la newsletter",
+            "follow": "Suivez-nous",
+            "contact": "Service client",
+            "contactForm": "Formulaire de contact",
+            "account": "Mon compte"
+        },
+        "appearance": {
+            "label": "Apparence",
+            "system": "Système",
+            "light": "Clair",
+            "dark": "Sombre"
+        },
+        "home": {
+            "categories": "Acheter par catégorie",
+            "discover": "Explorez nos collections",
+            "heroTitle": "Trouvez votre prochain coup de cœur",
+            "heroDescription": "Explorez nos collections et découvrez les produits de notre catalogue.",
+            "shopNow": "Explorer la boutique",
+            "recentTitle": "Nouveautés",
+            "recentDescription": "Découvrez les derniers produits ajoutés à notre catalogue."
+        },
+        "checkout": {
+            "progress": "Étapes de commande",
+            "review": "Vérifier la commande",
+            "complete": "Confirmation"
+        },
+        "pagination": {
+            "position": "Page %current% sur %total%"
+        },
+        "password": {
+            "show": "Afficher",
+            "hide": "Masquer"
+        }
     }
-  }
 }

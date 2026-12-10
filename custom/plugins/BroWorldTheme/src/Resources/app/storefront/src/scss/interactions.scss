@@ -42,3 +42,17 @@
 @media(prefers-reduced-motion:reduce) {
     .bw-commerce-hero-product,.bw-commerce-hero-image,.bw-home-category { transition:none; transform:none; }
 }
+
+// Password disclosure is progressive enhancement: hidden without JavaScript.
+.bw-password-field { display:flex; align-items:stretch; gap:.4rem; min-width:0; }
+.bw-password-field .form-control { flex:1 1 0; min-width:0; }
+.bw-password-toggle { flex:0 0 auto; min-height:44px; font-size:.8rem; color:var(--bw-ink); border-color:var(--bw-line); }
+.bw-password-toggle[hidden] { display:none!important; }
+.bw-password-toggle[aria-pressed=true] { background:var(--bw-surface); }
+.bw-password-toggle:focus-visible { outline:2px solid var(--bw-focus); outline-offset:2px; }
+.bw-product-image-link:focus-visible { outline-offset:-3px; }
+@media (forced-colors:active) { .bw-password-toggle:focus-visible,.bw-product-image-link:focus-visible { outline:2px solid Highlight; } }
+@if $bw-motion-enabled != 1 {
+    .bw-commerce-hero-product,.bw-commerce-hero-image,.bw-home-category { transition:none; }
+    .bw-commerce-hero-product:hover .bw-commerce-hero-image { transform:none; }
+}

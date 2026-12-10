@@ -1,47 +1,51 @@
 {
-  "broWorldTheme": {
-    "brand": {
-      "tagline": "Commerce, curated"
-    },
-    "usp": {
-      "discover": "Discover our shop",
-      "collections": "Explore collections",
-      "account": "Your customer account"
-    },
-    "listing": {
-      "count": "%count% products"
-    },
-    "footer": {
-      "description": "Discover products and collections at BroWorld Shop.",
-      "newsletter": "Newsletter",
-      "subscribe": "Discover the newsletter",
-      "follow": "Follow us",
-      "contact": "Customer service",
-      "contactForm": "Contact form",
-      "account": "My account"
-    },
-    "appearance": {
-      "label": "Appearance",
-      "system": "System",
-      "light": "Light",
-      "dark": "Dark"
-    },
-    "home": {
-      "categories": "Shop by category",
-      "discover": "Explore our collections",
-      "heroTitle": "Discover your next favourite",
-      "heroDescription": "Explore our collections and discover products from our catalogue.",
-      "shopNow": "Explore the shop",
-      "recentTitle": "Recently added",
-      "recentDescription": "Discover the latest additions to our catalogue."
-    },
-    "checkout": {
-      "progress": "Checkout progress",
-      "review": "Review order",
-      "complete": "Confirmation"
-    },
-    "pagination": {
-      "position": "Page %current% of %total%"
+    "broWorldTheme": {
+        "brand": {
+            "tagline": "Commerce, curated"
+        },
+        "usp": {
+            "discover": "Discover our shop",
+            "collections": "Explore collections",
+            "account": "Your customer account"
+        },
+        "listing": {
+            "count": "%count% products"
+        },
+        "footer": {
+            "description": "Discover products and collections at BroWorld Shop.",
+            "newsletter": "Newsletter",
+            "subscribe": "Discover the newsletter",
+            "follow": "Follow us",
+            "contact": "Customer service",
+            "contactForm": "Contact form",
+            "account": "My account"
+        },
+        "appearance": {
+            "label": "Appearance",
+            "system": "System",
+            "light": "Light",
+            "dark": "Dark"
+        },
+        "home": {
+            "categories": "Shop by category",
+            "discover": "Explore our collections",
+            "heroTitle": "Discover your next favourite",
+            "heroDescription": "Explore our collections and discover products from our catalogue.",
+            "shopNow": "Explore the shop",
+            "recentTitle": "Recently added",
+            "recentDescription": "Discover the latest additions to our catalogue."
+        },
+        "checkout": {
+            "progress": "Checkout progress",
+            "review": "Review order",
+            "complete": "Confirmation"
+        },
+        "pagination": {
+            "position": "Page %current% of %total%"
+        },
+        "password": {
+            "show": "Show",
+            "hide": "Hide"
+        }
     }
-  }
 }
