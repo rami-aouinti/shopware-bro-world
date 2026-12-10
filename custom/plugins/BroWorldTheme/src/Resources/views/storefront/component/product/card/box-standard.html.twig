@@ -1,8 +1,20 @@
 {% sw_extends '@Storefront/storefront/component/product/card/box-standard.html.twig' %}
 
+{% block component_product_box_rating %}
+    <div class="bw-product-brand">
+        {% if product.manufacturer and product.manufacturer.translated.name %}
+            {{ product.manufacturer.translated.name }}
+        {% endif %}
+    </div>
+{% endblock %}
+
 {% block component_product_box_name %}
-    {% if product.manufacturer and product.manufacturer.translated.name %}
-        <div class="bw-product-brand">{{ product.manufacturer.translated.name }}</div>
-    {% endif %}
     {{ parent() }}
+    {% if config('core.listing.showReview') %}
+        <div class="product-rating bw-product-rating">
+            {% if product.ratingAverage %}
+                {% sw_include '@Storefront/storefront/component/review/rating.html.twig' with {points: product.ratingAverage, style: 'text-primary'} %}
+            {% endif %}
+        </div>
+    {% endif %}
 {% endblock %}

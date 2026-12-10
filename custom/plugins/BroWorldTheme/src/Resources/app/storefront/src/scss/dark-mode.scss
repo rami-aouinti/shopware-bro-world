@@ -3,6 +3,9 @@
 @mixin bw-dark-surfaces {
     color-scheme: dark;
     --bw-ink: #e8edf5;
+    --bw-card-bg: #171e29;
+    --bw-card-muted: #b6c2d2;
+    --bw-card-sale: #fca5a5;
     --bw-primary: #a5b4fc;
     --bw-accent: #5eead4;
     --bw-paper: #10151e;

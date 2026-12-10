@@ -12,13 +12,6 @@
 .bw-showcase .product-box .product-action .btn {
     border-radius: var(--bw-button-radius);
 }
-@if $bw-card-layout == 2 {
-    .cms-element-product-listing .product-box, .bw-showcase .product-box { border: 0; padding: 0; background: transparent; }
-    .cms-element-product-listing .product-box .product-image-wrapper, .bw-showcase .product-box .product-image-wrapper { background: var(--bw-surface); border-radius: var(--bw-radius); }
-} @else if $bw-card-layout == 3 {
-    .cms-element-product-listing .product-box, .bw-showcase .product-box { border-radius: var(--bw-radius); box-shadow: var(--bw-shadow); }
-    .cms-element-product-listing .product-box .product-image-wrapper, .bw-showcase .product-box .product-image-wrapper { background: var(--bw-surface); border-radius: var(--bw-radius); }
-}
 @if $bw-heading-style == 2 {
     .bw-campaign__headline, .bw-showcase__title { font-family: inherit; font-weight: 750; }
 }
