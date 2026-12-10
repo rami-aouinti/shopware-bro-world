@@ -1,0 +1,25 @@
+{% sw_extends '@Storefront/storefront/layout/header/search-suggest.html.twig' %}
+
+{% block layout_search_suggest_result_link %}
+    <a href="{{ seoUrl('frontend.detail.page', {productId: product.id}) }}"
+       title="{{ product.translated.name }}"
+       class="search-suggest-product-link">
+        <div class="bw-suggest-item">
+            {{ block('layout_search_suggest_result_image') }}
+            {{ block('layout_search_suggest_result_name') }}
+            {{ block('layout_search_suggest_result_price') }}
+        </div>
+    </a>
+{% endblock %}
+
+{% block layout_search_suggest_result_total_link %}
+    <div class="col">
+        <a href="{{ path('frontend.search.page', {search: page.searchTerm}) }}"
+           title="{{ 'header.searchAllResults'|trans|striptags }}"
+           aria-label="{{ 'header.searchAllResults'|trans|striptags }}"
+           class="search-suggest-total-link">
+            {{ 'header.searchAllResults'|trans|sw_sanitize }}
+            {% sw_icon 'arrow-head-right' style {size:'sm'} %}
+        </a>
+    </div>
+{% endblock %}

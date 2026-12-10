@@ -1,0 +1,16 @@
+{% sw_extends '@Storefront/storefront/page/search/index.html.twig' %}
+
+{% block page_search %}
+    <section class="cms-page search-page bw-search-page">
+        {% block page_search_headline %}
+            <header class="bw-discovery-heading">
+                <h1 class="search-headline">
+                    {% block page_search_headline_text %}
+                        {{ parent() }}
+                    {% endblock %}
+                </h1>
+            </header>
+        {% endblock %}
+        {% sw_include '@Storefront/storefront/page/search/search-pagelet.html.twig' with {page: page} %}
+    </section>
+{% endblock %}
