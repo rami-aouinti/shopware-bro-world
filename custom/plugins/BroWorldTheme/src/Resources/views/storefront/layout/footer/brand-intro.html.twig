@@ -18,13 +18,13 @@
             <a class="btn btn-primary" href="{{ newsletter }}">{{ 'broWorldTheme.footer.subscribe'|trans }} <span aria-hidden="true">→</span></a>
         </div>
     {% endif %}
-    {% if instagram matches '~^https://(www\[.])?instagram\[.]com/[a-zA-Z0-9._/-]+$~' or facebook matches '~^https://(www\[.])?facebook\[.]com/[a-zA-Z0-9._/-]+$~' %}
+    {% if instagram matches '~^https://(www[.])?instagram[.]com/[a-zA-Z0-9._/-]+$~' or facebook matches '~^https://(www[.])?facebook[.]com/[a-zA-Z0-9._/-]+$~' %}
         <div class="bw-footer-social">
             <h2>{{ 'broWorldTheme.footer.follow'|trans }}</h2>
-            {% if instagram matches '~^https://(www\[.])?instagram\[.]com/[a-zA-Z0-9._/-]+$~' %}
+            {% if instagram matches '~^https://(www[.])?instagram[.]com/[a-zA-Z0-9._/-]+$~' %}
                 <a href="{{ instagram }}" target="_blank" rel="noopener noreferrer">Instagram</a>
             {% endif %}
-            {% if facebook matches '~^https://(www\[.])?facebook\[.]com/[a-zA-Z0-9._/-]+$~' %}
+            {% if facebook matches '~^https://(www[.])?facebook[.]com/[a-zA-Z0-9._/-]+$~' %}
                 <a href="{{ facebook }}" target="_blank" rel="noopener noreferrer">Facebook</a>
             {% endif %}
         </div>

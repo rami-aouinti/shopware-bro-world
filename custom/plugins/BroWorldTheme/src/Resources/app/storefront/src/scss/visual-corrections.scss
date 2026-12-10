@@ -8,13 +8,13 @@
 .bw-editorial-header .header-row { row-gap: 0; }
 .bw-editorial-header .header-logo-main { padding-block: .25rem; }
 .bw-editorial-header .header-logo-main-img { max-height: 64px; max-width: 190px; object-fit: contain; }
-.bw-editorial-header .header-search-form { max-width: 320px; }
+@if $bw-header-layout != 2 { .bw-editorial-header .header-search-form { max-width: 320px; } }
 .bw-editorial-header .header-search-input,
 .bw-editorial-header .header-search-btn { min-height: 38px; font-size: .875rem; border-radius: 0; }
 .bw-editorial-header .header-actions-btn { font-size: .875rem; min-height: 40px; }
 .main-navigation-menu .nav-link.main-navigation-link { min-height: 40px; font-size: .875rem; padding-block: .45rem !important; }
 @media (min-width: 992px) {
-    .bw-editorial-header .header-row { min-height: 76px; }
+    @if $bw-header-layout != 3 { .bw-editorial-header .header-row { min-height: 76px; } }
     .bw-editorial-header .header-row > .header-logo-col { padding-block: 0 !important; margin-block: 0 !important; }
 }
 .content-main .breadcrumb { margin: 0; padding-block: .6rem; font-size: .8rem; line-height: 1.4; }

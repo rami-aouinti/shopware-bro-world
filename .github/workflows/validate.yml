@@ -8,3 +8,7 @@ jobs:
       - run: for file in scripts/*.sh; do bash -n "$file"; done
       - run: docker compose config --quiet
       - run: php custom/plugins/BroWorldTheme/tests/logo-palette.php
+      - run: find custom/plugins/BroWorldTheme -name '*.php' -print0 | xargs -0 -n1 php -l
+      - run: php custom/plugins/BroWorldTheme/tests/campaign-visibility.php
+      - run: php custom/plugins/BroWorldTheme/tests/product-selection.php
+      - run: python3 custom/plugins/BroWorldTheme/tests/theme-contracts.py

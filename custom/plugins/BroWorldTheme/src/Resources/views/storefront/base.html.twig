@@ -20,7 +20,7 @@
             };
             document.addEventListener('change', event => {
                 const select = event.target;
-                if (!select.matches('[data-bw-appearance-select]') || !valid(select.value)) return;
+                if (!(select instanceof Element) || !select.matches('[data-bw-appearance-select]') || !valid(select.value)) return;
                 mode = select.value;
                 try { localStorage.setItem(key, mode); } catch (_) {}
                 apply();
