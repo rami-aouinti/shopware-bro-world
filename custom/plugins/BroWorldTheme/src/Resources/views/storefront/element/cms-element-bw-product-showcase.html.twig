@@ -2,7 +2,9 @@
     {% if element.data.products.elements is not empty %}
         <section class="bw-showcase">
             {% if element.config.title.value %}
-                <h2 class="bw-showcase__title">{{ element.config.title.value }}</h2>
+                <div class="bw-showcase__heading">
+                    <h2 class="bw-showcase__title">{{ element.config.title.value }}</h2>
+                </div>
             {% endif %}
             <div class="bw-showcase__grid">
                 {% for product in element.data.products.elements %}

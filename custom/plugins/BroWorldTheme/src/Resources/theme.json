@@ -10,7 +10,8 @@
     "app/storefront/src/scss/overrides.scss",
     "@Storefront",
     "app/storefront/src/scss/base.scss",
-    "app/storefront/src/scss/premium.scss"
+    "app/storefront/src/scss/premium.scss",
+    "app/storefront/src/scss/discovery.scss"
   ],
   "script": [
     "@Storefront"

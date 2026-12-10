@@ -6,12 +6,14 @@
     {% if element.data.promotionLinked|default(false) %}<!-- bw-promotion-banner -->{% endif %}
     {% if (not element.config.promotionId.value|default('') or (element.data and element.data.visible)) and (headline or description) %}
         <section class="bw-campaign">
+            <div class="bw-campaign__content">
             {% if headline %}<h2 class="bw-campaign__headline">{{ headline }}</h2>{% endif %}
             {% if description %}<p class="bw-campaign__description">{{ description }}</p>{% endif %}
             {# Only simple root-relative paths, no protocol-relative links, backslashes or whitespace. #}
             {% if button and link matches '~^/[a-zA-Z0-9/_-]*$~' and not (link starts with '//') %}
-                <a class="btn btn-primary bw-campaign__cta" href="{{ link }}">{{ button }}</a>
+                <a class="btn btn-primary bw-campaign__cta" href="{{ link }}">{{ button }} <span aria-hidden="true">→</span></a>
             {% endif %}
+            </div>
         </section>
     {% endif %}
 {% endblock %}
