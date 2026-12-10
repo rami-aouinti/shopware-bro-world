@@ -1,0 +1,14 @@
+# Optional second cutover overlay. Stage both host paths before enabling.
+services:
+  shopware:
+    volumes:
+      - type: bind
+        source: ./.production/storage/core-storefront-dist
+        target: /var/www/html/vendor/shopware/storefront/Resources/app/storefront/dist/storefront
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ./.production/storage/config/packages/bro_world_workers.yaml
+        target: /var/www/html/config/packages/bro_world_workers.yaml
+        bind:
+          create_host_path: false
