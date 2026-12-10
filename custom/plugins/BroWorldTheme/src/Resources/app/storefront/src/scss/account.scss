@@ -86,3 +86,31 @@
 .bw-account-dashboard-order > .btn { margin-top:.75rem; }
 @media(max-width:991.98px) { .account.bw-account-shell { grid-template-columns:minmax(0,1fr); } .bw-account-shell .account-aside-list-group { flex-direction:row; flex-wrap:wrap; } .bw-account-shell .account-aside-item { width:auto; flex:1 1 40%; border-inline-start:0; border-bottom:2px solid transparent; } .bw-account-shell .account-aside-item.is-active { border-bottom-color:var(--bw-primary); } }
 @media(max-width:575.98px) { .bw-account-dashboard-grid,.bw-account-dashboard-addresses .js-account-overview-addresses { grid-template-columns:minmax(0,1fr); } }
+
+/* Account subpages: structural wrappers, native forms and AJAX hooks. */
+.bw-account-section-heading { border-bottom:1px solid var(--bw-line); padding-bottom:.85rem; margin-bottom:1.25rem; }
+.bw-account-section-heading :is(h1,p,.account-welcome) { margin:0; }
+.bw-account-section-heading p { margin-top:.4rem; color:var(--bw-card-muted,#64748b); font-size:.875rem; }
+.bw-profile-grid { display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,1fr); gap:1rem; align-items:start; }
+.bw-profile-grid > section { min-width:0; }
+.bw-profile-grid .card { background:var(--bw-card-bg,#fff); border-radius:6px; margin-bottom:1rem !important; }
+.bw-profile-grid .card-title { border-bottom:1px solid var(--bw-line); padding-bottom:.75rem; }
+.bw-profile-credentials { display:grid; gap:1rem; }
+.bw-profile-credentials > div,.bw-profile-credential-actions > div { width:100%; padding:0; margin:0!important; }
+.bw-profile-credentials .account-profile-mail-label,.bw-profile-credentials .account-profile-mail { display:block; overflow-wrap:anywhere; }
+.bw-profile-credentials .account-profile-mail-label { font-size:.8rem; color:var(--bw-card-muted,#64748b); }
+.bw-profile-credential-actions { display:grid; gap:.5rem; }
+.bw-profile-credential-actions .account-profile-change { display:block; border:1px solid var(--bw-line); border-radius:4px; padding:.6rem; font-size:.85rem; }
+.bw-profile-danger { border-top:1px solid var(--bw-line); margin-top:1rem; }
+.bw-address-book-manager .card { background:var(--bw-card-bg,#fff); border-radius:6px; }
+.bw-address-create { display:inline-flex; align-items:center; gap:.5rem; }
+.bw-order-list { display:grid; gap:1rem; margin:0; }
+.bw-order-list > .order-table { margin:0; border:1px solid var(--bw-line); border-radius:6px; background:var(--bw-card-bg,#fff); }
+.bw-order-list .order-item-header { padding:1rem; }
+.bw-order-heading { display:flex; flex-wrap:wrap; align-items:baseline; gap:.4rem .8rem; }
+.bw-order-heading h3 { font-size:1rem; font-weight:650; margin:0; }
+.bw-order-amount { font-size:1rem; font-weight:700; font-variant-numeric:tabular-nums; }
+.bw-order-list .order-item-status-badge { border-radius:4px; }
+.bw-account-orders-empty { padding:1rem; border:1px solid var(--bw-line); border-radius:6px; }
+.bw-account-orders .account-orders-pagination { margin-top:1rem; }
+@media(max-width:1199.98px) { .bw-profile-grid { grid-template-columns:minmax(0,1fr); } }

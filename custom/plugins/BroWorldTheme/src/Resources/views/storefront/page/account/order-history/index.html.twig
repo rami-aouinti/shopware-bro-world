@@ -1,0 +1,23 @@
+{% sw_extends '@Storefront/storefront/page/account/order-history/index.html.twig' %}
+
+{% block page_account_orders %}
+    <section class="account-orders bw-account-orders">
+        <header class="bw-account-section-heading">
+            {{ block('page_account_orders_welcome') }}
+        </header>
+        {{ block('page_account_orders_main') }}
+    </section>
+{% endblock %}
+
+{% block page_account_orders_info_empty %}
+    <div class="bw-account-orders-empty">
+        {{ parent() }}
+        <a href="{{ path('frontend.home.page') }}" class="btn btn-primary">{{ 'checkout.continueShopping'|trans|sw_sanitize }}</a>
+    </div>
+{% endblock %}
+
+{% block page_account_orders_overview %}
+    <ul class="account-orders-overview bw-order-list list-unstyled">
+        {{ block('page_account_orders_table') }}
+    </ul>
+{% endblock %}
